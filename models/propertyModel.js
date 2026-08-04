@@ -90,3 +90,7 @@ const propertySchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+const Property = new mongoose.model("Property", propertySchema);
+
+module.exports = Property;
