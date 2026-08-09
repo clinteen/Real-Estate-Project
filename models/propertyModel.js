@@ -6,6 +6,7 @@ const propertySchema = new mongoose.Schema(
 
     title: {
       type: String,
+      required: [true, "Please input a title for the property"],
     },
     description: {
       type: String,

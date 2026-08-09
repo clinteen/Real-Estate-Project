@@ -2,40 +2,61 @@ const mongoose = require("mongoose");
 const validator = require("validator");
 const bcrypt = require("bcryptjs");
 
-const userSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: [true, "Please input your name"],
+const userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, "Please input your name"],
+    },
+    email: {
+      type: String,
+      required: [true, "Please input your email"],
+      validate: [validator.isEmail, "Please enter a valid email"],
+      unique: true,
+    },
+    password: {
+      type: String,
+      required: [true, "Please input your password"],
+      minlength: [12, "Password must be greater than 12"],
+      select: false,
+    },
+    confirmPassword: {
+      type: String,
+      required: [true, "Please input your password again"],
+      validate: {
+        validator: function (value) {
+          return value === this.password;
+        },
+        message: "Please enter the same password",
+      },
+    },
+    photo: {
+      type: String,
+      default: "default.png",
+    },
+    favourites: {
+      type: mongoose.Schema.ObjectId,
+      ref: "Listing",
+    },
+    role: {
+      type: String,
+      enum: ["user", "admin", "agent"],
+      default: "user",
+    },
+    refreshTokens: [
+      {
+        token: String,
+        createdAt: {
+          type: Date,
+          default: Date.now(),
+        },
+        expiresAt: Date,
+      },
+    ],
+    changedPasswordDate: Date,
   },
-  email: {
-    type: String,
-    required: [true, "Please input your email"],
-    unique: true,
-  },
-  password: {
-    type: String,
-    required: [true, "Please input your password"],
-    minlength: [12, "Password must be greater than 12"],
-    select: false,
-  },
-  confirmPassword: {
-    type: String,
-    required: [true, "Please input your password again"],
-  },
-  photo: {
-    type: String,
-    default: "default.png",
-  },
-  favourites: {
-    type: mongoose.Schema.ObjectId,
-    ref: "Listing",
-  },
-  role: {
-    type: String,
-    enum: ["user", "admin", "agent"],
-    default: "user",
-  },
-});
+  { timestamps: true },
+);
 
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
@@ -43,6 +64,32 @@ userSchema.pre("save", async function () {
   this.password = await bcrypt.hash(this.password, 12);
   this.confirmPassword = undefined;
 });
+
+userSchema.pre("save", async function () {
+  if (!this.isModified("password") || this.isNew) return;
+
+  this.changedPasswordDate = Date.now() - 2000;
+});
+
+userSchema.pre("/^find/", async function () {
+  this.select("-refreshTokens");
+});
+
+userSchema.methods.checkPassword = async function (typedPassword) {
+  return await bcrypt.compare(typedPassword, this.password);
+};
+
+userSchema.methods.changedPassword = function (jwtDateIssued) {
+  let dateInMilliseconds;
+  if (this.changedPasswordDate) {
+    dateInMilliseconds = Number(this.changedPasswordDate.getTime() / 1000);
+    console.log(dateInMilliseconds, jwtDateIssued);
+
+    return dateInMilliseconds < jwtDateIssued;
+  }
+
+  return false;
+};
 
 const User = new mongoose.model("User", userSchema);
 
