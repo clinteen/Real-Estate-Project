@@ -3,6 +3,7 @@ const crypto = require("crypto");
 
 const UserModel = require("../models/userModel");
 const factoryController = require("../utils/factoryController");
+const AppError = require("../utils/AppError");
 
 const signAccessToken = (id) => {
   return jwt.sign({ id }, process.env.ACCESS_TOKEN_SECRET, {
@@ -69,11 +70,13 @@ exports.login = async (req, res, next) => {
     "+password",
   );
 
-  if (!user) return next(new Error("The email or password is incorrect!"));
+  if (!user)
+    return next(new AppError("The email or password is incorrect!", 400));
 
   const correctPassword = await user.checkPassword(req.body.password);
 
-  if (!correctPassword) return next(new Error("The password is incorrect!"));
+  if (!correctPassword)
+    return next(new AppError("The password is incorrect!", 400));
 
   sendUserToken(res, user, 200);
 };
@@ -110,7 +113,7 @@ exports.protectResources = async (req, res, next) => {
 
   if (!token) {
     return next(
-      new Error("You are not logged in, Please log in to get access"),
+      new AppError("You are not logged in, Please log in to get access", 401),
     );
   }
 
@@ -123,7 +126,9 @@ exports.protectResources = async (req, res, next) => {
   const currentUser = await UserModel.findOne({ _id: decoded.id });
 
   if (!currentUser)
-    return next(new Error("The user belonging to this token no longer exists"));
+    return next(
+      new AppError("The user belonging to this token no longer exists", 400),
+    );
 
   // 4.) Check if the user has changed passwords
 
@@ -131,7 +136,7 @@ exports.protectResources = async (req, res, next) => {
 
   if (userChangedPassword)
     return next(
-      new Error("The User has changed password, Please log in again!"),
+      new AppError("The User has changed password, Please log in again!", 400),
     );
 
   // 5.) Store the user in the request object
@@ -145,7 +150,7 @@ exports.restrictTo = (...roles) => {
   return (req, res, next) => {
     if (!roles.includes(req.user.role)) {
       return next(
-        new Error("You do not have permission to perform this action"),
+        new AppError("You do not have permission to perform this action", 401),
       );
     }
 
@@ -159,7 +164,7 @@ exports.updateRefreshToken = async (req, res, next) => {
   let token;
 
   if (!req.cookies.refreshToken)
-    return next(new Error("You are not logged in, Please log in!"));
+    return next(new AppError("You are not logged in, Please log in!", 400));
 
   token = req.cookies.refreshToken;
 
@@ -167,7 +172,7 @@ exports.updateRefreshToken = async (req, res, next) => {
 
   const decoded = jwt.verify(token, process.env.REFRESH_TOKEN_SECRET);
 
-  if (!decoded) return next(new Error("Token is not correct"));
+  if (!decoded) return next(new AppError("Token is not correct", 400));
 
   // 3.) Check if the token is stored in the user token field
 
@@ -179,9 +184,37 @@ exports.updateRefreshToken = async (req, res, next) => {
     { returnDocument: "after" },
   ).select("+refreshTokens");
 
-  if (!user) return next(new Error("Token is invalid"));
+  if (!user) return next(new AppError("Token is invalid", 400));
 
   // 4.) Issue new tokens and delete the old one
+
+  sendUserToken(res, user, 200);
+};
+
+// exports.sendResetPasswordLink = async (req, res, next) => {
+//   const user = await UserModel.findOne({email: req.body.email});
+
+//   if(!user) return next(new AppError('There is no user with this email', 400));
+
+// }
+
+exports.updateMyPassword = async (req, res, next) => {
+  const user = await UserModel.findById(req.user.id).select("+password");
+
+  if (!user) return next(new AppError("This user no longer exists", 400));
+
+  const correctPassword = await user.checkPassword(req.body.oldPassword);
+
+  if (!correctPassword)
+    return next(
+      new AppError("The password is incorrect! Please try again", 400),
+    );
+
+  user.password = req.body.newPassword;
+  user.confirmPassword = req.body.confirmPassword;
+  user.refreshTokens = [];
+
+  await user.save();
 
   sendUserToken(res, user, 200);
 };

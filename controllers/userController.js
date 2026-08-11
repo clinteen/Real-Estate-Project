@@ -1,10 +1,36 @@
 const UserModel = require("../models/userModel");
 const factoryController = require("../utils/factoryController");
 
-exports.createUser = factoryController.createResource(UserModel);
+const reqBody = (req) => {
+  return {
+    name: req.body.name,
+    email: req.body.email,
+    role: req.body.role,
+    password: req.body.password,
+    confirmPassword: req.body.confirmPassword,
+    photo: req.body.photo,
+  };
+};
+
+exports.createUser = factoryController.createResource(UserModel, reqBody);
 
 exports.getAllUsers = factoryController.getAllResource(UserModel);
 
-exports.updateUser = factoryController.updateResource(UserModel);
+exports.updateUser = factoryController.updateResource(UserModel, reqBody);
 
 exports.deleteUser = factoryController.deleteResource(UserModel);
+
+exports.updateMe = async (req, res, next) => {
+  if (req.body.password || req.body.confirmPassword)
+    return next(new AppError("This route is not used to update password", 400));
+
+  const user = await UserModel.findByIdAndUpdate(req.user.id, req.body, {
+    returnDocument: "after",
+    runValidators: false,
+  });
+
+  res.status(200).json({
+    status: "success",
+    user,
+  });
+};

@@ -7,6 +7,18 @@ const router = express.Router();
 
 router.route("/update-refreshToken").post(authController.updateRefreshToken);
 
+router.patch(
+  "/updateMe",
+  authController.protectResources,
+  userController.updateMe,
+);
+
+router.patch(
+  "/updateMy-password",
+  authController.protectResources,
+  authController.updateMyPassword,
+);
+
 router
   .route("/")
   .get(userController.getAllUsers)

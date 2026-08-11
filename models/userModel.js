@@ -85,7 +85,7 @@ userSchema.methods.changedPassword = function (jwtDateIssued) {
     dateInMilliseconds = Number(this.changedPasswordDate.getTime() / 1000);
     console.log(dateInMilliseconds, jwtDateIssued);
 
-    return dateInMilliseconds < jwtDateIssued;
+    return dateInMilliseconds > jwtDateIssued;
   }
 
   return false;
