@@ -4,6 +4,9 @@ exports.getAllResource = (Model) => {
   return async (req, res, next) => {
     const documents = await Model.find();
 
+    if (!documents)
+      return next(new Error("There are no documents at the moment"));
+
     res.status(200).json({
       status: "success",
       length: documents.length,
@@ -12,9 +15,9 @@ exports.getAllResource = (Model) => {
   };
 };
 
-exports.createResource = (Model) => {
+exports.createResource = (Model, reqBody) => {
   return async (req, res, next) => {
-    const document = await Model.create(req.body);
+    const document = await Model.create(reqBody(req));
 
     res.status(201).json({
       status: "success",
@@ -23,10 +26,24 @@ exports.createResource = (Model) => {
   };
 };
 
-exports.updateResource = (Model) => {
+exports.getSingleResource = (Model) => {
   return async (req, res, next) => {
     const id = req.params.id;
-    const document = await Model.findByIdAndUpdate(id, req.body, {
+    const document = await Model.findById(id);
+
+    if (!document) return next(new Error("There is no resource with this id"));
+
+    res.status(200).json({
+      status: "success",
+      data: document,
+    });
+  };
+};
+
+exports.updateResource = (Model, reqBody) => {
+  return async (req, res, next) => {
+    const id = req.params.id;
+    const document = await Model.findByIdAndUpdate(id, reqBody(req), {
       runValidators: true,
       returnDocument: "after",
     });

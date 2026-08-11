@@ -28,9 +28,16 @@ const sendUserToken = async (res, user, statusCode) => {
   await user.refreshTokens.push({ token: hashedToken });
   await user.save({ validateBeforeSave: false });
 
+  res.cookie("accessToken", accessToken, {
+    httpOnly: true,
+    maxAge: 15 * 60 * 1000, // 15 minutes,
+    // expires: new Date(Date.now() + 15 * 60 * 1000), // 15 minutes
+    secure: process.env.NODE_ENV === "production" ? true : false,
+  });
+
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === "production" ? true : false,
     path: "/api/v1/users/update-refreshToken",
     maxAge: 30 * 24 * 60 * 60 * 1000,
   });
@@ -71,6 +78,23 @@ exports.login = async (req, res, next) => {
   sendUserToken(res, user, 200);
 };
 
+exports.logout = (req, res) => {
+  res.cookie("accessToken", "Logged Out Successfully", {
+    httpOnly: true,
+    maxAge: 60 * 1000,
+  });
+
+  res.cookie("refreshToken", "Logged Out Successfully", {
+    httpOnly: true,
+    maxAge: 60 * 1000,
+    path: "/api/v1/users/update-refreshToken",
+  });
+
+  res.status(200).json({
+    status: "success",
+  });
+};
+
 exports.protectResources = async (req, res, next) => {
   // 1.) Check if the user is logged in and get the token
   let token;
@@ -80,6 +104,8 @@ exports.protectResources = async (req, res, next) => {
     req.headers.authorization.startsWith("Bearer")
   ) {
     token = req.headers.authorization.split(" ")[1];
+  } else if (req.cookies.accessToken) {
+    token = req.cookies.accessToken;
   }
 
   if (!token) {
