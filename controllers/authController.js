@@ -191,12 +191,53 @@ exports.updateRefreshToken = async (req, res, next) => {
   sendUserToken(res, user, 200);
 };
 
-// exports.sendResetPasswordLink = async (req, res, next) => {
-//   const user = await UserModel.findOne({email: req.body.email});
+exports.sendPasswordLink = async (req, res, next) => {
+  // 1.) Check if the user still exists in the database
+  const user = await UserModel.findOne({ email: req.body.email });
 
-//   if(!user) return next(new AppError('There is no user with this email', 400));
+  if (!user) return next(new AppError("There is no user with this email", 400));
 
-// }
+  // 2.) IGenerate a random encrypted token to the user and save it
+  const passwordResetToken = user.createPasswordResetToken();
+  await user.save({ validateBeforeSave: false });
+
+  // 3.) Send the token to the user/user email
+  res.status(200).json({
+    status: "success",
+    token: passwordResetToken,
+  });
+};
+
+exports.resetPassword = async (req, res, next) => {
+  // 1.) Get the token from the user
+
+  const token = crypto
+    .createHash("sha256")
+    .update(req.params.resetToken)
+    .digest("hex");
+
+  // 2.) Check if the token has expired
+  const user = await UserModel.findOne({
+    resetPasswordToken: token,
+    resetPasswordTokenExpiresIn: { $gt: Date.now() },
+  });
+
+  if (!user)
+    return next(new AppError("The Token has expired or was never sent", 400));
+
+  // 3.) Update the user changedPassword
+  user.password = req.body.password;
+  user.confirmPassword = req.body.confirmPassword;
+  user.resetPasswordToken = undefined;
+  user.resetPasswordTokenExpiresIn = undefined;
+  user.refreshTokens = [];
+
+  await user.save();
+
+  // 4.) Save the user new password and log the user in
+
+  sendUserToken(res, user, 200);
+};
 
 exports.updateMyPassword = async (req, res, next) => {
   const user = await UserModel.findById(req.user.id).select("+password");

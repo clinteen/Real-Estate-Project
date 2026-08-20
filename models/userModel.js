@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const validator = require("validator");
 const bcrypt = require("bcryptjs");
+const crypto = require("crypto");
 
 const userSchema = new mongoose.Schema(
   {
@@ -54,6 +55,8 @@ const userSchema = new mongoose.Schema(
       },
     ],
     changedPasswordDate: Date,
+    resetPasswordToken: String,
+    resetPasswordTokenExpiresIn: Date,
   },
   { timestamps: true },
 );
@@ -83,12 +86,22 @@ userSchema.methods.changedPassword = function (jwtDateIssued) {
   let dateInMilliseconds;
   if (this.changedPasswordDate) {
     dateInMilliseconds = Number(this.changedPasswordDate.getTime() / 1000);
-    console.log(dateInMilliseconds, jwtDateIssued);
+    // console.log(dateInMilliseconds, jwtDateIssued);
 
     return dateInMilliseconds > jwtDateIssued;
   }
 
   return false;
+};
+
+userSchema.methods.createPasswordResetToken = function () {
+  const token = crypto.randomBytes(32).toString("hex");
+
+  const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+  this.resetPasswordToken = hashedToken;
+  this.resetPasswordTokenExpiresIn = Date.now() + 10 * 60 * 1000;
+
+  return token;
 };
 
 const User = new mongoose.model("User", userSchema);

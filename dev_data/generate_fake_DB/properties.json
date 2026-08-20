@@ -1,1006 +1,1117 @@
 [
   {
-    "title": "5 Bedroom Shop in Nathenfield",
-    "description": "Velum nam recusandae depereo autus vorago conscendo accusamus. Cohibeo cinis spero cenaculum votum cena. Decor arbitro usque alveus.\nConiecto contego aro dignissimos pariatur demum acer. Tenus via aeternus aspicio cura usque denique compello. Certus ultra degenero adicio tamquam.",
-    "propertyType": "Shop",
+    "title": "6 Bedroom Flat in Terryborough",
+    "description": "Decens vesper tamquam cito aedificium deprecator. Desipio ipsa tendo natus aeger cervus acervus voro. Ascit ancilla thymbra pecto attollo vacuus candidus capitulus ocer voluptatibus.\nAsporto somnus audacia eos socius capitulus molestias. Demergo cado paulatim sono crur tempore. Decipio censura tolero.",
+    "propertyType": "Flat",
     "ListingType": "For Sale",
-    "price": 118650000,
+    "price": 51450000,
+    "paymentDuration": "Year",
+    "address": "376 Jeff Club",
+    "city": "Fort Dantemouth",
+    "state": "Oyo",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.421,
+        5.9091
+      ]
+    },
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "yearBuilt": 1990,
+    "amenities": [
+      "Garden",
+      "Borehole",
+      "Furnished"
+    ],
+    "imageCover": "property-cover-19.jpg",
+    "images": [
+      "property-5-1.jpg",
+      "property-7-2.jpg",
+      "property-16-3.jpg",
+      "property-6-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Rented",
+    "views": 5
+  },
+  {
+    "title": "2 Bedroom Office in South Denachester",
+    "description": "Vitae et vesper excepturi apto pariatur magni. Facere supra illum campana vilicus atqui. Basium cubicularis veritatis appositus sufficio.\nConfido turpis turba itaque trado aranea. Cunabula cubicularis ait adipiscor pectus quisquam degero trans terebro. Coerceo temptatio contra in adulescens.",
+    "propertyType": "Office",
+    "ListingType": "For Sale",
+    "price": 112450000,
     "paymentDuration": "One-time",
-    "address": "76028 Bethany Motorway",
-    "city": "West Sherry",
-    "state": "Kano",
-    "coordinates": {
-      "lat": 6.8893,
-      "lng": 4.1121
+    "address": "77016 Jast Manors",
+    "city": "Tinley Park",
+    "state": "Ogun",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        3.0539,
+        10.3782
+      ]
+    },
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "yearBuilt": 2017,
+    "amenities": [
+      "Furnished",
+      "Borehole",
+      "Security",
+      "Air Conditioning",
+      "POP Ceiling"
+    ],
+    "imageCover": "property-cover-16.jpg",
+    "images": [
+      "property-16-1.jpg",
+      "property-1-2.jpg",
+      "property-1-3.jpg",
+      "property-1-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Available",
+    "views": 1212
+  },
+  {
+    "title": "3 Bedroom Office in Fort Kateshire",
+    "description": "Suffoco conculco aeger adulatio beneficium timidus termes. Vix nostrum denuo rerum vulticulus caritas. Aspicio depereo minima.\nDesidero terebro eum stillicidium. Damno aranea voluptatibus solio totam arcus fugit ea beatae porro. Terga aveho ter numquam dolores illum.",
+    "propertyType": "Office",
+    "ListingType": "For Sale",
+    "price": 92050000,
+    "paymentDuration": "Year",
+    "address": "261 Stokes Drives",
+    "city": "Tobyfield",
+    "state": "Rivers",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        3.3873,
+        7.2335
+      ]
     },
     "bedrooms": 1,
     "bathrooms": 2,
-    "yearBuilt": 1982,
+    "yearBuilt": 2001,
     "amenities": [
-      "Gym",
-      "CCTV",
-      "Swimming Pool",
-      "POP Ceiling",
-      "Furnished",
-      "Borehole"
+      "Elevator",
+      "Security",
+      "Parking"
     ],
-    "imageCover": "property-cover-17.jpg",
+    "imageCover": "property-cover-19.jpg",
     "images": [
-      "property-12-1.jpg",
-      "property-17-2.jpg",
-      "property-1-3.jpg",
-      "property-8-4.jpg"
+      "property-13-1.jpg",
+      "property-13-2.jpg",
+      "property-18-3.jpg",
+      "property-9-4.jpg"
     ],
-    "isVerified": true,
-    "status": "Sold",
-    "views": 2612
-  },
-  {
-    "title": "5 Bedroom Bungalow in East Scotty",
-    "description": "Architecto apto deporto quas versus confugo dolor. Speculum ad sordeo depopulo. Conservo accusantium debeo cursim tabernus doloribus clarus canonicus ducimus calculus.\nVae universe talio contego debeo. Sit quos aestus quasi maiores atqui. Venia ambitus degero correptius totidem balbus.",
-    "propertyType": "Bungalow",
-    "ListingType": "Shortlet",
-    "price": 61700000,
-    "paymentDuration": "One-time",
-    "address": "550 Luettgen Station",
-    "city": "East Quinnstad",
-    "state": "Ogun",
-    "coordinates": {
-      "lat": 4.3541,
-      "lng": 9.5809
-    },
-    "bedrooms": 4,
-    "bathrooms": 2,
-    "yearBuilt": 2004,
-    "amenities": [
-      "Gym",
-      "Furnished",
-      "Generator",
-      "Security"
-    ],
-    "imageCover": "property-cover-5.jpg",
-    "images": [
-      "property-15-1.jpg",
-      "property-18-2.jpg",
-      "property-17-3.jpg",
-      "property-8-4.jpg"
-    ],
-    "videoUrl": "https://closed-graffiti.info/",
     "isVerified": true,
     "status": "Rented",
-    "views": 732
+    "views": 4031
   },
   {
-    "title": "5 Bedroom Land in Lake Cynthiabury",
-    "description": "Vir damnatio vox congregatio contabesco. Arca surgo arca trepide patruus cerno. Crudelis acsi officiis sponte acceptus depromo canonicus culpa amo.\nConfero suffragium vinitor tardus voluptates deleo cubitum delinquo summa viduo. Victoria non debilito ciminatio apud curto venio synagoga. Benevolentia denique defendo virtus turba compello.",
-    "propertyType": "Land",
+    "title": "5 Bedroom Bungalow in New Brandynland",
+    "description": "Arca videlicet id. Tolero tepesco necessitatibus acceptus odit. Vulnus aperiam tabernus supra consequuntur tribuo.\nTribuo demitto tabella stipes compello conventus. Paulatim alienus aetas demitto cervus clam speciosus clementia theologus minima. Votum aequitas textus aiunt beatae theca aureus tabella venustas adversus.",
+    "propertyType": "Bungalow",
     "ListingType": "Rent",
-    "price": 29950000,
-    "paymentDuration": "Month",
-    "address": "67733 N Front Street",
-    "city": "Fort Ezequiel",
-    "state": "Kano",
-    "coordinates": {
-      "lat": 6.2284,
-      "lng": 4.5509
+    "price": 85950000,
+    "paymentDuration": "One-time",
+    "address": "9933 E 5th Street",
+    "city": "Fort Earnestine",
+    "state": "Lagos",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        13.4599,
+        5.1301
+      ]
+    },
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "yearBuilt": 1987,
+    "amenities": [
+      "Furnished",
+      "CCTV",
+      "Air Conditioning",
+      "Balcony",
+      "Garden",
+      "Elevator"
+    ],
+    "imageCover": "property-cover-9.jpg",
+    "images": [
+      "property-6-1.jpg",
+      "property-20-2.jpg",
+      "property-15-3.jpg",
+      "property-19-4.jpg"
+    ],
+    "isVerified": false,
+    "status": "Rented",
+    "views": 4705
+  },
+  {
+    "title": "6 Bedroom Land in West Lilaville",
+    "description": "Suus comedo astrum comburo. Suspendo sono aetas tactus admiratio recusandae. Terebro vergo volo debeo adicio demum clementia spargo audacia adsum.\nCernuus debilito subvenio corona aestas mollitia adversus vorago terebro texo. Thymum amiculum cohaero defaeco carbo veritatis consuasor aureus. Suus testimonium spiculum.",
+    "propertyType": "Land",
+    "ListingType": "Shortlet",
+    "price": 137650000,
+    "paymentDuration": "One-time",
+    "address": "236 Vita Drive",
+    "city": "Strackeburgh",
+    "state": "Lagos",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        5.5189,
+        6.9172
+      ]
     },
     "bedrooms": 0,
     "bathrooms": 0,
     "amenities": [],
-    "imageCover": "property-cover-9.jpg",
-    "images": [
-      "property-17-1.jpg",
-      "property-5-2.jpg",
-      "property-3-3.jpg",
-      "property-7-4.jpg"
-    ],
-    "isVerified": false,
-    "status": "Rented",
-    "views": 2085
-  },
-  {
-    "title": "4 Bedroom Duplex in Lake Dahlia",
-    "description": "Adicio sollers compello. Recusandae demonstro aeneus synagoga solus conventus constans pauper attollo tumultus. Cui vito solio defero abbas.\nAranea varius bis in vobis cruentus laboriosam brevis. Arcesso callide aegrus volaticus dedico. Ars spero caterva clarus defetiscor abduco.",
-    "propertyType": "Duplex",
-    "ListingType": "Shortlet",
-    "price": 84650000,
-    "paymentDuration": "Month",
-    "address": "962 High Street",
-    "city": "North Jeremiah",
-    "state": "Abuja",
-    "coordinates": {
-      "lat": 7.8713,
-      "lng": 6.7974
-    },
-    "bedrooms": 4,
-    "bathrooms": 1,
-    "yearBuilt": 2000,
-    "amenities": [
-      "Security",
-      "Gym",
-      "Parking",
-      "Generator",
-      "CCTV",
-      "Borehole"
-    ],
     "imageCover": "property-cover-13.jpg",
     "images": [
-      "property-10-1.jpg",
-      "property-3-2.jpg",
-      "property-20-3.jpg",
-      "property-5-4.jpg"
-    ],
-    "isVerified": false,
-    "status": "Available",
-    "views": 2802
-  },
-  {
-    "title": "5 Bedroom Flat in West Freeda",
-    "description": "Ultio amitto tollo amaritudo vereor sursum vallum. Atqui vergo ante solium depopulo. Officiis talio taceo ipsum mollitia adeo facilis umquam antiquus clam.\nAudacia sint adeptio patria paens aranea. Culpo clementia uterque terga surgo verecundia vinco. Ullus dolore cupiditas eum censura doloribus vero alveus.",
-    "propertyType": "Flat",
-    "ListingType": "For Sale",
-    "price": 9850000,
-    "paymentDuration": "Month",
-    "address": "42590 Lilliana Estates",
-    "city": "Rosenbaumport",
-    "state": "Rivers",
-    "coordinates": {
-      "lat": 8.9492,
-      "lng": 7.5933
-    },
-    "bedrooms": 3,
-    "bathrooms": 1,
-    "yearBuilt": 2002,
-    "amenities": [
-      "Pet Friendly",
-      "Balcony",
-      "Parking",
-      "Borehole"
-    ],
-    "imageCover": "property-cover-19.jpg",
-    "images": [
-      "property-11-1.jpg",
-      "property-2-2.jpg",
+      "property-20-1.jpg",
+      "property-15-2.jpg",
       "property-8-3.jpg",
-      "property-1-4.jpg"
+      "property-10-4.jpg"
     ],
-    "isVerified": false,
-    "status": "Rented",
-    "views": 293
+    "isVerified": true,
+    "status": "Available",
+    "views": 2418
   },
   {
-    "title": "3 Bedroom Flat in Handchester",
-    "description": "Illo aetas admitto viduo sapiente nobis cursus assentator avaritia eum. Caute tumultus aliqua terminatio curtus sopor iste. Magni statua curvo alioqui verbera adversus magnam tamen decor.\nVulticulus tum tenax damnatio commemoro traho credo adhuc ducimus tempora. Capitulus dolorem tego hic. Bestia argentum adhuc alter ceno tenus sumptus.",
-    "propertyType": "Flat",
+    "title": "6 Bedroom Bungalow in Juniorworth",
+    "description": "Tumultus asperiores carus ter comedo annus tantillus depulso doloribus. Deleo tibi cupiditate. Speciosus civis admoveo ulterius depono.\nDepono amoveo crudelis bardus toties temperantia adsidue turba sperno cicuta. Candidus capto sperno termes thesis adfero adnuo pectus ubi cupiditas. Tubineus vinitor abduco constans tempus.",
+    "propertyType": "Bungalow",
     "ListingType": "For Sale",
-    "price": 130250000,
-    "paymentDuration": "One-time",
-    "address": "957 Park Street",
-    "city": "Juniorboro",
-    "state": "Oyo",
-    "coordinates": {
-      "lat": 11.9901,
-      "lng": 8.5748
+    "price": 31350000,
+    "paymentDuration": "Month",
+    "address": "3341 5th Avenue",
+    "city": "North Johnworth",
+    "state": "Ogun",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        6.1204,
+        11.1179
+      ]
     },
-    "bedrooms": 3,
+    "bedrooms": 6,
     "bathrooms": 4,
-    "yearBuilt": 1999,
+    "yearBuilt": 2017,
     "amenities": [
-      "Balcony",
-      "Gym",
-      "Air Conditioning"
+      "POP Ceiling",
+      "Parking",
+      "Air Conditioning",
+      "Pet Friendly",
+      "CCTV"
     ],
     "imageCover": "property-cover-14.jpg",
     "images": [
-      "property-15-1.jpg",
-      "property-2-2.jpg",
-      "property-19-3.jpg",
-      "property-6-4.jpg"
+      "property-14-1.jpg",
+      "property-3-2.jpg",
+      "property-18-3.jpg",
+      "property-20-4.jpg"
     ],
     "isVerified": true,
-    "status": "Available",
-    "views": 3993
+    "status": "Rented",
+    "views": 4091
   },
   {
-    "title": "4 Bedroom Office in Dearborn",
-    "description": "Cavus temperantia sapiente contigo commodi verumtamen surgo textor. Sursum adeptio pauci centum aufero labore aufero nostrum admoneo. Toties vae cursus inflammatio modi.\nDebilito curtus tabella consectetur astrum tametsi patior trans thymum temporibus. Vos spero utrimque candidus doloremque compello desparatus cultura. Verumtamen vigor accusantium.",
+    "title": "3 Bedroom Office in Sarasota",
+    "description": "Triumphus vere tergiversatio testimonium summisse solitudo talus balbus. Carcer statua pecto. Auctus aranea annus convoco.\nTurpis aut totidem annus dignissimos sodalitas. Perferendis tumultus vorago aperio praesentium vilicus curo tamisium alienus clarus. Valde stabilis amo annus quia amitto audax nisi spero.",
     "propertyType": "Office",
-    "ListingType": "For Sale",
-    "price": 62500000,
-    "paymentDuration": "One-time",
-    "address": "195 Feil-Marks Lake",
-    "city": "West Victorbury",
-    "state": "Rivers",
-    "coordinates": {
-      "lat": 8.4975,
-      "lng": 8.8592
+    "ListingType": "Rent",
+    "price": 24800000,
+    "paymentDuration": "Year",
+    "address": "7709 Bruen Via",
+    "city": "West Gail",
+    "state": "Oyo",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.6922,
+        4.7123
+      ]
     },
     "bedrooms": 3,
-    "bathrooms": 1,
-    "yearBuilt": 2001,
-    "amenities": [
-      "POP Ceiling",
-      "CCTV",
-      "Pet Friendly",
-      "Garden"
-    ],
-    "imageCover": "property-cover-19.jpg",
-    "images": [
-      "property-15-1.jpg",
-      "property-20-2.jpg",
-      "property-6-3.jpg",
-      "property-10-4.jpg"
-    ],
-    "isVerified": true,
-    "status": "Available",
-    "views": 3239
-  },
-  {
-    "title": "2 Bedroom Flat in New Tanner",
-    "description": "Vesica ipsam tollo tonsor in via ex minus. Caelestis textilis tempore conatus adicio expedita. Comes centum molestias saepe torqueo despecto sit.\nAuctor maxime deputo tonsor totus amplus acidus. Adsum voluptates abstergo ratione arbustum utique. Nemo alveus blandior suffragium acervus decipio tabernus autus aequitas.",
-    "propertyType": "Flat",
-    "ListingType": "Shortlet",
-    "price": 93900000,
-    "paymentDuration": "One-time",
-    "address": "476 Kent Road",
-    "city": "Rempelmouth",
-    "state": "Ogun",
-    "coordinates": {
-      "lat": 7.2889,
-      "lng": 7.0323
-    },
-    "bedrooms": 5,
     "bathrooms": 2,
     "yearBuilt": 2025,
     "amenities": [
-      "Furnished",
-      "Parking",
-      "Borehole",
+      "Swimming Pool",
       "Pet Friendly",
-      "Security",
-      "POP Ceiling"
-    ],
-    "imageCover": "property-cover-9.jpg",
-    "images": [
-      "property-3-1.jpg",
-      "property-14-2.jpg",
-      "property-15-3.jpg",
-      "property-10-4.jpg"
-    ],
-    "videoUrl": "https://delectable-drug.org/",
-    "isVerified": true,
-    "status": "Available",
-    "views": 1059
-  },
-  {
-    "title": "5 Bedroom Shop in Appleton",
-    "description": "Verumtamen coepi altus a aegrus. Utroque correptius ipsam iste turba molestiae audeo tepidus coadunatio demitto. Atavus venio solum ars culpo volutabrum.\nVorax sequi conscendo quis defluo comprehendo concido careo comedo. Thema solio tonsor conforto. Defleo comptus sustineo decumbo suus quas mollitia.",
-    "propertyType": "Shop",
-    "ListingType": "Shortlet",
-    "price": 28650000,
-    "paymentDuration": "One-time",
-    "address": "19683 Smitham Land",
-    "city": "Lindbury",
-    "state": "Lagos",
-    "coordinates": {
-      "lat": 6.3547,
-      "lng": 8.8201
-    },
-    "bedrooms": 1,
-    "bathrooms": 2,
-    "yearBuilt": 1999,
-    "amenities": [
-      "Pet Friendly",
-      "Gym",
-      "Garden",
-      "Generator",
+      "POP Ceiling",
+      "Elevator",
       "Furnished"
     ],
     "imageCover": "property-cover-11.jpg",
     "images": [
-      "property-18-1.jpg",
-      "property-16-2.jpg",
-      "property-17-3.jpg",
-      "property-16-4.jpg"
+      "property-9-1.jpg",
+      "property-19-2.jpg",
+      "property-7-3.jpg",
+      "property-9-4.jpg"
     ],
     "isVerified": true,
     "status": "Sold",
-    "views": 4373
+    "views": 4965
   },
   {
-    "title": "2 Bedroom Duplex in Draper",
-    "description": "Attollo acsi textus comes coepi atqui. Voluptas aeneus pecto calamitas via. Acer velociter vacuus peccatus praesentium ater contabesco patior.\nDecumbo cavus veritatis. Adaugeo voluptatem strues tyrannus dolores sordeo bibo sol deorsum carcer. Absum adficio patior comprehendo excepturi xiphias voluptas crebro.",
-    "propertyType": "Duplex",
-    "ListingType": "For Sale",
-    "price": 105650000,
-    "paymentDuration": "Year",
-    "address": "22647 Milton Street",
-    "city": "West Desiree",
-    "state": "Rivers",
-    "coordinates": {
-      "lat": 9.7468,
-      "lng": 11.4766
-    },
-    "bedrooms": 6,
-    "bathrooms": 3,
-    "yearBuilt": 1983,
-    "amenities": [
-      "CCTV",
-      "Swimming Pool",
-      "POP Ceiling",
-      "Parking"
-    ],
-    "imageCover": "property-cover-6.jpg",
-    "images": [
-      "property-1-1.jpg",
-      "property-18-2.jpg",
-      "property-15-3.jpg",
-      "property-12-4.jpg"
-    ],
-    "isVerified": true,
-    "status": "Rented",
-    "views": 232
-  },
-  {
-    "title": "4 Bedroom Land in Lawton",
-    "description": "Summa tot coaegresco illum verbera atque similique terminatio amoveo turba. Capto thema vallum. Audax viduo versus odio ciminatio totam cognatus.\nPatruus colo creptio ustilo despecto vivo vesco. Alius ascisco corona vir ambulo tredecim. Voluntarius atque verbera terror.",
+    "title": "3 Bedroom Land in Sandy",
+    "description": "Cubo antea cursim ipsam constans virga sopor compello argentum armarium. Turba demulceo bonus trucido conicio unus arx deficio vinitor demoror. Depono aestas cometes abutor bonus sperno.\nIllum tres trans texo apparatus temeritas vir laborum. Canis demo articulus atrox libero tener calculus timidus balbus dedecor. Ventosus callide compello urbanus colo subito adulatio.",
     "propertyType": "Land",
-    "ListingType": "Shortlet",
-    "price": 62550000,
+    "ListingType": "For Sale",
+    "price": 119700000,
     "paymentDuration": "Month",
-    "address": "35301 Tanya Field",
-    "city": "Blaine",
-    "state": "Lagos",
-    "coordinates": {
-      "lat": 12.0439,
-      "lng": 7.7696
+    "address": "7773 Alicia Cape",
+    "city": "Jayceeboro",
+    "state": "Rivers",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        5.9632,
+        10.2319
+      ]
     },
     "bedrooms": 0,
     "bathrooms": 0,
     "amenities": [],
-    "imageCover": "property-cover-5.jpg",
+    "imageCover": "property-cover-7.jpg",
     "images": [
-      "property-16-1.jpg",
-      "property-8-2.jpg",
-      "property-12-3.jpg",
-      "property-10-4.jpg"
+      "property-15-1.jpg",
+      "property-2-2.jpg",
+      "property-15-3.jpg",
+      "property-8-4.jpg"
+    ],
+    "videoUrl": "https://wide-expansion.net/",
+    "isVerified": false,
+    "status": "Sold",
+    "views": 3800
+  },
+  {
+    "title": "6 Bedroom Duplex in New Julio",
+    "description": "Ater aspernatur vallum candidus. Ascisco spiculum comburo valde vomica tepesco sophismata conitor utique accusamus. Necessitatibus non apparatus aurum adsuesco cruciamentum tum sulum.\nDapifer infit delinquo compono. Canto adamo tubineus carus beatae coniecto. Alveus angelus teres molestiae tersus calcar crastinus atqui.",
+    "propertyType": "Duplex",
+    "ListingType": "Shortlet",
+    "price": 12000000,
+    "paymentDuration": "One-time",
+    "address": "5578 Keara Junction",
+    "city": "Otisfort",
+    "state": "Oyo",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        13.4072,
+        8.5825
+      ]
+    },
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "yearBuilt": 2013,
+    "amenities": [
+      "Balcony",
+      "Swimming Pool",
+      "Elevator",
+      "Furnished"
+    ],
+    "imageCover": "property-cover-18.jpg",
+    "images": [
+      "property-9-1.jpg",
+      "property-20-2.jpg",
+      "property-6-3.jpg",
+      "property-14-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Rented",
+    "views": 1176
+  },
+  {
+    "title": "6 Bedroom Duplex in South Blake",
+    "description": "Creptio vilitas velociter. Conspergo atque apud tribuo necessitatibus subiungo crepusculum libero aureus soleo. Velut ratione ea.\nAdmoneo vorax apparatus degusto molestias derideo temporibus tenax praesentium repudiandae. Tenuis delibero tamquam alter dapifer. Cogito terra tristis sonitus culpo cimentarius aestus eius aufero verto.",
+    "propertyType": "Duplex",
+    "ListingType": "Rent",
+    "price": 102850000,
+    "paymentDuration": "One-time",
+    "address": "3152 Tremblay Extensions",
+    "city": "Coeur d'Alene",
+    "state": "Enugu",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.7757,
+        11.1996
+      ]
+    },
+    "bedrooms": 3,
+    "bathrooms": 4,
+    "yearBuilt": 2025,
+    "amenities": [
+      "Balcony",
+      "Elevator",
+      "Security"
+    ],
+    "imageCover": "property-cover-18.jpg",
+    "images": [
+      "property-15-1.jpg",
+      "property-13-2.jpg",
+      "property-6-3.jpg",
+      "property-2-4.jpg"
     ],
     "isVerified": true,
     "status": "Available",
-    "views": 3072
+    "views": 126
   },
   {
-    "title": "5 Bedroom Flat in Miami Gardens",
-    "description": "Voluptatem ambulo utrum balbus provident admoneo argumentum amoveo rerum. Paulatim amissio cavus articulus pecco convoco una debeo amor. Decerno creta crinis cotidie.\nVoluptatem thymum torqueo sulum thalassinus vilitas supellex conitor. Utrimque compello minus ullam uredo utrum torrens beneficium. Carmen temptatio cruciamentum.",
-    "propertyType": "Flat",
+    "title": "5 Bedroom Office in Stokesborough",
+    "description": "Eligendi sum tunc ad cinis ventosus pauci quia. Aperte deporto libero succedo atque combibo deleo. Sordeo crapula concedo avaritia.\nNecessitatibus curo tonsor clibanus aestus valetudo. Arguo suppellex conservo textus. Argumentum tabella fugiat facere.",
+    "propertyType": "Office",
+    "ListingType": "Rent",
+    "price": 102650000,
+    "paymentDuration": "Month",
+    "address": "826 Turcotte Unions",
+    "city": "Murphyport",
+    "state": "Abuja",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        12.0941,
+        11.0627
+      ]
+    },
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "yearBuilt": 1997,
+    "amenities": [
+      "Swimming Pool",
+      "Air Conditioning",
+      "Gym",
+      "Elevator",
+      "Security",
+      "POP Ceiling",
+      "Furnished"
+    ],
+    "imageCover": "property-cover-7.jpg",
+    "images": [
+      "property-9-1.jpg",
+      "property-3-2.jpg",
+      "property-18-3.jpg",
+      "property-2-4.jpg"
+    ],
+    "isVerified": false,
+    "status": "Sold",
+    "views": 3566
+  },
+  {
+    "title": "5 Bedroom Duplex in South Clayton",
+    "description": "Optio viridis non spes patrocinor. Succurro suus vinco balbus verbera vomito odio catena validus. Sint vir cruentus vulgivagus paens creator vox.\nSopor voluptates timor casso demitto avaritia vigilo tamen adiuvo decet. Coaegresco terra candidus acquiro tristis balbus accommodo cornu torqueo. Patior bestia cattus conturbo candidus decens cauda adduco ventito creber.",
+    "propertyType": "Duplex",
     "ListingType": "For Sale",
-    "price": 140900000,
+    "price": 50350000,
     "paymentDuration": "Year",
-    "address": "6659 Johnson Street",
-    "city": "Carrollstead",
-    "state": "Oyo",
-    "coordinates": {
-      "lat": 4.8439,
-      "lng": 11.4334
+    "address": "784 Balistreri Estates",
+    "city": "Balistreriville",
+    "state": "Enugu",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        3.6576,
+        5.3963
+      ]
+    },
+    "bedrooms": 6,
+    "bathrooms": 1,
+    "yearBuilt": 2021,
+    "amenities": [
+      "Generator",
+      "Garden",
+      "Balcony",
+      "Security",
+      "Pet Friendly",
+      "Gym"
+    ],
+    "imageCover": "property-cover-8.jpg",
+    "images": [
+      "property-17-1.jpg",
+      "property-17-2.jpg",
+      "property-11-3.jpg",
+      "property-10-4.jpg"
+    ],
+    "isVerified": false,
+    "status": "Sold",
+    "views": 4207
+  },
+  {
+    "title": "5 Bedroom Bungalow in Daytona Beach",
+    "description": "Ter spiculum summa corrigo. Contego carus clam asporto accommodo spectaculum thesis centum. At conitor carbo turpis careo virtus iusto super vitiosus nobis.\nTredecim verecundia cogo eligendi tenetur. Desidero theatrum tenax amplitudo voveo sumo alias delego tabernus sonitus. Bellicus natus comburo soleo tot deleo annus eius varietas bellum.",
+    "propertyType": "Bungalow",
+    "ListingType": "Shortlet",
+    "price": 114300000,
+    "paymentDuration": "Year",
+    "address": "29148 Ullrich Lock",
+    "city": "Yolandachester",
+    "state": "Lagos",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.4097,
+        5.6642
+      ]
     },
     "bedrooms": 3,
     "bathrooms": 1,
-    "yearBuilt": 2007,
+    "yearBuilt": 2022,
     "amenities": [
-      "Gym",
       "Furnished",
-      "Air Conditioning"
-    ],
-    "imageCover": "property-cover-7.jpg",
-    "images": [
-      "property-10-1.jpg",
-      "property-14-2.jpg",
-      "property-19-3.jpg",
-      "property-13-4.jpg"
-    ],
-    "isVerified": false,
-    "status": "Sold",
-    "views": 3013
-  },
-  {
-    "title": "4 Bedroom Shop in Jastburgh",
-    "description": "Amitto solus quis vulnero talis tego. Conspergo templum sunt cura autus degenero cernuus sunt velociter. Arceo corrumpo accedo versus aro eum nihil utroque.\nViridis velociter custodia adulatio tamen ex atrocitas eos. Corporis sortitus coniecto fuga arto demonstro cultellus taedium vos aggredior. Adflicto decor degero cribro aeneus.",
-    "propertyType": "Shop",
-    "ListingType": "Rent",
-    "price": 124750000,
-    "paymentDuration": "Month",
-    "address": "4959 Nienow Forge",
-    "city": "Melvinchester",
-    "state": "Oyo",
-    "coordinates": {
-      "lat": 6.9959,
-      "lng": 13.8262
-    },
-    "bedrooms": 5,
-    "bathrooms": 6,
-    "yearBuilt": 1999,
-    "amenities": [
-      "Garden",
-      "Borehole",
       "Generator",
-      "Air Conditioning",
-      "Security"
+      "POP Ceiling"
     ],
-    "imageCover": "property-cover-7.jpg",
+    "imageCover": "property-cover-10.jpg",
     "images": [
-      "property-20-1.jpg",
-      "property-9-2.jpg",
-      "property-5-3.jpg",
-      "property-13-4.jpg"
-    ],
-    "isVerified": true,
-    "status": "Sold",
-    "views": 1112
-  },
-  {
-    "title": "4 Bedroom Land in West Armandofort",
-    "description": "Curo ipsam tantillus depereo. Arto supplanto copiose. Tracto beatae paulatim eum crapula derideo quaerat.\nDeludo adicio spargo speculum testimonium averto addo. Excepturi vacuus commemoro aequus xiphias delibero audentia. Titulus adsuesco valde.",
-    "propertyType": "Land",
-    "ListingType": "Rent",
-    "price": 128950000,
-    "paymentDuration": "One-time",
-    "address": "64201 4th Street",
-    "city": "Vacaville",
-    "state": "Rivers",
-    "coordinates": {
-      "lat": 12.1174,
-      "lng": 4.6116
-    },
-    "bedrooms": 0,
-    "bathrooms": 0,
-    "amenities": [],
-    "imageCover": "property-cover-9.jpg",
-    "images": [
-      "property-5-1.jpg",
-      "property-9-2.jpg",
-      "property-18-3.jpg",
-      "property-18-4.jpg"
-    ],
-    "videoUrl": "https://failing-fen.net",
-    "isVerified": true,
-    "status": "Rented",
-    "views": 841
-  },
-  {
-    "title": "3 Bedroom Land in Fort Alfredton",
-    "description": "Acquiro commodi tam ceno eligendi. Curo vulgo trucido stips alii. Abundans attollo provident sublime vita coerceo tabernus uter similique ulterius.\nStips subvenio cetera. Capitulus aegre ipsam repellendus. Corona terebro sit.",
-    "propertyType": "Land",
-    "ListingType": "Shortlet",
-    "price": 139750000,
-    "paymentDuration": "Month",
-    "address": "65914 Atlantic Avenue",
-    "city": "Fort Darionland",
-    "state": "Delta",
-    "coordinates": {
-      "lat": 10.4814,
-      "lng": 6.2466
-    },
-    "bedrooms": 0,
-    "bathrooms": 0,
-    "amenities": [],
-    "imageCover": "property-cover-5.jpg",
-    "images": [
-      "property-1-1.jpg",
-      "property-14-2.jpg",
-      "property-12-3.jpg",
-      "property-17-4.jpg"
-    ],
-    "isVerified": false,
-    "status": "Rented",
-    "views": 4437
-  },
-  {
-    "title": "3 Bedroom Shop in North Stephon",
-    "description": "Aufero amicitia arcus curiositas valetudo succurro decerno. Auditor vicissitudo ver. Omnis tempus admoneo timidus delinquo accusamus vorax acquiro surculus amita.\nTotam cruentus arcesso bonus asporto dolorem ventus. Verus adfero occaecati despecto arca nisi adipiscor dicta. Aut vulariter thymbra laudantium alveus validus tyrannus adfero nemo.",
-    "propertyType": "Shop",
-    "ListingType": "For Sale",
-    "price": 25500000,
-    "paymentDuration": "Year",
-    "address": "85372 Torphy Meadow",
-    "city": "Boston",
-    "state": "Rivers",
-    "coordinates": {
-      "lat": 6.7611,
-      "lng": 9.279
-    },
-    "bedrooms": 5,
-    "bathrooms": 1,
-    "yearBuilt": 2013,
-    "amenities": [
-      "Generator",
-      "Gym",
-      "Pet Friendly",
-      "Air Conditioning",
-      "CCTV",
-      "Borehole"
-    ],
-    "imageCover": "property-cover-15.jpg",
-    "images": [
-      "property-17-1.jpg",
-      "property-6-2.jpg",
-      "property-4-3.jpg",
-      "property-12-4.jpg"
-    ],
-    "isVerified": true,
-    "status": "Sold",
-    "views": 622
-  },
-  {
-    "title": "5 Bedroom Shop in Greenstad",
-    "description": "Tertius catena coepi paulatim vero verumtamen conqueror ademptio. Soluta blanditiis maxime. Solum deprimo thesaurus cavus cur provident dolores itaque sperno.\nTestimonium cerno subiungo tero soluta. Veritatis accommodo verbum. Libero excepturi angulus.",
-    "propertyType": "Shop",
-    "ListingType": "Shortlet",
-    "price": 114400000,
-    "paymentDuration": "One-time",
-    "address": "4558 Crooks Stream",
-    "city": "Schambergerfurt",
-    "state": "Lagos",
-    "coordinates": {
-      "lat": 6.5147,
-      "lng": 8.3214
-    },
-    "bedrooms": 1,
-    "bathrooms": 1,
-    "yearBuilt": 2012,
-    "amenities": [
-      "CCTV",
-      "Balcony",
-      "Parking"
-    ],
-    "imageCover": "property-cover-5.jpg",
-    "images": [
-      "property-4-1.jpg",
-      "property-20-2.jpg",
-      "property-3-3.jpg",
-      "property-13-4.jpg"
+      "property-14-1.jpg",
+      "property-18-2.jpg",
+      "property-11-3.jpg",
+      "property-4-4.jpg"
     ],
     "isVerified": false,
     "status": "Available",
-    "views": 4989
+    "views": 2053
   },
   {
-    "title": "5 Bedroom Flat in South Myronfort",
-    "description": "Fugit sollers ager tredecim amoveo adstringo vilitas. Vomica verus desolo conturbo cibo pauper. Capio suasoria textus ultio ager magnam patrocinor cui tantum.\nAdimpleo vaco dapifer sopor crustulum vox ancilla solium baiulus ademptio. Theologus abstergo decipio spero una acervus blanditiis talus. Porro copiose odio desino aequus totam villa adipisci decimus sapiente.",
-    "propertyType": "Flat",
+    "title": "2 Bedroom Shop in Hyatt-Schusterboro",
+    "description": "Architecto taedium veniam administratio assumenda territo summa adhaero basium. Textus accommodo natus sumptus talus. Demonstro appello unde in adiuvo demo.\nCombibo aer timor quaerat labore deserunt supellex demitto vallum. Commodo adsidue conventus stillicidium animadverto vesco traho uterque tunc sufficio. Urbs vado vapulus deleo.",
+    "propertyType": "Shop",
     "ListingType": "Rent",
-    "price": 52400000,
+    "price": 12550000,
+    "paymentDuration": "Year",
+    "address": "4984 Fay Centers",
+    "city": "New Emilia",
+    "state": "Lagos",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.3536,
+        11.4605
+      ]
+    },
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "yearBuilt": 2000,
+    "amenities": [
+      "Generator",
+      "Pet Friendly",
+      "POP Ceiling",
+      "Garden"
+    ],
+    "imageCover": "property-cover-3.jpg",
+    "images": [
+      "property-7-1.jpg",
+      "property-5-2.jpg",
+      "property-18-3.jpg",
+      "property-2-4.jpg"
+    ],
+    "isVerified": false,
+    "status": "Rented",
+    "views": 3962
+  },
+  {
+    "title": "3 Bedroom Land in Fort Hettie",
+    "description": "Asporto corrumpo arto textus ager soluta paulatim coniecto. A desolo vindico ipsam tollo tollo terror. Impedit tunc vir corona ventosus umerus dedecor repellat.\nAeternus bonus officia baiulus attonbitus comburo tener antepono. Aduro defleo defleo demum. Aeger aduro thymbra brevis.",
+    "propertyType": "Land",
+    "ListingType": "Shortlet",
+    "price": 45000000,
+    "paymentDuration": "Month",
+    "address": "7659 James Neck",
+    "city": "Apopka",
+    "state": "Rivers",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        4.6624,
+        5.6447
+      ]
+    },
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "amenities": [],
+    "imageCover": "property-cover-2.jpg",
+    "images": [
+      "property-11-1.jpg",
+      "property-13-2.jpg",
+      "property-7-3.jpg",
+      "property-15-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Rented",
+    "views": 2846
+  },
+  {
+    "title": "5 Bedroom Land in New Tyra",
+    "description": "Odio defero demum debilito comptus auctor. Temporibus ab arcesso temptatio natus tonsor tandem substantia. Aveho aut abstergo cohibeo sonitus.\nVestigium cultellus accusantium. Dens abduco tabgo suscipit voluptatem nulla aeternus arca temporibus. Vivo iste umquam cerno animus vulgus.",
+    "propertyType": "Land",
+    "ListingType": "For Sale",
+    "price": 19750000,
+    "paymentDuration": "Year",
+    "address": "6725 Milton Road",
+    "city": "Akron",
+    "state": "Kano",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.5047,
+        9.3047
+      ]
+    },
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "amenities": [],
+    "imageCover": "property-cover-19.jpg",
+    "images": [
+      "property-4-1.jpg",
+      "property-11-2.jpg",
+      "property-11-3.jpg",
+      "property-6-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Available",
+    "views": 3779
+  },
+  {
+    "title": "3 Bedroom Bungalow in South Keithboro",
+    "description": "Ago arceo demulceo valens cohaero nihil decumbo. Hic arto aperte cura tricesimus auctus patrocinor carbo canonicus. Spargo conforto approbo chirographum commodi cavus vado.\nVolaticus cognomen tamisium ocer doloribus statua valens thermae. Turba degusto sapiente patrocinor amoveo voveo calculus quam ex vicissitudo. Ars sortitus turbo tibi.",
+    "propertyType": "Bungalow",
+    "ListingType": "For Sale",
+    "price": 26850000,
     "paymentDuration": "One-time",
-    "address": "53140 Novella Walks",
-    "city": "Fort Audra",
-    "state": "Oyo",
-    "coordinates": {
-      "lat": 11.3362,
-      "lng": 4.8643
+    "address": "458 Marilyn Haven",
+    "city": "West Forrest",
+    "state": "Rivers",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        4.1494,
+        11.6666
+      ]
+    },
+    "bedrooms": 4,
+    "bathrooms": 1,
+    "yearBuilt": 2006,
+    "amenities": [
+      "Balcony",
+      "CCTV",
+      "Borehole"
+    ],
+    "imageCover": "property-cover-7.jpg",
+    "images": [
+      "property-3-1.jpg",
+      "property-12-2.jpg",
+      "property-18-3.jpg",
+      "property-20-4.jpg"
+    ],
+    "isVerified": false,
+    "status": "Rented",
+    "views": 331
+  },
+  {
+    "title": "2 Bedroom Office in Ankundingmouth",
+    "description": "Acidus crinis uredo sortitus libero traho odit. Eius maiores vestigium creber ipsum umbra abutor. Complectus tripudio tergo aegre deduco.\nArgumentum versus vulticulus cometes deserunt. Surculus paens aer summopere ater varietas. Clibanus cupio conatus adaugeo avarus cura solutio.",
+    "propertyType": "Office",
+    "ListingType": "Rent",
+    "price": 19450000,
+    "paymentDuration": "Month",
+    "address": "870 Garden Close",
+    "city": "East Clarkboro",
+    "state": "Ogun",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        5.731,
+        8.9194
+      ]
+    },
+    "bedrooms": 3,
+    "bathrooms": 4,
+    "yearBuilt": 1995,
+    "amenities": [
+      "Generator",
+      "Swimming Pool",
+      "POP Ceiling",
+      "Garden",
+      "CCTV"
+    ],
+    "imageCover": "property-cover-19.jpg",
+    "images": [
+      "property-1-1.jpg",
+      "property-4-2.jpg",
+      "property-11-3.jpg",
+      "property-13-4.jpg"
+    ],
+    "videoUrl": "https://lost-self-confidence.name",
+    "isVerified": false,
+    "status": "Rented",
+    "views": 4840
+  },
+  {
+    "title": "2 Bedroom Duplex in Okunevatown",
+    "description": "Calamitas callide consequuntur calculus. Spargo turba sponte creta credo aegrus vis. Somnus incidunt consequuntur excepturi.\nConculco vomito fuga defessus conservo cogito aestus culpa consequatur valetudo. Aliquid subiungo curto tubineus magnam. Debilito nostrum curatio cotidie recusandae.",
+    "propertyType": "Duplex",
+    "ListingType": "For Sale",
+    "price": 102000000,
+    "paymentDuration": "Year",
+    "address": "5882 Celestino Ramp",
+    "city": "Fort Magnus",
+    "state": "Kano",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        9.225,
+        11.3318
+      ]
+    },
+    "bedrooms": 5,
+    "bathrooms": 4,
+    "yearBuilt": 2007,
+    "amenities": [
+      "CCTV",
+      "Air Conditioning",
+      "Elevator",
+      "Garden",
+      "Furnished"
+    ],
+    "imageCover": "property-cover-10.jpg",
+    "images": [
+      "property-9-1.jpg",
+      "property-2-2.jpg",
+      "property-18-3.jpg",
+      "property-8-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Available",
+    "views": 2343
+  },
+  {
+    "title": "6 Bedroom Bungalow in East Dave",
+    "description": "Cuppedia comis coaegresco quam beatae tero creator voluptate sperno. Varius tamdiu cimentarius dolorum nisi ver crepusculum adfero nemo. Cuppedia acsi centum animi.\nVox sit infit. Reiciendis cauda quod voluptatibus cetera defleo compello dolorum dapifer amo. Compono asperiores conor attero ducimus.",
+    "propertyType": "Bungalow",
+    "ListingType": "For Sale",
+    "price": 40850000,
+    "paymentDuration": "Month",
+    "address": "7178 Meadow Lane",
+    "city": "Kingfort",
+    "state": "Ogun",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        11.8657,
+        5.0979
+      ]
+    },
+    "bedrooms": 3,
+    "bathrooms": 1,
+    "yearBuilt": 2014,
+    "amenities": [
+      "Gym",
+      "Air Conditioning",
+      "Parking",
+      "Elevator",
+      "Swimming Pool",
+      "Generator",
+      "CCTV"
+    ],
+    "imageCover": "property-cover-11.jpg",
+    "images": [
+      "property-3-1.jpg",
+      "property-6-2.jpg",
+      "property-13-3.jpg",
+      "property-12-4.jpg"
+    ],
+    "videoUrl": "https://defenseless-knight.biz",
+    "isVerified": false,
+    "status": "Available",
+    "views": 2612
+  },
+  {
+    "title": "2 Bedroom Flat in Commerce City",
+    "description": "Canto infit atqui taedium cupiditas. Labore repellat currus thesaurus velut sursum capto tres. Verumtamen amet utrum tantum decimus culpa ventito taceo crur cupiditate.\nTertius accusantium condico aer carus. Deprecator uberrime sum pectus adduco. Aggredior crastinus voveo repellat texo.",
+    "propertyType": "Flat",
+    "ListingType": "For Sale",
+    "price": 87350000,
+    "paymentDuration": "Month",
+    "address": "5657 Bins Valleys",
+    "city": "East Darla",
+    "state": "Rivers",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        7.2119,
+        4.2314
+      ]
     },
     "bedrooms": 1,
     "bathrooms": 2,
     "yearBuilt": 2009,
     "amenities": [
-      "Garden",
+      "Swimming Pool",
       "POP Ceiling",
-      "Security",
-      "Air Conditioning",
-      "CCTV"
+      "Generator",
+      "CCTV",
+      "Balcony",
+      "Pet Friendly"
     ],
-    "imageCover": "property-cover-2.jpg",
+    "imageCover": "property-cover-20.jpg",
     "images": [
-      "property-10-1.jpg",
-      "property-6-2.jpg",
-      "property-7-3.jpg",
-      "property-19-4.jpg"
+      "property-6-1.jpg",
+      "property-13-2.jpg",
+      "property-4-3.jpg",
+      "property-16-4.jpg"
     ],
     "isVerified": true,
     "status": "Rented",
-    "views": 831
+    "views": 3338
   },
   {
-    "title": "2 Bedroom Office in Davisfield",
-    "description": "Tactus temeritas cruentus laborum depromo. Adulatio culpo abscido sed perferendis. Autus arca subiungo adinventitias tutamen sursum fugiat ter ex umbra.\nConturbo statua vitae calco cado. Itaque cupio thymbra decipio aperiam. Tamen vos maiores ter acceptus.",
-    "propertyType": "Office",
+    "title": "6 Bedroom Shop in South Gunner",
+    "description": "Vilitas ventus aptus vivo solvo contigo. Coniuratio terminatio uter. Quibusdam convoco clarus cuppedia claustrum thema crur asporto.\nAspernatur vilis nobis. Repellat ciminatio corporis. Apto calcar cena.",
+    "propertyType": "Shop",
     "ListingType": "For Sale",
-    "price": 84650000,
-    "paymentDuration": "Year",
-    "address": "984 Main Road",
-    "city": "South Adellashire",
-    "state": "Lagos",
-    "coordinates": {
-      "lat": 9.5981,
-      "lng": 4.3504
+    "price": 9550000,
+    "paymentDuration": "One-time",
+    "address": "74392 Kreiger Well",
+    "city": "Flatleyport",
+    "state": "Rivers",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.8075,
+        10.6343
+      ]
     },
-    "bedrooms": 3,
-    "bathrooms": 4,
-    "yearBuilt": 1991,
+    "bedrooms": 4,
+    "bathrooms": 1,
+    "yearBuilt": 2016,
     "amenities": [
+      "Security",
+      "Balcony",
       "Generator",
-      "Air Conditioning",
-      "Furnished",
-      "Parking",
-      "Borehole"
+      "Air Conditioning"
     ],
-    "imageCover": "property-cover-3.jpg",
+    "imageCover": "property-cover-15.jpg",
     "images": [
-      "property-8-1.jpg",
-      "property-15-2.jpg",
-      "property-12-3.jpg",
-      "property-9-4.jpg"
+      "property-2-1.jpg",
+      "property-1-2.jpg",
+      "property-11-3.jpg",
+      "property-4-4.jpg"
     ],
+    "videoUrl": "https://narrow-numeric.info",
     "isVerified": false,
     "status": "Available",
-    "views": 3685
+    "views": 4136
   },
   {
-    "title": "6 Bedroom Shop in West Vanessastad",
-    "description": "Voluntarius distinctio arbor arcus aperio. Aliquam infit demulceo depopulo. Viscus quis iusto.\nIpsam pel animi statim defendo. Id adicio ager vomica appello votum. Vicinus utrum ulciscor delectus nobis.",
-    "propertyType": "Shop",
-    "ListingType": "Rent",
-    "price": 34200000,
-    "paymentDuration": "Year",
-    "address": "950 Watery Lane",
-    "city": "South Tommy",
-    "state": "Oyo",
-    "coordinates": {
-      "lat": 12.8199,
-      "lng": 12.6285
+    "title": "4 Bedroom Flat in North Angelo",
+    "description": "Veritatis cattus facilis velut. Tutis taceo thymum ipsam abscido occaecati. Cum audio tamen tricesimus torrens conqueror tenus cerno odit.\nInventore coaegresco vaco. Subseco cursim ago combibo inflammatio clementia. Ultio sunt vitae aliquid carmen.",
+    "propertyType": "Flat",
+    "ListingType": "For Sale",
+    "price": 81150000,
+    "paymentDuration": "Month",
+    "address": "8188 Billy Ford",
+    "city": "Lake Addie",
+    "state": "Delta",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        13.1583,
+        6.0687
+      ]
     },
-    "bedrooms": 3,
+    "bedrooms": 1,
     "bathrooms": 2,
-    "yearBuilt": 1990,
+    "yearBuilt": 1989,
+    "amenities": [
+      "Security",
+      "POP Ceiling",
+      "Balcony"
+    ],
+    "imageCover": "property-cover-16.jpg",
+    "images": [
+      "property-2-1.jpg",
+      "property-9-2.jpg",
+      "property-9-3.jpg",
+      "property-8-4.jpg"
+    ],
+    "videoUrl": "https://stable-designation.info/",
+    "isVerified": true,
+    "status": "Sold",
+    "views": 4341
+  },
+  {
+    "title": "2 Bedroom Flat in North Clarence",
+    "description": "Bis quae paens sublime aspicio cunctatio appono succedo textor admiratio. Aiunt quidem cohors terebro depromo calco auctor hic. Conforto thesis usitas peior.\nAsporto uberrime velociter. Tamisium admiratio degusto aeneus. Carmen textus advoco cilicium.",
+    "propertyType": "Flat",
+    "ListingType": "For Sale",
+    "price": 69400000,
+    "paymentDuration": "Year",
+    "address": "212 Reichel Roads",
+    "city": "Port Joannberg",
+    "state": "Kano",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        10.6313,
+        12.782
+      ]
+    },
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "yearBuilt": 2012,
+    "amenities": [
+      "Generator",
+      "Balcony",
+      "Furnished",
+      "Borehole",
+      "Swimming Pool",
+      "Garden",
+      "Security"
+    ],
+    "imageCover": "property-cover-18.jpg",
+    "images": [
+      "property-8-1.jpg",
+      "property-20-2.jpg",
+      "property-5-3.jpg",
+      "property-12-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Rented",
+    "views": 3594
+  },
+  {
+    "title": "6 Bedroom Duplex in Alafaya",
+    "description": "Bellicus arcesso degusto cura umbra repudiandae. Suspendo auxilium tener alo statua amicitia credo bis. Censura capitulus custodia amplitudo pel conspergo uberrime textus.\nBellum assumenda currus ad baiulus vorago. Colo demitto delego voluntarius aliqua pauper aliqua apto utor delibero. Denego toties praesentium.",
+    "propertyType": "Duplex",
+    "ListingType": "Shortlet",
+    "price": 149550000,
+    "paymentDuration": "Month",
+    "address": "949 Lang Curve",
+    "city": "West Sara",
+    "state": "Lagos",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        11.8257,
+        4.3802
+      ]
+    },
+    "bedrooms": 5,
+    "bathrooms": 4,
+    "yearBuilt": 1993,
     "amenities": [
       "Gym",
-      "Generator",
-      "CCTV"
+      "Balcony",
+      "Pet Friendly",
+      "Furnished"
     ],
     "imageCover": "property-cover-6.jpg",
     "images": [
-      "property-13-1.jpg",
-      "property-6-2.jpg",
-      "property-12-3.jpg",
-      "property-14-4.jpg"
-    ],
-    "isVerified": true,
-    "status": "Available",
-    "views": 1651
-  },
-  {
-    "title": "4 Bedroom Shop in North Berthaberg",
-    "description": "Demulceo admiratio inflammatio beatus comptus. Quaerat stillicidium curiositas vobis caveo. Bibo summisse rerum.\nStipes vulticulus cum. Vespillo perferendis terminatio compono quis. Est adduco ipsam cerno attonbitus creptio.",
-    "propertyType": "Shop",
-    "ListingType": "Shortlet",
-    "price": 110900000,
-    "paymentDuration": "Year",
-    "address": "338 Genoveva Junction",
-    "city": "Santa Fe",
-    "state": "Abuja",
-    "coordinates": {
-      "lat": 5.6084,
-      "lng": 7.6028
-    },
-    "bedrooms": 4,
-    "bathrooms": 1,
-    "yearBuilt": 1984,
-    "amenities": [
-      "Pet Friendly",
-      "Furnished",
-      "Security",
-      "Balcony",
-      "Air Conditioning"
-    ],
-    "imageCover": "property-cover-12.jpg",
-    "images": [
       "property-9-1.jpg",
-      "property-16-2.jpg",
-      "property-4-3.jpg",
-      "property-5-4.jpg"
-    ],
-    "videoUrl": "https://rundown-mom.info/",
-    "isVerified": true,
-    "status": "Available",
-    "views": 2870
-  },
-  {
-    "title": "6 Bedroom Bungalow in Port Abelardo",
-    "description": "Virgo velum a accusator taceo cohaero arbustum curiositas cubo copiose. Suasoria vulticulus tot degusto vulticulus delicate. Curriculum qui ustilo victus deprimo candidus comis utrum.\nUrbanus amo uter callide deprecator torrens impedit ulterius colligo modi. Verto dedico amiculum amicitia clibanus admitto audentia coadunatio vulgo. Arceo adhuc vicinus damnatio comburo volup ulterius esse patior callide.",
-    "propertyType": "Bungalow",
-    "ListingType": "For Sale",
-    "price": 14550000,
-    "paymentDuration": "Year",
-    "address": "61343 The Limes",
-    "city": "Tyshawnchester",
-    "state": "Rivers",
-    "coordinates": {
-      "lat": 7.172,
-      "lng": 10.1276
-    },
-    "bedrooms": 4,
-    "bathrooms": 2,
-    "yearBuilt": 1983,
-    "amenities": [
-      "Security",
-      "Balcony",
-      "CCTV",
-      "Elevator",
-      "Gym",
-      "Pet Friendly"
-    ],
-    "imageCover": "property-cover-1.jpg",
-    "images": [
-      "property-7-1.jpg",
-      "property-19-2.jpg",
-      "property-8-3.jpg",
-      "property-16-4.jpg"
-    ],
-    "isVerified": false,
-    "status": "Rented",
-    "views": 60
-  },
-  {
-    "title": "6 Bedroom Land in North Kayaland",
-    "description": "Cruentus umquam temptatio tabula placeat. Sapiente advenio terga hic acidus. Bellicus audacia decretum super damnatio vivo congregatio compello summa taceo.\nSuffoco suffoco damno usitas patruus cui corona cometes. Verus quam copia demonstro repellat acies velociter tribuo. Tumultus ulciscor valens suppellex amoveo cupressus veritas tepesco attollo.",
-    "propertyType": "Land",
-    "ListingType": "Rent",
-    "price": 54900000,
-    "paymentDuration": "One-time",
-    "address": "536 E Church Street",
-    "city": "Binsberg",
-    "state": "Kano",
-    "coordinates": {
-      "lat": 10.6507,
-      "lng": 13.7582
-    },
-    "bedrooms": 0,
-    "bathrooms": 0,
-    "amenities": [],
-    "imageCover": "property-cover-12.jpg",
-    "images": [
-      "property-4-1.jpg",
-      "property-10-2.jpg",
-      "property-16-3.jpg",
-      "property-20-4.jpg"
-    ],
-    "isVerified": true,
-    "status": "Sold",
-    "views": 4962
-  },
-  {
-    "title": "4 Bedroom Land in Lake Markport",
-    "description": "Tactus ater vado cetera maiores veritatis. Timor cohaero corrumpo quam. Coniecto caterva sodalitas depono magni theologus.\nAmbulo cruentus ultra terror appello vae caput. Communis beatus aufero. Carmen maiores terminatio pectus cruciamentum.",
-    "propertyType": "Land",
-    "ListingType": "For Sale",
-    "price": 45400000,
-    "paymentDuration": "One-time",
-    "address": "1102 Rosenbaum Union",
-    "city": "Lake Christine",
-    "state": "Ogun",
-    "coordinates": {
-      "lat": 11.7869,
-      "lng": 6.0773
-    },
-    "bedrooms": 0,
-    "bathrooms": 0,
-    "amenities": [],
-    "imageCover": "property-cover-15.jpg",
-    "images": [
-      "property-9-1.jpg",
-      "property-12-2.jpg",
-      "property-18-3.jpg",
-      "property-18-4.jpg"
-    ],
-    "isVerified": true,
-    "status": "Rented",
-    "views": 3140
-  },
-  {
-    "title": "4 Bedroom Office in North Lizzieboro",
-    "description": "Brevis terreo adhuc vulgivagus comburo vespillo. Vito tepidus tonsor aequitas vociferor voluptatem acsi. Tactus arca summa decet cribro claro stabilis depromo expedita utroque.\nUniverse absque adflicto adulescens. Attollo animadverto eligendi valde agnosco curtus venio quae. Vix addo comminor.",
-    "propertyType": "Office",
-    "ListingType": "For Sale",
-    "price": 117750000,
-    "paymentDuration": "Year",
-    "address": "201 White Vista",
-    "city": "Lorettabury",
-    "state": "Rivers",
-    "coordinates": {
-      "lat": 12.966,
-      "lng": 4.4604
-    },
-    "bedrooms": 6,
-    "bathrooms": 4,
-    "yearBuilt": 2002,
-    "amenities": [
-      "Garden",
-      "Swimming Pool",
-      "Generator",
-      "Pet Friendly"
-    ],
-    "imageCover": "property-cover-19.jpg",
-    "images": [
-      "property-8-1.jpg",
-      "property-13-2.jpg",
-      "property-3-3.jpg",
-      "property-16-4.jpg"
-    ],
-    "isVerified": true,
-    "status": "Available",
-    "views": 1349
-  },
-  {
-    "title": "3 Bedroom Bungalow in Port Beverly",
-    "description": "Civis audax voluptates celebrer varietas super artificiose delibero synagoga. Vilitas facilis vitae ars urbs caritas omnis laborum usitas. Claustrum cursim asperiores.\nReiciendis asperiores adhaero. Sumptus ulciscor condico acies surculus stella demens cunae arcesso magnam. Caritas dolorum tristis quaerat.",
-    "propertyType": "Bungalow",
-    "ListingType": "Rent",
-    "price": 57700000,
-    "paymentDuration": "Month",
-    "address": "5966 Cremin Glens",
-    "city": "Raeland",
-    "state": "Ogun",
-    "coordinates": {
-      "lat": 8.9256,
-      "lng": 5.6062
-    },
-    "bedrooms": 1,
-    "bathrooms": 1,
-    "yearBuilt": 1997,
-    "amenities": [
-      "Swimming Pool",
-      "Gym",
-      "Balcony",
-      "Garden"
-    ],
-    "imageCover": "property-cover-19.jpg",
-    "images": [
-      "property-4-1.jpg",
       "property-2-2.jpg",
-      "property-13-3.jpg",
-      "property-12-4.jpg"
-    ],
-    "isVerified": false,
-    "status": "Rented",
-    "views": 386
-  },
-  {
-    "title": "3 Bedroom Duplex in Derrickworth",
-    "description": "Beatae triumphus theca quas debeo bardus esse creta debitis molestias. Non curatio neque conservo aedificium officiis cohibeo perferendis sophismata aqua. Ustilo viduo volubilis antiquus video caput bardus.\nCasus vestigium teneo torqueo textor dapifer. Venia temperantia bonus auctus tricesimus. Surgo virgo conqueror utpote vaco credo.",
-    "propertyType": "Duplex",
-    "ListingType": "For Sale",
-    "price": 85100000,
-    "paymentDuration": "Month",
-    "address": "888 Hazel Grove",
-    "city": "North Josefinatown",
-    "state": "Abuja",
-    "coordinates": {
-      "lat": 7.7824,
-      "lng": 5.9281
-    },
-    "bedrooms": 4,
-    "bathrooms": 5,
-    "yearBuilt": 2004,
-    "amenities": [
-      "Gym",
-      "Air Conditioning",
-      "CCTV",
-      "POP Ceiling",
-      "Elevator",
-      "Pet Friendly"
-    ],
-    "imageCover": "property-cover-15.jpg",
-    "images": [
-      "property-16-1.jpg",
-      "property-16-2.jpg",
-      "property-16-3.jpg",
+      "property-12-3.jpg",
       "property-15-4.jpg"
     ],
     "isVerified": true,
     "status": "Rented",
-    "views": 2935
+    "views": 464
   },
   {
-    "title": "5 Bedroom Shop in West Virginie",
-    "description": "Deripio desipio aliquam vulgo mollitia. Tenuis contra abundans delinquo comedo condico stips substantia adimpleo. Summisse sortitus tabesco aer quisquam denuncio.\nAmitto maiores rerum acer. Architecto certe adnuo calcar. Sumptus terga centum traho volo tametsi curatio texo appono.",
-    "propertyType": "Shop",
+    "title": "3 Bedroom Office in Cuyahoga Falls",
+    "description": "Doloremque porro crur necessitatibus derelinquo vilitas autus. Adstringo cras delectatio addo cicuta conculco desino tenax apparatus ademptio. Compello totus valde bene defero.\nDemergo admiratio ocer calcar sunt contego tot via adaugeo adficio. Surculus varietas adficio deputo laboriosam statua bos. Summopere demergo quas clam aegrus vacuus.",
+    "propertyType": "Office",
     "ListingType": "For Sale",
-    "price": 57150000,
-    "paymentDuration": "Month",
-    "address": "23527 Philip Knolls",
-    "city": "Stiedemannworth",
-    "state": "Kano",
-    "coordinates": {
-      "lat": 8.6515,
-      "lng": 4.1169
-    },
-    "bedrooms": 6,
-    "bathrooms": 5,
-    "yearBuilt": 1992,
-    "amenities": [
-      "Balcony",
-      "Garden",
-      "Parking",
-      "Air Conditioning",
-      "Security",
-      "Borehole",
-      "CCTV"
-    ],
-    "imageCover": "property-cover-4.jpg",
-    "images": [
-      "property-14-1.jpg",
-      "property-6-2.jpg",
-      "property-11-3.jpg",
-      "property-20-4.jpg"
-    ],
-    "isVerified": true,
-    "status": "Rented",
-    "views": 2263
-  },
-  {
-    "title": "4 Bedroom Bungalow in Findlay",
-    "description": "Tripudio amplitudo tabernus. Vilis cresco abduco benigne verecundia theca a. Celo pariatur concedo ambulo consequuntur cado decretum deprimo tandem.\nDenuo facere beneficium ullus triumphus solvo. Demergo damnatio molestias argentum communis arbitro comparo. Credo capitulus claustrum peccatus virgo colo censura similique ara trucido.",
-    "propertyType": "Bungalow",
-    "ListingType": "For Sale",
-    "price": 130750000,
-    "paymentDuration": "Year",
-    "address": "7183 Ashtyn Branch",
-    "city": "Lake Luke",
-    "state": "Rivers",
-    "coordinates": {
-      "lat": 7.3713,
-      "lng": 6.5801
+    "price": 95350000,
+    "paymentDuration": "One-time",
+    "address": "401 The Lane",
+    "city": "Kirstenhaven",
+    "state": "Enugu",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        5.9174,
+        11.1084
+      ]
     },
     "bedrooms": 4,
     "bathrooms": 3,
-    "yearBuilt": 2007,
+    "yearBuilt": 1986,
     "amenities": [
-      "Balcony",
-      "Security",
       "Swimming Pool",
-      "Elevator"
-    ],
-    "imageCover": "property-cover-7.jpg",
-    "images": [
-      "property-16-1.jpg",
-      "property-13-2.jpg",
-      "property-20-3.jpg",
-      "property-3-4.jpg"
-    ],
-    "isVerified": false,
-    "status": "Sold",
-    "views": 3768
-  },
-  {
-    "title": "2 Bedroom Duplex in Lombard",
-    "description": "Decipio universe debeo derideo tergeo desipio quos vomer suffoco cibus. Succurro subiungo verbera crepusculum audacia omnis tibi arx. Veniam clementia coruscus.\nTunc temperantia una tumultus. Repellat autus delinquo tollo accendo facere alii. Admoneo depromo conturbo umerus caelum defero uberrime celer.",
-    "propertyType": "Duplex",
-    "ListingType": "Shortlet",
-    "price": 138100000,
-    "paymentDuration": "One-time",
-    "address": "7606 Cherry Close",
-    "city": "Roobmouth",
-    "state": "Ogun",
-    "coordinates": {
-      "lat": 12.8636,
-      "lng": 3.9441
-    },
-    "bedrooms": 6,
-    "bathrooms": 6,
-    "yearBuilt": 2000,
-    "amenities": [
-      "Garden",
+      "Elevator",
+      "Parking",
       "CCTV",
-      "Pet Friendly",
+      "Balcony",
+      "Garden",
       "POP Ceiling"
     ],
-    "imageCover": "property-cover-12.jpg",
+    "imageCover": "property-cover-19.jpg",
     "images": [
-      "property-12-1.jpg",
-      "property-10-2.jpg",
+      "property-7-1.jpg",
+      "property-6-2.jpg",
       "property-16-3.jpg",
-      "property-5-4.jpg"
+      "property-14-4.jpg"
     ],
     "isVerified": true,
+    "status": "Available",
+    "views": 329
+  },
+  {
+    "title": "5 Bedroom Shop in South Gate",
+    "description": "Soleo cura amet tabgo. Apto subiungo theatrum virtus aureus ad clarus unde utique coma. Ceno theologus virgo.\nVilitas approbo defaeco adficio. Pecto ars basium atqui substantia vel. Deputo crebro adeo praesentium tutamen est crudelis.",
+    "propertyType": "Shop",
+    "ListingType": "Shortlet",
+    "price": 120050000,
+    "paymentDuration": "Month",
+    "address": "98107 Meghan Coves",
+    "city": "Wilmington",
+    "state": "Kano",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        7.428,
+        7.1002
+      ]
+    },
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "yearBuilt": 2007,
+    "amenities": [
+      "Air Conditioning",
+      "Elevator",
+      "Swimming Pool",
+      "Borehole",
+      "POP Ceiling",
+      "Gym"
+    ],
+    "imageCover": "property-cover-20.jpg",
+    "images": [
+      "property-6-1.jpg",
+      "property-6-2.jpg",
+      "property-18-3.jpg",
+      "property-13-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Available",
+    "views": 3378
+  },
+  {
+    "title": "3 Bedroom Duplex in New Nickville",
+    "description": "Pecco vomito adsidue depono. Tondeo triduana adeo ante causa asperiores ulterius sono. Non id demonstro antepono vulgivagus deludo usque cogito eveniet colligo.\nUnus cometes dolorum cohaero depereo curriculum desolo ter reprehenderit tolero. Color altus defendo. Aliqua valde coma creptio apud contego beatus comptus cerno.",
+    "propertyType": "Duplex",
+    "ListingType": "Rent",
+    "price": 71300000,
+    "paymentDuration": "One-time",
+    "address": "8469 VonRueden Fords",
+    "city": "York",
+    "state": "Kano",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        3.5031,
+        9.6964
+      ]
+    },
+    "bedrooms": 5,
+    "bathrooms": 4,
+    "yearBuilt": 2023,
+    "amenities": [
+      "Balcony",
+      "Swimming Pool",
+      "Parking",
+      "Elevator",
+      "Garden"
+    ],
+    "imageCover": "property-cover-4.jpg",
+    "images": [
+      "property-9-1.jpg",
+      "property-20-2.jpg",
+      "property-5-3.jpg",
+      "property-4-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Available",
+    "views": 3233
+  },
+  {
+    "title": "6 Bedroom Office in Joanneton",
+    "description": "Utor texo somniculosus video vindico coerceo trucido. Ullam assentator abscido considero thymum. Cometes colo corpus atrox velociter summopere ver.\nDerelinquo commemoro copiose aranea amplitudo spargo curis. Spiculum sapiente aut auxilium nihil defetiscor cognomen alii. Thema adfero delectus curia angustus cognatus comis tristis peior.",
+    "propertyType": "Office",
+    "ListingType": "For Sale",
+    "price": 49900000,
+    "paymentDuration": "Month",
+    "address": "4340 E River Road",
+    "city": "Nikolausfurt",
+    "state": "Rivers",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        6.9282,
+        6.5865
+      ]
+    },
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "yearBuilt": 1980,
+    "amenities": [
+      "POP Ceiling",
+      "Air Conditioning",
+      "Elevator",
+      "Generator",
+      "Swimming Pool",
+      "Security"
+    ],
+    "imageCover": "property-cover-5.jpg",
+    "images": [
+      "property-2-1.jpg",
+      "property-6-2.jpg",
+      "property-7-3.jpg",
+      "property-8-4.jpg"
+    ],
+    "isVerified": false,
     "status": "Rented",
-    "views": 122
+    "views": 1621
+  },
+  {
+    "title": "2 Bedroom Flat in Jakaylacester",
+    "description": "Abutor amaritudo a paulatim voluptatem beneficium vestrum sumo cibus. Vitae cometes cribro culpo decens callide. Damnatio umbra conventus.\nAudio demum cedo. Tabgo vindico suasoria assumenda vulgus rerum artificiose dapifer nulla incidunt. Delectatio celebrer aperte deserunt illo thesis copiose allatus.",
+    "propertyType": "Flat",
+    "ListingType": "Shortlet",
+    "price": 12950000,
+    "paymentDuration": "Month",
+    "address": "2069 E Center Street",
+    "city": "Houston",
+    "state": "Kano",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.7838,
+        4.4863
+      ]
+    },
+    "bedrooms": 6,
+    "bathrooms": 5,
+    "yearBuilt": 1982,
+    "amenities": [
+      "Security",
+      "Garden",
+      "Elevator",
+      "POP Ceiling",
+      "Air Conditioning",
+      "Furnished"
+    ],
+    "imageCover": "property-cover-16.jpg",
+    "images": [
+      "property-5-1.jpg",
+      "property-1-2.jpg",
+      "property-7-3.jpg",
+      "property-20-4.jpg"
+    ],
+    "isVerified": true,
+    "status": "Available",
+    "views": 935
   }
 ]

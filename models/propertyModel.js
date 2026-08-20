@@ -41,9 +41,16 @@ const propertySchema = new mongoose.Schema(
     },
     city: String,
     state: String,
-    coordinates: {
-      lat: Number,
-      lng: Number,
+    location: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        default: "Point",
+      },
+      coordinates: {
+        type: [Number],
+        required: true,
+      },
     },
 
     // 4.) Property Details
@@ -91,6 +98,19 @@ const propertySchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+propertySchema.index(
+  {
+    title: "text",
+    description: "text",
+    propertyType: "text",
+    ListingType: "text",
+    address: "text",
+    amenities: "text",
+  },
+  { weights: { title: 10, address: 5, amenities: 4, description: 2 } },
+);
+propertySchema.index({ location: "2dsphere" });
 
 const Property = new mongoose.model("Property", propertySchema);
 

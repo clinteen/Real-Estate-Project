@@ -7,6 +7,10 @@ const router = express.Router();
 
 router.route("/update-refreshToken").post(authController.updateRefreshToken);
 
+router.post("/forgot-password", authController.sendPasswordLink);
+
+router.post("/reset-password/:resetToken", authController.resetPassword);
+
 router.patch(
   "/updateMe",
   authController.protectResources,

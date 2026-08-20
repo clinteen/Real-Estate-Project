@@ -35,7 +35,7 @@ function generateFakeAgent() {
     email: faker.internet.email().toLowerCase(),
     role: "agent",
     password: "testpassword123",
-    confirmPassword: "testpasswor123", // 16 chars, clears the 12-char minlength
+    confirmPassword: "testpassword123", // 16 chars, clears the 12-char minlength
   };
 }
 
