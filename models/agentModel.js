@@ -9,7 +9,7 @@ const agentSchema = new mongoose.Schema({
   agencyName: String,
   licenseNo: String,
   phoneNo: {
-    type: Number,
+    type: String,
     required: [true, "Please input your phone number"],
   },
   bio: String,
@@ -17,7 +17,10 @@ const agentSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
-  rating: Number,
+  rating: {
+    type: Number,
+    default: 0,
+  },
   properties: [
     {
       type: mongoose.Schema.ObjectId,
@@ -25,3 +28,7 @@ const agentSchema = new mongoose.Schema({
     },
   ],
 });
+
+const AgentModel = mongoose.model("Agent", agentSchema);
+
+module.exports = AgentModel;
