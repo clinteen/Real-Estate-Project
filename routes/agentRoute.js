@@ -5,7 +5,7 @@ const authController = require("../controllers/authController");
 
 const router = express.Router();
 
-router.use(authController.protectResource);
+router.use(authController.protectResources);
 
 router.route("/become-an-agent").post(agentController.becomeAnAgent);
 
