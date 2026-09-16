@@ -1,0 +1,104 @@
+extends ../accountNav 
+
+block nav_content 
+    form#create_listing_form(enctype='multipart/form-data') 
+        section 
+            h1 Basic Info 
+            
+            div 
+                label(for='title') Title 
+                input(type='text', id='title') 
+            
+            div 
+                label(for='description') Description 
+                textarea(name="", id='description')
+
+            div 
+                -const property_types = ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
+                label(for='propertyType') Property Type 
+                select(name='property_types', id='propertyType')
+                    option
+                    each item in property_types 
+                        option(value=`${item}`)= item
+
+            div 
+                -const listing_types = ["For Sale", "Rent", "Shortlet"]
+                label(for='listingType') Listing Type 
+                select(name='listing_types', id='ListingType')
+                    option()
+                    each item in listing_types 
+                        option(value=`${item}`)= item 
+
+        section 
+            h1 Price and Payment 
+            
+            div 
+                label(for='price') Price 
+                input(type='number', id='price')
+
+            div 
+                -const payment_duration = ["Year", "Month", "One-time"]
+                label(for='paymentDuration') Payment Duration 
+                select(name='payment_duration', id='paymentDuration')
+                    option
+                    each item in payment_duration 
+                        option(value=`${item}`)= item 
+        
+        section 
+            h1 Location 
+
+            div 
+                label(for='address') Address 
+                input(type='text', id='address')
+            
+            div 
+                label(for='city') City 
+                input(type='text', id='city')
+
+            div 
+                label(for='state') State 
+                input(type='text', id='state')
+
+            div 
+                label Location/Coordinates
+                input(type='number', id='lat', placeholder='latitude', step='any')
+                input(type='number', id='lng', placeholder='longitude', step='any')
+
+        section 
+            h1 Property Details
+
+            div 
+                label(for='bedrooms') Bedrooms 
+                input(type='number', id='bedrooms')
+
+            div 
+                label(for='bathrooms') Bathrooms 
+                input(type='number', id='bathrooms') 
+
+            div 
+                label(for='yearBuilt') Year Built 
+                input(type='number', id='yearBuilt')
+
+        section 
+            h1 Listing Photos and Videos 
+
+            div 
+                label(for='images') Images 
+                input(type='file', id='images', multiple)
+
+            div 
+                label(for='videos') Videos 
+                input(type='file', id='videos', multiple)
+
+        section 
+            h1 Status 
+
+            div 
+                -const status = ["Available", "Rented", "Not Furnished", "Building In Progress"]
+                label(for='status') Status 
+                select(name='status', id='status')
+                    option 
+                    each item in status 
+                        option(value=`${item}`)= item
+
+        button Create Listing

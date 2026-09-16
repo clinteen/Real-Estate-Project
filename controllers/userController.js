@@ -16,9 +16,17 @@ exports.createUser = factoryController.createResource(UserModel, reqBody);
 
 exports.getAllUsers = factoryController.getAllResource(UserModel);
 
+exports.getSingleUser = factoryController.getSingleResource(UserModel);
+
 exports.updateUser = factoryController.updateResource(UserModel, reqBody);
 
 exports.deleteUser = factoryController.deleteResource(UserModel);
+
+exports.getMe = (req, res, next) => {
+  req.params.id = req.user.id;
+
+  next();
+};
 
 exports.updateMe = async (req, res, next) => {
   if (req.body.password || req.body.confirmPassword)

@@ -17,6 +17,13 @@ router.patch(
   userController.updateMe,
 );
 
+router.get(
+  "/me",
+  authController.protectResources,
+  userController.getMe,
+  userController.getSingleUser,
+);
+
 router.patch(
   "/updateMy-password",
   authController.protectResources,

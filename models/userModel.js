@@ -37,7 +37,11 @@ const userSchema = new mongoose.Schema(
     },
     favourites: {
       type: mongoose.Schema.ObjectId,
-      ref: "Listing",
+      ref: "Property",
+    },
+    recentlyViewed: {
+      type: mongoose.Schema.ObjectId,
+      ref: "Property",
     },
     role: {
       type: String,

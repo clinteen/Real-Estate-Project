@@ -2,10 +2,13 @@ const express = require("express");
 
 const agentController = require("../controllers/agentController");
 const authController = require("../controllers/authController");
+const propertyRouter = require("./propertiesRoute");
 
 const router = express.Router();
 
-router.use(authController.protectResources);
+router.use("/:agentId/properties", propertyRouter);
+
+// router.use(authController.protectResources);
 
 router.route("/become-an-agent").post(agentController.becomeAnAgent);
 

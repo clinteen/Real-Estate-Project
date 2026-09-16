@@ -1,0 +1,13 @@
+extends ../accountNav 
+
+block nav_content 
+    section 
+        for property in properties 
+            div 
+                h1= property.title 
+                p= property.price
+                a(href=`/properties/${property.slug}`)
+                    button Details
+
+
+            

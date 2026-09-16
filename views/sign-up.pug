@@ -1,0 +1,21 @@
+extends base
+
+block content 
+    form 
+        div 
+            label(for='name') Name 
+            input#name(type='text')
+        div 
+            label(for='email') Email 
+            input#email(type="email")
+        div 
+            label(for='password') Password 
+            input#password(type='password')
+        div 
+            label(for='confirmPassword') Confirm Password 
+            input#confirmPassword(type='confirmPassword')
+
+        button Sign Up! 
+        span Already Have an account?
+        span 
+            a(href="/login") Login

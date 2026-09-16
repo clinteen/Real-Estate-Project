@@ -1,0 +1,87 @@
+extends base 
+
+block content 
+
+    main
+        section 
+            span= property.ListingType
+            h1= property.title
+            h2 Price: #{property.price} $ / #{property.paymentDuration}
+        
+        section 
+            h2 Description
+            p= property.description 
+
+        section
+            h2 Property Features 
+            for feature in property.amenities 
+                span= feature
+
+        section 
+            h2 Property Details 
+            div 
+                div 
+                    span Listed By 
+                    span #{property.agent.name}
+                div 
+                    span Listing Status 
+                    span #{property.ListingType}
+                div 
+                    span Bedrooms 
+                    span #{property.bedrooms} 
+                div 
+                    span Bathrooms 
+                    span #{property.bathrooms} 
+                div 
+                    span Toilets 
+                    span #{property.bathrooms} 
+                div 
+                    span Year Built 
+                    span #{property.yearBuilt} 
+
+        section 
+            h2 Maps and Location 
+            div 
+                p #{property.address}    
+
+        section 
+            h2 Leave a Reply 
+            p Your email address will not be published
+            span Required field are marked with *
+
+            div 
+                p Your Rating 
+
+            form 
+                input(type='textarea', placeholder='Your Comment *')
+                input(type='text', placeholder='Your Name *')
+                input(type='email', placeholder='Your Email *')
+                button Post Comment
+
+        section 
+            h2 Marketed By: 
+            div 
+                h1= property.agent.name
+                h2= property.agent.officeAddress 
+                p= `Member since ${property.agent.createdAt.toLocaleString('en-us', {month: 'long', year: 'numeric'})}`
+                a(href=`/agents/${property.agent.agencyName}`)
+                    button View More Properties from this agent 
+
+        section 
+            h2 Make an Inquiry about this Property 
+
+            form 
+                input(type='text', placeholder='Your Name *')
+                input(type='email', placeholder='Your Email *')
+                input(type='textarea', placeholder='Your Message *')
+                button Make Inquiry
+
+        section 
+            h2 Related Properties
+
+            for item in relatedProperties
+                div 
+                    h1= item.title 
+                    p= item.price    
+                    a(href=`/properties/${item.slug}`)
+                        button Details 

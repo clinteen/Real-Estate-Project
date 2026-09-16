@@ -1,0 +1,84 @@
+extends base
+
+mixin realEstateSteps(icon, title, text)
+    div 
+        img(src="", alt="")
+        h1= title 
+        p= text 
+
+block content 
+
+    main 
+        article 
+            h1 Buy or Rent Properties with no Commission
+
+        article 
+            section
+                each property in properties 
+                    div 
+                        h1= property.title 
+                        p= property.price    
+                        p= property.featured
+                        a(href=`/properties/${property.slug}`)
+                            button Details 
+
+                a(href="")
+                    button Browse More Properties 
+
+        article 
+            div 
+                img(src="", alt="")
+            div 
+                h1 Modern Space and Premium Design 
+                p Lorem ipsum dolor sit amet, consectetur adipisicing elit. Id aut deleniti vel, velit quaerat odit ipsam eum sed pariatur reiciendis.
+                a(href="")
+                    button Search Property 
+
+        section 
+            h1 How it works? 
+            h2 Find a perfect Home 
+
+            article 
+                +realEstateSteps('#', 'Find Real Estate', 'testing')
+                +realEstateSteps('#', 'Meet a Realtor', 'testing')
+                +realEstateSteps('#', 'Get the Documents', 'testing')
+                +realEstateSteps('#', 'Take the keys', 'testing')
+
+        section 
+            div 
+                h1 Discover a new way of living 
+                p Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, blanditiis.
+
+            form(action="")
+                h1 Make an Inquiry 
+                p Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, natus?
+
+                input(placeholder='Your name*')
+                input(placeholder='Your email*')
+                input(placeholder='Your phone Number*') 
+
+                button Make an Inquiry
+                
+        section 
+            h1 Our Experts can help you make the renovation
+
+            article 
+                +realEstateSteps('#', 'Find Inspiration', 'testing')
+                +realEstateSteps('#', 'Find architect or Designer', 'testing')
+                +realEstateSteps('#', 'Begin Renovation', 'testing')
+
+            div 
+                img(src="", alt="")
+                                  
+        section 
+            div 
+                h1 Find a Home that truly suits you 
+                p Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, blanditiis.
+
+            form(action="")
+                h1 Sign to Our Newsletter
+                p Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, natus?
+
+                input(placeholder='Your email*')
+
+                button Sign up            

@@ -14,14 +14,14 @@ const reqBody = (req) => {
     city: req.body.city,
     state: req.body.state,
     address: req.body.address,
-    coordinates: req.body.coordinates,
+    location: req.body.location,
     bedrooms: req.body.bedrooms,
     bathrooms: req.body.bathrooms,
     yearBuilt: req.body.yearBuilt,
     imageCover: req.body.imageCover,
     images: req.body.images,
-    videoUrl: req.body.videoUrl,
-    agent: req.body.agent,
+    videos: req.body.videos,
+    agent: req.body.agent || req.agent._id,
     status: req.body.status,
     isVerified: req.body.isVerified,
   };
@@ -29,7 +29,11 @@ const reqBody = (req) => {
 
 // exports.getAllProperties = factoryController.getAllResource(PropertyModel);
 exports.getAllProperties = async (req, res, next) => {
-  const features = new ApiFeatures(req.query, PropertyModel.find())
+  let filter = {};
+
+  if (req.params.agentId) filter = { agent: req.params.agentId };
+
+  const features = new ApiFeatures(req.query, PropertyModel.find(filter))
     .filter()
     .textSearch()
     .geoSearch()
@@ -44,6 +48,14 @@ exports.getAllProperties = async (req, res, next) => {
     length: document.length,
     document,
   });
+};
+
+exports.getSingleProperty = factoryController.getSingleResource(PropertyModel);
+
+exports.parseLocationField = (req, res, next) => {
+  req.body.location = JSON.parse(req.body.location);
+
+  next();
 };
 
 exports.createProperties = factoryController.createResource(

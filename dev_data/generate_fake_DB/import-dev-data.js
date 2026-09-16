@@ -16,6 +16,7 @@ dotenv.config({ path: `${__dirname}/../../config.env` });
 // ⚠️ Adjust these paths/names to match your actual model files
 const Property = require("../../models/propertyModel");
 const User = require("../../models/userModel");
+const Agent = require("../../models/agentModel");
 
 const DB = process.env.DATABASE;
 
@@ -29,7 +30,7 @@ const NUM_AGENTS = 20;
 
 // Matches userModel.js: name, email, password (min 12 chars), role.
 // No passwordConfirm field on this schema.
-function generateFakeAgent() {
+function generateFakeUsers() {
   return {
     name: faker.person.fullName(),
     email: faker.internet.email().toLowerCase(),
@@ -39,13 +40,39 @@ function generateFakeAgent() {
   };
 }
 
+function generateFakeAgents(user) {
+  return {
+    user: user._id,
+    agencyName: faker.company.name(),
+    licenseNo: `RE-${faker.string.numeric(6)}`,
+    phoneNo: faker.helpers.replaceSymbols("###########"),
+    whatsappNo: faker.helpers.replaceSymbols("###########"),
+    officeAddress: faker.location.streetAddress({ useFullAddress: true }),
+    bio: faker.lorem.paragraph(),
+    rating: faker.number.float({ min: 1, max: 5, fractionDigits: 1 }),
+  };
+}
+
+const agentProperties = async (agentId) => {
+  const propertiesOfAgent = await Property.find({ agent: agentId });
+  // console.log(`${propertiesOfAgent.length} properties found`);
+
+  return propertiesOfAgent;
+};
+
 const importData = async () => {
   try {
-    // 1. Create fake agents
-    const agents = await User.create(
-      Array.from({ length: NUM_AGENTS }, generateFakeAgent),
+    // 1. Create fake users
+    const users = await User.create(
+      Array.from({ length: NUM_AGENTS }, generateFakeUsers),
       { validateBeforeSave: true },
     );
+
+    // Create fake agents from the fake users
+    const agents = await Agent.create(Array.from(users, generateFakeAgents), {
+      validateBeforeSave: true,
+    });
+
     console.log(`✅ Created ${agents.length} fake agent users`);
 
     // 2. Assign a random agent to each property
@@ -58,6 +85,15 @@ const importData = async () => {
     console.log(
       `✅ ${propertiesWithAgents.length} properties successfully loaded`,
     );
+
+    await Promise.all(
+      agents.map(async (agent) => {
+        const props = await agentProperties(agent._id);
+
+        agent.properties = props.map((item) => item._id);
+        await agent.save({ validateBeforeSave: false });
+      }),
+    );
   } catch (err) {
     console.error(err);
   }
@@ -68,6 +104,7 @@ const deleteData = async () => {
   try {
     await Property.deleteMany();
     await User.deleteMany({ role: "agent" });
+    await Agent.deleteMany();
     console.log("🗑️  Properties and fake agents successfully deleted");
   } catch (err) {
     console.error(err);

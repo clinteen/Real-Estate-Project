@@ -1,0 +1,48 @@
+extends base
+
+block content 
+    section 
+        h1= agent.agencyName 
+        p= agent.officeAddress
+        p= `An Agent on the website since ${agent.createdAt.toLocaleString('en-us', {month: 'long', year: 'numeric'})}`
+        p= agent.phoneNo 
+        p= agent.whatsappNo
+        p= agent.user.email
+
+    section 
+        h1 Feel free to write this agent 
+        p Save your time and easily rent or sell your property with the lowest commission on real estate.
+
+        form(action="")
+            input(type='text', placeholder='Your name*')         
+            input(type='text', placeholder='Your email*')         
+            input(type='textarea', placeholder='Message')
+            button Send a Message
+
+    section 
+        h1= `About ${agent.user.name}`
+        p= agent.bio
+
+    section 
+        h1 Listings from this Agency 
+
+        aside 
+            for item in agentProperties
+                div 
+                    h1= item.title
+                    p= item.price
+                    a(href=`/properties/${item.slug}`)
+                        button Details 
+
+
+
+
+
+
+
+
+
+
+
+
+        

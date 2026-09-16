@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const slugify = require("slugify");
 
 const propertySchema = new mongoose.Schema(
   {
@@ -70,13 +71,13 @@ const propertySchema = new mongoose.Schema(
 
     imageCover: String,
     images: [String],
-    videoUrl: String,
+    videos: [String],
 
     // 6.) Relationship + Status
 
     agent: {
       type: mongoose.Schema.ObjectId,
-      ref: "User",
+      ref: "Agent",
       required: true,
     },
     isVerified: {
@@ -85,7 +86,7 @@ const propertySchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["Available", "Rented", "Sold"],
+      enum: ["Available", "Rented", "Not Furnished", "Building in Progress"],
       default: "Available",
     },
 
@@ -95,6 +96,11 @@ const propertySchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    featured: {
+      type: Boolean,
+      default: false,
+    },
+    slug: String,
   },
   { timestamps: true },
 );
@@ -111,6 +117,11 @@ propertySchema.index(
   { weights: { title: 10, address: 5, amenities: 4, description: 2 } },
 );
 propertySchema.index({ location: "2dsphere" });
+propertySchema.index({ slug: 1 });
+
+propertySchema.pre("save", async function () {
+  this.slug = slugify(this.title, { lower: true, strict: true });
+});
 
 const Property = new mongoose.model("Property", propertySchema);
 

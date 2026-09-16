@@ -16,9 +16,13 @@
   "main": "index.js",
   "scripts": {
     "start": "nodemon server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css:watch": "vite build --watch",
+    "build:css": "vite build",
+    "dev": "concurrently \"npm run start\" \"npm run build:css:watch\""
   },
   "dependencies": {
+    "axios": "^1.20.0",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
     "cookieparser": "^0.1.0",
@@ -27,10 +31,19 @@
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.9.0",
+    "morgan": "^1.11.0",
+    "multer": "^2.3.0",
+    "pug": "^3.0.4",
+    "sharp": "^0.35.4",
     "slugify": "^1.6.9",
     "validator": "^13.15.35"
   },
   "devDependencies": {
-    "@faker-js/faker": "^10.5.0"
+    "@faker-js/faker": "^10.5.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "autoprefixer": "^10.5.4",
+    "concurrently": "^10.0.5",
+    "postcss": "^8.5.26",
+    "tailwindcss": "^4.3.3"
   }
 }

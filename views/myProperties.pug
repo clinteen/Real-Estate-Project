@@ -1,0 +1,17 @@
+extends accountNav 
+
+block nav_content
+
+    if savedProperties
+        section 
+            for item in savedProperties 
+                div 
+                    h1= item.title 
+                    p= item.price 
+                    a(href=`/properties/${item.slug}`)
+                        button Details 
+    else
+        div 
+            h1 You haven't saved any properties 
+            a(href="")
+                button Explore Properties 

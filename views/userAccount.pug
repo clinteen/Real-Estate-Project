@@ -1,0 +1,27 @@
+extends accountNav 
+
+block nav_content
+    div 
+        p Name: #{user.name}
+        p Email: #{user.email}
+        p Role: #{user.role === 'user' ? 'Buyer' : user.role } 
+
+        h1 Choose Your Preferred Houses 
+        div
+            - const houses = ['Duplex', 'Bungalow', 'Office', 'Apartment', 'Flat', 'Land']
+            for item, i in houses
+                label(for=`houseType-${i}`)= item 
+                input(type='radio', id=`houseType-${i}`)
+        button Edit Profile
+        
+    if agent 
+        div 
+            p Agency Name: #{agent.agencyName}
+            p Phone No: #{agent.phoneNo}
+            p Whatsapp No: #{agent.whatsappNo}
+            p Office Address: #{agent.officeAddress}
+            p Bio: #{agent.bio}
+
+            button Edit Agent Profile
+
+

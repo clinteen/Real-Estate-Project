@@ -1,0 +1,22 @@
+extends base
+
+mixin sideNav(text, link)
+    li 
+        a(href=`${link}`)
+            p= text
+
+block content
+    nav 
+        ul 
+            +sideNav('profile', '/account/profile')
+            +sideNav('view Inquiries')
+            +sideNav('Saved properties', '/account/favourites')
+            +sideNav('Recently Viewed')
+
+            if agent 
+                +sideNav('Post a Listing', '/account/agents/create-new-listing')
+                +sideNav('View All Listings', '/account/agents/view-all-listings')
+
+    block nav_content
+
+

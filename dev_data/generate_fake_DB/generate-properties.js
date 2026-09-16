@@ -82,6 +82,7 @@ function generateProperty() {
     isVerified: faker.datatype.boolean({ probability: 0.6 }),
     status: faker.helpers.arrayElement(STATUSES),
     views: faker.number.int({ min: 0, max: 5000 }),
+    featured: faker.datatype.boolean({ probability: 0.5 }),
   };
 }
 

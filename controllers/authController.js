@@ -2,12 +2,14 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 
 const UserModel = require("../models/userModel");
+const AgentModel = require("../models/agentModel");
 const factoryController = require("../utils/factoryController");
 const AppError = require("../utils/AppError");
+const { sendProtectToken } = require("../middleware/sendProtectToken");
 
 const signAccessToken = (id) => {
   return jwt.sign({ id }, process.env.ACCESS_TOKEN_SECRET, {
-    expiresIn: "15m",
+    expiresIn: "1m",
   });
 };
 
@@ -26,12 +28,13 @@ const sendUserToken = async (res, user, statusCode) => {
     .update(refreshToken)
     .digest("hex");
 
-  await user.refreshTokens.push({ token: hashedToken });
+  // await user.refreshTokens.push({ token: hashedToken });
+  user.refreshTokens.push({ token: hashedToken });
   await user.save({ validateBeforeSave: false });
 
   res.cookie("accessToken", accessToken, {
     httpOnly: true,
-    maxAge: 15 * 60 * 1000, // 15 minutes,
+    maxAge: 60 * 60 * 1000, // 15 minutes,
     // expires: new Date(Date.now() + 15 * 60 * 1000), // 15 minutes
     secure: process.env.NODE_ENV === "production" ? true : false,
   });
@@ -39,7 +42,8 @@ const sendUserToken = async (res, user, statusCode) => {
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production" ? true : false,
-    path: "/api/v1/users/update-refreshToken",
+    // path: "/api/v1/users/update-refreshToken",
+    path: "/",
     maxAge: 30 * 24 * 60 * 60 * 1000,
   });
 
@@ -62,10 +66,11 @@ exports.register = async (req, res, next) => {
     role: req.body.role,
   });
 
-  sendUserToken(res, user, 201);
+  await sendUserToken(res, user, 201);
 };
 
 exports.login = async (req, res, next) => {
+  console.log("Login route hit");
   const user = await UserModel.findOne({ email: req.body.email }).select(
     "+password",
   );
@@ -78,7 +83,7 @@ exports.login = async (req, res, next) => {
   if (!correctPassword)
     return next(new AppError("The password is incorrect!", 400));
 
-  sendUserToken(res, user, 200);
+  await sendUserToken(res, user, 200);
 };
 
 exports.logout = (req, res) => {
@@ -93,9 +98,11 @@ exports.logout = (req, res) => {
     path: "/api/v1/users/update-refreshToken",
   });
 
-  res.status(200).json({
-    status: "success",
-  });
+  // res.status(200).json({
+  //   status: "success",
+  // });
+
+  res.redirect("/");
 };
 
 exports.protectResources = async (req, res, next) => {
@@ -110,38 +117,175 @@ exports.protectResources = async (req, res, next) => {
   } else if (req.cookies.accessToken) {
     token = req.cookies.accessToken;
   }
-
+  // console.log(token);
   if (!token) {
-    return next(
-      new AppError("You are not logged in, Please log in to get access", 401),
-    );
+    // return next(
+    //   new AppError("You are not logged in, Please log in to get access", 401),
+    // );
+    return res.redirect("/login");
   }
 
-  // 2.) Verify the token
+  try {
+    // 2.) Verify the token
 
-  const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+    const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
 
-  // 3.) Check if the user still exist in the database
+    // 3.) Check if the user still exist in the database
 
-  const currentUser = await UserModel.findOne({ _id: decoded.id });
+    const currentUser = await UserModel.findOne({ _id: decoded.id });
 
-  if (!currentUser)
-    return next(
-      new AppError("The user belonging to this token no longer exists", 400),
-    );
+    if (!currentUser)
+      return next(
+        new AppError("The user belonging to this token no longer exists", 400),
+      );
 
-  // 4.) Check if the user has changed passwords
+    // 4.) Check if the user has changed passwords
 
-  const userChangedPassword = currentUser.changedPassword(decoded.iat);
+    const userChangedPassword = currentUser.changedPassword(decoded.iat);
 
-  if (userChangedPassword)
-    return next(
-      new AppError("The User has changed password, Please log in again!", 400),
-    );
+    if (userChangedPassword)
+      return next(
+        new AppError(
+          "The User has changed password, Please log in again!",
+          400,
+        ),
+      );
 
-  // 5.) Store the user in the request object
+    // 5.) Store the user in the request object
 
-  req.user = currentUser;
+    req.user = currentUser;
+    res.locals.user = currentUser;
+
+    return next();
+  } catch (err) {
+    if (err.name === "TokenExpiredError") {
+      try {
+        const refreshToken = req.cookies.refreshToken;
+        if (!refreshToken) {
+          return next(new AppError("There is no refreshToken", 401));
+          // return res.redirect("/login");
+        }
+
+        // Verify the refresh Token
+
+        const decodedRefreshToken = jwt.verify(
+          refreshToken,
+          process.env.REFRESH_TOKEN_SECRET,
+        );
+        const user = await UserModel.findById(decodedRefreshToken.id);
+
+        const hashedToken = crypto
+          .createHash("sha256")
+          .update(refreshToken)
+          .digest("hex");
+
+        const userRefreshToken = user.refreshTokens.filter(
+          (rt) => rt.token === hashedToken,
+        );
+
+        if (!user || !userRefreshToken.length == 1) {
+          return next(new AppError("There is no user", 401));
+          // return res.redirect("/login");
+        }
+        user.refreshTokens = user.refreshTokens.filter(
+          (rt) => rt.token !== hashedToken,
+        );
+
+        await sendProtectToken(res, user);
+
+        res.locals.user = user;
+        req.user = user;
+
+        return next();
+      } catch (refreshErr) {
+        console.log(refreshErr);
+        return next(refreshErr);
+        // return res.redirect("/login");
+      }
+    } else {
+      return next(err);
+      // return res.redirect("/login");
+    }
+  }
+};
+
+exports.isUserLoggedIn = async (req, res, next) => {
+  if (req.cookies.accessToken) {
+    try {
+      // 1.) Check if user is logged in and get the token
+      let token = req.cookies.accessToken;
+
+      // 2.) Verify the token
+
+      const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+
+      // 3.) Check if the user still exist in the database
+
+      const currentUser = await UserModel.findOne({ _id: decoded.id });
+
+      if (!currentUser) return next();
+
+      // 4.) Check if the user has changed passwords
+
+      const userChangedPassword = currentUser.changedPassword(decoded.iat);
+
+      if (userChangedPassword) return next();
+
+      // 5.) Store the user in the request object
+
+      req.user = currentUser;
+      res.locals.user = currentUser;
+
+      return next();
+    } catch (err) {
+      if (err.name === "TokenExpiredError") {
+        try {
+          const refreshToken = req.cookies.refreshToken;
+          if (!refreshToken) {
+            return next(new AppError("There is no refreshToken", 401));
+            // return res.redirect("/login");
+          }
+
+          // Verify the refresh Token
+
+          const decodedRefreshToken = jwt.verify(
+            refreshToken,
+            process.env.REFRESH_TOKEN_SECRET,
+          );
+          const user = await UserModel.findById(decodedRefreshToken.id);
+
+          const hashedToken = crypto
+            .createHash("sha256")
+            .update(refreshToken)
+            .digest("hex");
+
+          const userRefreshToken = user.refreshTokens.filter(
+            (rt) => rt.token === hashedToken,
+          );
+
+          if (!user || userRefreshToken.length !== 1) {
+            return next(new AppError("There is no user", 401));
+            // return res.redirect("/login");
+          }
+          user.refreshTokens = user.refreshTokens.filter(
+            (rt) => rt.token !== hashedToken,
+          );
+
+          await sendProtectToken(res, user);
+
+          res.locals.user = user;
+          req.user = user;
+
+          return next();
+        } catch (refreshErr) {
+          console.log(refreshErr);
+          return next(refreshErr);
+          // return res.redirect("/login");
+        }
+      }
+      return next();
+    }
+  }
 
   next();
 };
@@ -164,7 +308,7 @@ exports.updateRefreshToken = async (req, res, next) => {
   let token;
 
   if (!req.cookies.refreshToken)
-    return next(new AppError("You are not logged in, Please log in!", 400));
+    return next(new AppError("You are not logged in, Please log in!", 401));
 
   token = req.cookies.refreshToken;
 
@@ -188,7 +332,7 @@ exports.updateRefreshToken = async (req, res, next) => {
 
   // 4.) Issue new tokens and delete the old one
 
-  sendUserToken(res, user, 200);
+  await sendUserToken(res, user, 200);
 };
 
 exports.sendPasswordLink = async (req, res, next) => {
@@ -236,7 +380,7 @@ exports.resetPassword = async (req, res, next) => {
 
   // 4.) Save the user new password and log the user in
 
-  sendUserToken(res, user, 200);
+  await sendUserToken(res, user, 200);
 };
 
 exports.updateMyPassword = async (req, res, next) => {
@@ -257,5 +401,28 @@ exports.updateMyPassword = async (req, res, next) => {
 
   await user.save();
 
-  sendUserToken(res, user, 200);
+  await sendUserToken(res, user, 200);
+};
+
+exports.isAgent = async (req, res, next) => {
+  const agent = await AgentModel.findOne({ user: req.user._id });
+
+  if (!agent) return next();
+
+  req.agent = agent;
+  res.locals.agent = agent;
+
+  next();
+};
+
+exports.protectAgentResource = async (req, res, next) => {
+  const agent = await AgentModel.findOne({ user: req.user._id });
+
+  if (!agent)
+    return next(new AppError("Unauthorized! You are not an agent", 403));
+
+  req.agent = agent;
+  res.locals.agent = agent;
+
+  next();
 };

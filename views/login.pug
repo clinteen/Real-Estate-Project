@@ -1,0 +1,16 @@
+extends base
+
+block content 
+
+    form#loginForm 
+        div 
+            label(for='email') Email 
+            input#email(type="email")
+        div 
+            label(for='password') Password 
+            input#password(type='password')
+        
+        button Login 
+        span Don't Have an account 
+        span 
+            a(href='/sign-up') Sign Up.

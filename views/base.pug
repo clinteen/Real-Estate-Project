@@ -1,0 +1,40 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/css/style.css")
+        title Real Estate Website || #{title}
+    body
+        header 
+            nav 
+                ul 
+                    a(href="/") 
+                        li Home 
+                    a(href="") 
+                        li Services 
+                    a(href="")
+                        li About 
+                    a(href="")
+                        li Project
+
+                //- - console.log(user)
+                if user 
+                    div 
+                        a(href='/account/profile')
+                            button= user.name.split(' ')[0]
+                        a(href="/logout")
+                            button Logout
+                else 
+                    a(href="/login")
+                        button Login
+
+        h1(class= "bg-pink-50") Welcome to the Real Estate Website
+
+        block content
+
+        footer
+
+    script(type="module", src="/js/main.js") 
+
+
