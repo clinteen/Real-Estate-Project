@@ -1,6 +1,8 @@
 const mongoose = require("mongoose");
 const slugify = require("slugify");
 
+const AgentModel = require("./agentModel");
+
 const propertySchema = new mongoose.Schema(
   {
     // 1.) Basic Info
@@ -121,6 +123,16 @@ propertySchema.index({ slug: 1 });
 
 propertySchema.pre("save", async function () {
   this.slug = slugify(this.title, { lower: true, strict: true });
+});
+
+propertySchema.pre("save", async function () {
+  const agent = await AgentModel.findByIdAndUpdate(
+    this.agent._id,
+    { $push: { properties: this._id } },
+    { returnDocument: "after" },
+  );
+
+  console.log(agent);
 });
 
 const Property = new mongoose.model("Property", propertySchema);
