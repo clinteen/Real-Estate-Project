@@ -4,11 +4,14 @@ const InquiryModel = require("../models/inquiryModel");
 
 const reqBody = (req) => {
   return {
-    user: req.body.user,
+    user: req.user._id || req.body.user,
+    agent: req.body.agent,
+    property: req.body.property,
     phoneNo: req.body.phoneNo,
     email: req.body.email,
     visitDate: req.body.visitDate,
     message: req.body.message,
+    status: req.body.status,
   };
 };
 

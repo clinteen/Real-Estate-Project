@@ -1,104 +1,123 @@
 extends ../accountNav 
 
-block nav_content 
-    form#create_listing_form(enctype='multipart/form-data') 
-        section 
-            h1 Basic Info 
+block nav_content
+
+    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 min-h-[calc(100vh-56px)]')
+        form#create_listing_form(enctype='multipart/form-data' class='space-y-4') 
+            section(class='space-y-2') 
+                h1(class='font-bold text-2xl') Basic Info 
+                
+                section(class='flex flex-wrap gap-3') 
+                    div(class='flex flex-col gap-1 w-[49%]') 
+                        label(for='title' class='font-medium') Title *
+                        input(type='text', id='title' placeholder='e.g. 3 Bedroom Bungalow in Agip' class='h-12 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white') 
+                    
+                    div(class='flex flex-col gap-1 w-[49%]') 
+                        label(for='description' class='font-medium') Description 
+                        textarea(name="", id='description' class='h-12 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+
+                    div(class='flex flex-col gap-1 w-[49%]')  
+                        -const property_types = ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
+                        label(for='propertyType' class='font-medium') Property Type 
+                        select(name='property_types', id='propertyType' class='h-9 px-1 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                            option
+                            each item in property_types 
+                                option(value=`${item}`)= item
+
+                    div(class='flex flex-col gap-1 w-[49%]')  
+                        -const listing_types = ["For Sale", "Rent", "Shortlet"]
+                        label(for='ListingType' class='font-medium') Listing Type 
+                        select(name='listing_types', id='ListingType'  class='h-9 px-1 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                            option()
+                            each item in listing_types 
+                                option(value=`${item}`)= item 
+
+            section(class='space-y-2') 
+                h1(class='font-bold text-2xl') Price and Payment 
+                
+                section(class='flex gap-3')
+                    div(class='flex flex-col gap-1 w-[49%]')  
+                        label(for='price' class='font-medium') Price 
+                        input(type='number', id='price'  class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+
+                    div(class='flex flex-col gap-1 w-[49%]')  
+                        -const payment_duration = ["Year", "Month", "One-time"]
+                        label(for='paymentDuration' class='font-medium') Payment Duration 
+                        select(name='payment_duration', id='paymentDuration'  class='h-9 px-1 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                            option
+                            each item in payment_duration 
+                                option(value=`${item}`)= item 
             
-            div 
-                label(for='title') Title 
-                input(type='text', id='title') 
+            section(class='space-y-2') 
+                h1(class='font-bold text-2xl') Location 
+
+                section(class='flex gap-3')
+                    div(class='flex flex-col gap-1 w-[24%]') 
+                        label(for='address' class='font-medium') Address 
+                        input(type='text', id='address' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                    
+                    div(class='flex flex-col gap-1 w-[24%]')  
+                        label(for='city' class='font-medium') City 
+                        input(type='text', id='city' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+
+                    div(class='flex flex-col gap-1 w-[24%]')  
+                        label(for='state' class='font-medium') State 
+                        input(type='text', id='state' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+
+                    div(class='flex flex-col gap-1 w-[24%]')  
+                        label(class='font-medium') Location/Coordinates
+                        div(class='flex gap-3')
+                            input(type='number', id='lat', placeholder='latitude', step='any' class='w-[48%] h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                            input(type='number', id='lng', placeholder='longitude', step='any' class='w-[48%] h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+
+            section(class='space-y-2') 
+                h1(class='font-bold text-2xl') Property Details
+
+                section(class='flex flex-wrap gap-3')
+                    div(class='flex flex-col gap-1 w-[32%]')  
+                        label(for='bedrooms' class='font-medium') Bedrooms 
+                        input(type='number', id='bedrooms' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+
+                    div(class='flex flex-col gap-1 w-[32%]')  
+                        label(for='bathrooms' class='font-medium') Bathrooms 
+                        input(type='number', id='bathrooms' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white') 
+
+                    div(class='flex flex-col gap-1 w-[32%]')  
+                        label(for='yearBuilt' class='font-medium') Year Built 
+                        input(type='number', id='yearBuilt' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+
+                    div(class='w-full flex flex-col gap-1')
+                        h1(class='font-medium') Amenities
+
+                        -const amenities = ['Parking', 'Pool', 'Air Conditioning', 'Gym', 'Pet Friendly', 'Security', '24hrs Electricity']
+                        div(class='grid grid-cols-4 gap-y-1')
+                            for item in amenities 
+                                div(class='flex gap-1')
+                                    input(type='checkbox' id=`${item}`)
+                                    label(for=`${item}`)= item
+            section(class='space-y-2') 
+                h1(class='font-bold text-2xl') Listing Photos and Videos 
+
+                section(class='flex gap-3')
+                    div(class='flex flex-col gap-1 w-[49%]') 
+                        label(for='images' class='font-medium') Property Images 
+                        input(type='file', id='images', multiple class='px-[28%] py-10 bg-white rounded-lg border-dashed border-2 border-gray-400 hover:cursor-pointer')
+
+                    div(class='flex flex-col gap-1 w-[49%]')  
+                        label(for='videos' class='font-medium') Property Videos 
+                        input(type='file', id='videos', multiple class='px-[28%] py-10 bg-white rounded-lg border-dashed border-2 border-gray-400 hover:cursor-pointer')
+
+            section 
+                h1(class='font-bold text-2xl') Property Status 
+
+                div(class='flex flex-col gap-1 w-[20%]') 
+                    -const status = ["Available", "Rented", "Not Furnished", "Building In Progress"]
+                    label(for='status' class='font-medium') Status 
+                    select(name='status', id='status' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                        option 
+                        each item in status 
+                            option(value=`${item}`)= item
+ 
             
-            div 
-                label(for='description') Description 
-                textarea(name="", id='description')
-
-            div 
-                -const property_types = ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
-                label(for='propertyType') Property Type 
-                select(name='property_types', id='propertyType')
-                    option
-                    each item in property_types 
-                        option(value=`${item}`)= item
-
-            div 
-                -const listing_types = ["For Sale", "Rent", "Shortlet"]
-                label(for='listingType') Listing Type 
-                select(name='listing_types', id='ListingType')
-                    option()
-                    each item in listing_types 
-                        option(value=`${item}`)= item 
-
-        section 
-            h1 Price and Payment 
-            
-            div 
-                label(for='price') Price 
-                input(type='number', id='price')
-
-            div 
-                -const payment_duration = ["Year", "Month", "One-time"]
-                label(for='paymentDuration') Payment Duration 
-                select(name='payment_duration', id='paymentDuration')
-                    option
-                    each item in payment_duration 
-                        option(value=`${item}`)= item 
-        
-        section 
-            h1 Location 
-
-            div 
-                label(for='address') Address 
-                input(type='text', id='address')
-            
-            div 
-                label(for='city') City 
-                input(type='text', id='city')
-
-            div 
-                label(for='state') State 
-                input(type='text', id='state')
-
-            div 
-                label Location/Coordinates
-                input(type='number', id='lat', placeholder='latitude', step='any')
-                input(type='number', id='lng', placeholder='longitude', step='any')
-
-        section 
-            h1 Property Details
-
-            div 
-                label(for='bedrooms') Bedrooms 
-                input(type='number', id='bedrooms')
-
-            div 
-                label(for='bathrooms') Bathrooms 
-                input(type='number', id='bathrooms') 
-
-            div 
-                label(for='yearBuilt') Year Built 
-                input(type='number', id='yearBuilt')
-
-        section 
-            h1 Listing Photos and Videos 
-
-            div 
-                label(for='images') Images 
-                input(type='file', id='images', multiple)
-
-            div 
-                label(for='videos') Videos 
-                input(type='file', id='videos', multiple)
-
-        section 
-            h1 Status 
-
-            div 
-                -const status = ["Available", "Rented", "Not Furnished", "Building In Progress"]
-                label(for='status') Status 
-                select(name='status', id='status')
-                    option 
-                    each item in status 
-                        option(value=`${item}`)= item
-
-        button Create Listing
+            div(class='flex justify-end') 
+                button(class='font-medium text-white px-3 py-1 rounded-sm bg-blue-600 hover:cursor-pointer') Create Listing

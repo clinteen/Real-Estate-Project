@@ -1,0 +1,37 @@
+extends accountNav 
+
+block nav_content
+    aside(class='col-start-2 p-10 bg-gray-100 space-y-6')
+
+        div(class='space-y-1') 
+            h1(class='text-3xl font-bold') Settings 
+            p(class='font-medium') Manage your account preferences, security, and privacy settings. 
+
+        section(class='flex flex-col rounded-lg shadow-xl p-4 bg-white space-y-1') 
+            div(class='flex flex-col')
+                span(class='font-medium text-[1.1rem]') Profile Settings 
+                span(class='font-medium text-[0.8rem]') Update Your personal profile and photo
+
+            div(class='space-y-2')
+                div(class='w-20 h-20 rounded-[50%] bg-blue-500') 
+                    img(src="", alt="")
+                div(class='flex gap-2') 
+                    button(class='bg-blue-600 rounded-sm px-2 py-1 text-white font-medium hover:cursor-pointer') Change Photo 
+                    button(class='border-2 border-gray-500 text-gray-500 px-1.5 rounded-sm hover:cursor-pointer') Remove 
+
+        section(class='flex flex-col rounded-lg shadow-xl p-4 bg-white space-y-1')  
+            div 
+                h1(class='text-[1.1rem] font-medium') Personal Information 
+                span(class='font-medium text-[0.8rem]') Update Your Personal Details 
+
+            form(action="" class='flex flex-col py-2 space-y-2 w-[45%]')
+                div(class='flex flex-col')
+                    label(for='name' class='font-medium') Full Name 
+                    p(for='text' id='name' class='border-2 rounded-sm border-gray-400 p-1')= user.name
+
+                div(class='flex flex-col')
+                    label(for='email' class='font-medium') Email Address 
+                    p(for='text' id='email' class='border-2 rounded-sm border-gray-400 p-1')= user.email
+
+                button(class='p-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer w-fit self-end') Edit Profile 
+            

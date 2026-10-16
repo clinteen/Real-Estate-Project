@@ -6,30 +6,47 @@ html(lang="en")
         link(rel="stylesheet" href="/css/style.css")
         title Real Estate Website || #{title}
     body
-        header 
-            nav 
-                ul 
-                    a(href="/") 
-                        li Home 
+
+        div(id='backdrop' class='hidden min-h-screen min-w-screen fixed')
+        div(id='gallery_container' class='hidden fixed w-full min-h-screen flex-col gap-y-5 bg-[#000000c0] z-101')
+            p(id='close_btn' class='flex justify-center rounded-[50%] font-medium leading-7 w-10 h-10 px-2 mt-3 mr-3 self-end text-red-600 text-3xl border-red-600 border-2 hover:cursor-pointer') x
+            
+            div(class='mx-auto flex items-center gap-2')
+                span(id='prev_btn' class='text-[0.8rem] font-medium text-white p-2 border-2 bg-blue-400 rounded-lg hover:cursor-pointer') Prev
+                img(src='' id='gallery_img' class='w-180 h-110 rounded-lg')
+                span(id='next_btn' class='text-[0.8rem] font-medium text-white p-2 border-2 bg-blue-400 rounded-lg hover:cursor-pointer') Next
+
+            div(id='img_bg' class='flex px-5 gap-2 w-screen overflow-x-scroll') 
+
+
+
+        header(class='px-17 py-3 w-full fixed bg-white z-100') 
+            nav(class='flex justify-between')
+
+                a(href='/')
+                    p(class='font-bold text-2xl') Home
+
+                ul(class='flex gap-10') 
                     a(href="") 
-                        li Services 
+                        li(class='font-medium') Services 
                     a(href="")
-                        li About 
-                    a(href="")
-                        li Project
+                        li(class='font-medium') About 
+                    a(href='/agents')
+                        li(class='font-medium') Find Agents
+                    a(href='/become-an-agent')
+                        li(class='font-medium') Become An Agent
 
                 //- - console.log(user)
                 if user 
-                    div 
-                        a(href='/account/profile')
-                            button= user.name.split(' ')[0]
+                    div(class='flex gap-2') 
+                        a(href='/account/dashboard')
+                            button(class='hover:cursor-pointer')= user.name.split(' ')[0]
                         a(href="/logout")
-                            button Logout
+                            button(class='hover:cursor-pointer') Log Out
                 else 
                     a(href="/login")
-                        button Login
+                        button(class='bg-green-400 px-5 py-1 rounded-lg w-max text-white font-medium hover:cursor-pointer') Log In
 
-        h1(class= "bg-pink-50") Welcome to the Real Estate Website
 
         block content
 

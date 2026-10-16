@@ -1,0 +1,47 @@
+extends accountNav 
+
+mixin overviewCards(icon, text, num, detail)
+    a(href="" class='flex-1') 
+        div(class='px-4 py-8 flex flex-col rounded-lg shadow-xl ')
+            span(class='font-medium text-[0.9rem] self-center')= text
+            span(class='font-bold text-4xl self-center')= num 
+            span(class='text-[0.7rem] text-green-500 self-center')= detail
+
+block nav_content
+    section(class='col-start-2 p-10')
+        div 
+            h1(class='font-bold text-4xl') Welcome Back, #{user.name.split(' ')[0]}
+            p Here is what's happening with your real estate activity today
+
+        section(class='flex gap-4 mt-6') 
+            -const user_fav = user.favourites?.length ? user.favourites.length : 0;
+
+            +overviewCards('#', 'Saved Properties', user_fav, '#')
+            +overviewCards('#', 'Saved Properties', user_fav, '#')
+            +overviewCards('#', 'Saved Properties', user_fav, '#')
+            +overviewCards('#', 'Saved Properties', user_fav, '#')
+
+        section(class='mt-10 space-y-3')
+            div(class='flex justify-between') 
+                h1(class='font-medium text-[1.2rem]') Recommended Properties 
+                a(href="/account/recommended-for-you") 
+                    span(class='font-medium text-blue-500 text-[0.9rem]') View all ->
+
+            section(class='grid grid-cols-3 gap-3') 
+                for item in properties 
+                    div(class='flex flex-col p-2.5 rounded-lg shadow-xl space-y-2 border-[0.5px] border-gray-400') 
+                        div(class='bg-gray-400 rounded-sm h-50') 
+                            span(class='ml-2 bg-white py-1 px-2 mt-2 rounded-2xl inline-block')= item.price
+                            img(src="", alt="")
+                        
+                        div 
+                            h1(class='font-bold text-[1.3rem]')= item.title
+                            
+                            div(class='flex justify-between') 
+                                span #{item.bedrooms} beds
+                                span #{item.bathrooms} baths
+                                span #{item.city}, #{item.state}
+                        
+                        a(href=`/properties/${item.slug}` class='w-fit self-end')  
+                            button(class='bg-blue-600 px-2 py-1 font-medium text-white rounded-sm hover:cursor-pointer') View Details
+

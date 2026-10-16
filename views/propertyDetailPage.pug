@@ -2,86 +2,114 @@ extends base
 
 block content 
 
-    main
-        section 
-            span= property.ListingType
-            h1= property.title
-            h2 Price: #{property.price} $ / #{property.paymentDuration}
-        
-        section 
-            h2 Description
-            p= property.description 
+    main(class='bg-blue-50 p-10 space-y-5 pt-18')
+        section(class='bg-white rounded-sm shadow-lg grid grid-cols-5 gap-2') 
+            for photo, i in property.images
+                div(class='relative first-of-type:col-span-3 first-of-type:row-span-3 nth-[2]:col-span-2 nth-[n+7]:hidden') 
+                    img(id=`img-${i}` class='property_imgs rounded-sm hover:cursor-pointer h-full' src=`/img/properties/${photo}`, alt=`Property-${i+1}`)
 
-        section
-            h2 Property Features 
-            for feature in property.amenities 
-                span= feature
+                    if i === 5 && property.images.length > 6 
+                        div(class='absolute inset-0 bg-[#0000009d] flex justify-center items-center pointer-events-none')
+                            span(class='text-2xl font-medium text-white') +#{property.images.length - 6}
 
-        section 
-            h2 Property Details 
-            div 
+        aside(class='grid grid-cols-[65%_32%] gap-5 relative min-h-max')
+
+            section(class='bg-white rounded-lg shadow-lg p-4') 
+                h1(class='text-3xl font-medium')= property.title
+                p= property.address
+                div(class='flex gap-1 items-end')
+                    h2(class='font-medium text-2xl') Price: $#{property.price} $ 
+                    h2 / #{property.paymentDuration}
+                span= property.ListingType
+            
+            section(class='col-start-1 space-y-1 bg-white rounded-lg shadow-lg p-4') 
+                h2(class='font-medium text-2xl') About This Property
+                p= property.description 
+
+            section(class='col-start-1 space-y-3 bg-white rounded-lg shadow-lg p-4')
+                h2(class='font-medium text-2xl') Property Features & Amenities
+                div(class='flex flex-col gap-2')
+                    for feature in property.amenities 
+                        span= feature
+
+            section(class='col-start-1 space-y-3 bg-white rounded-lg shadow-lg p-4') 
+                h2(class='font-medium text-2xl') Property Details 
+                div(class='flex gap-3') 
+                
+                    div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm') 
+                        span(class='font-medium') #{property.bedrooms} Bedrooms
+                        span(class='text-[0.8rem]') Bedrooms 
+                    div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm')  
+                        span(class='font-medium') #{property.bathrooms} Bathrooms
+                        span(class='text-[0.8rem]') Bathrooms 
+                    div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm')  
+                        span(class='font-medium') #{property.yearBuilt} 
+                        span(class='text-[0.8rem]') Year Built 
+                    div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm')  
+                        span(class='font-medium') #{property.squareFoot} sq ft
+                        span(class='text-[0.8rem]') Square Foot
+
+            section(class='col-start-1 space-y-2 bg-white rounded-lg shadow-lg p-4') 
+                h2(class='font-medium text-2xl') Maps and Location 
                 div 
-                    span Listed By 
-                    span #{property.agent.name}
-                div 
-                    span Listing Status 
-                    span #{property.ListingType}
-                div 
-                    span Bedrooms 
-                    span #{property.bedrooms} 
-                div 
-                    span Bathrooms 
-                    span #{property.bathrooms} 
-                div 
-                    span Toilets 
-                    span #{property.bathrooms} 
-                div 
-                    span Year Built 
-                    span #{property.yearBuilt} 
+                    p #{property.address}    
+                div(class='w-full h-90 bg-blue-50 rounded-lg shadow-lg')
 
-        section 
-            h2 Maps and Location 
-            div 
-                p #{property.address}    
 
-        section 
-            h2 Leave a Reply 
-            p Your email address will not be published
-            span Required field are marked with *
+            section(class='bg-white p-4 shadow-lg space-y-2 rounded-lg sticky top-[10%] row-start-1 col-start-2') 
+                div(class='flex gap-3') 
+                    div(class='bg-blue-50 w-17 h-17 rounded-[50%]') 
+                        img(src="", alt="")
 
-            div 
-                p Your Rating 
+                    div(class='flex flex-col') 
+                        h1(class='font-medium text-[1.2rem]') #{property.agent.user.name}
+                        span(class='text-blue-700 text-[0.7rem] ') Real Estate Agent 
 
-            form 
-                input(type='textarea', placeholder='Your Comment *')
-                input(type='text', placeholder='Your Name *')
-                input(type='email', placeholder='Your Email *')
-                button Post Comment
+                h2(class='text-[1.3rem] font-medium') Contact #{property.agent.user.name.split(' ')[0]} 
 
-        section 
-            h2 Marketed By: 
-            div 
-                h1= property.agent.name
-                h2= property.agent.officeAddress 
-                p= `Member since ${property.agent.createdAt.toLocaleString('en-us', {month: 'long', year: 'numeric'})}`
-                a(href=`/agents/${property.agent.agencyName}`)
-                    button View More Properties from this agent 
+                form(id='inquiry_form' class='flex flex-col gap-2') 
+                    input(type='text' value=`${user.name}` placeholder='Enter Your Full Name *' class='p-2 border border-gray-400 rounded-sm')
+                    input(id='email' type='email' value=`${user.email}` placeholder='Your Email *' class='p-2 border border-gray-400 rounded-sm')
+                    input(id='message' type='textarea' placeholder='Your Message *' class='p-2 border border-gray-400 rounded-sm')
 
-        section 
-            h2 Make an Inquiry about this Property 
+                    div(class='flex flex-col gap-1') 
+                        label(class='font-medium') Choose Selected Date 
+                        input(id='visitDate' type='date' required class='p-2 border border-gray-400 rounded-sm')
+                    
+                    div(class='flex flex-col gap-2 mt-2')
+                        //- button(class='bg-blue-600 flex justify-center text-white rounded-sm font-medium py-2 hover:cursor-pointer') Send Message
+                        button(id='submit_inquiry_btn' data-property-id=`${property._id}` data-agent-id=`${property.agent._id}`  class='h-12 rounded-sm bg-blue-600 text-[1.1rem] text-white flex justify-center items-center font-medium py-2 hover:cursor-pointer') Schedule Tour
 
-            form 
-                input(type='text', placeholder='Your Name *')
-                input(type='email', placeholder='Your Email *')
-                input(type='textarea', placeholder='Your Message *')
-                button Make Inquiry
+                    div(class='bg-gray-100 p-2 flex flex-col gap-2 rounded-lg') 
+                        span #{property.agent.phoneNo} Available Mon-Sat, 9am-6pm
+                        span #{property.agent.user.email}
 
-        section 
-            h2 Related Properties
+                    div 
+                        span(class='text-[0.8rem]') By Contacting, You agree to our 
+                        a(href="" class='text-[0.8rem] text-blue-600') Privacy Policy & Terms 
 
-            for item in relatedProperties
-                div 
-                    h1= item.title 
-                    p= item.price    
-                    a(href=`/properties/${item.slug}`)
-                        button Details 
+
+        section(class='space-y-4') 
+            h2(class='font-medium text-2xl') Related Properties
+
+            aside(class='grid grid-cols-3 gap-4') 
+                for item in relatedProperties
+                    div(class='flex flex-col gap-2 p-3.5 rounded-lg shadow-lg bg-white') 
+                        div(class='h-50 rounded-sm bg-gray-300') 
+                            img(src="", alt="")
+
+                        div(class='flex flex-col gap-1')
+                            h1(class='text-2xl font-medium')= item.title
+                            p(class='font-medium')= item.price
+                        
+                        div(class='flex justify-between')
+                            span bed: #{item.bedrooms}
+                            span bath: #{item.bathrooms}
+                            span address: #{item.address}
+
+                        a(href=`/properties/${item.slug}` class='w-fit self-end')
+                            button(class='px-3 py-1 rounded-sm text-white bg-blue-600 hover:cursor-pointer') View Details 
+ 
+            
+            a(href="" class='block ml-auto w-fit') 
+                span(class='text-blue-600') View More Properties ->

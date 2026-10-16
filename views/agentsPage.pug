@@ -1,38 +1,60 @@
 extends base
 
-block content 
-    section 
-        h1= agent.agencyName 
-        p= agent.officeAddress
-        p= `An Agent on the website since ${agent.createdAt.toLocaleString('en-us', {month: 'long', year: 'numeric'})}`
-        p= agent.phoneNo 
-        p= agent.whatsappNo
-        p= agent.user.email
+block content
+    aside(class='bg-blue-50 min-h-screen space-y-5 px-10 py-10')
+        section(class='flex px-8 py-5 gap-13 bg-white rounded-lg shadow-lg')
+            div(class='w-40 h-40 rounded-[50%] bg-blue-50') 
+                img(src="", alt="")
 
-    section 
-        h1 Feel free to write this agent 
-        p Save your time and easily rent or sell your property with the lowest commission on real estate.
+            div(class='flex flex-col space-y-1.5')
+                div
+                    h1(class='text-3xl font-bold')= agent.agencyName 
+                    p() Verified Real Estate Agent
+                
+                p(class='font-medium')= agent.officeAddress
+                p(class='text-[0.8rem]')= `An Agent on the website since ${agent.createdAt.toLocaleString('en-us', {month: 'long', year: 'numeric'})}`
+                
+                div(class='flex gap-2')
+                    p(class='px-4 py-1 rounded-sm bg-blue-950 font-medium text-white hover:cursor-pointer') Call #{agent.whatsappNo}
+                    p(class='px-4 py-1 rounded-sm border border-gray-400 font-medium hover:cursor-pointer')= agent.phoneNo 
+                    p(class='px-4 py-1 rounded-sm border border-gray-400 font-medium hover:cursor-pointer') Send Email
 
-        form(action="")
-            input(type='text', placeholder='Your name*')         
-            input(type='text', placeholder='Your email*')         
-            input(type='textarea', placeholder='Message')
-            button Send a Message
+        section(class='flex flex-col px-8 py-5 bg-white rounded-lg shadow-lg gap-3')
+            h1(class='font-medium text-2xl')= `About ${agent.user.name}`
+            p #{agent.bio}. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eligendi corporis ducimus fuga veniam sed quas atque soluta sapiente quis, cupiditate cumque tempora ipsum? Porro qui dolorum maiores molestiae, ipsa sequi?
 
-    section 
-        h1= `About ${agent.user.name}`
-        p= agent.bio
+        section(class='flex flex-col px-8 py-5 bg-white rounded-lg shadow-lg gap-5') 
+            div
+                h1(class='font-medium text-2xl') Feel free to write this agent 
+                p Save your time and easily rent or sell your property with the lowest commission on real estate.
 
-    section 
-        h1 Listings from this Agency 
+            form(action="" class='border border-gray-400 shadow-xs rounded-sm flex flex-col gap-2 max-w-[35%] p-4')
+                input(type='text', placeholder='Your name*' class='bg-white border border-gray-400 rounded-sm p-2.5 placeholder:font-medium')         
+                input(type='text', placeholder='Your email*' class='bg-white border border-gray-400 rounded-sm p-2.5 placeholder:font-medium')         
+                input(type='textarea', placeholder='Message' class='bg-white border border-gray-400 rounded-sm p-2.5 placeholder:font-medium')
+                a(class='w-fit')
+                    button(class='px-5 py-1 font-medium bg-blue-950 text-white hover:cursor-pointer rounded-sm') Send a Message
 
-        aside 
-            for item in agentProperties
-                div 
-                    h1= item.title
-                    p= item.price
-                    a(href=`/properties/${item.slug}`)
-                        button Details 
+        section(class='flex flex-col') 
+            h1(class='font-medium text-2xl my-7') Listings from this Agency 
+
+            aside(class='grid grid-cols-3 gap-4') 
+                for item in agentProperties
+                    div(class='flex flex-col gap-2 p-3.5 rounded-lg shadow-lg bg-white') 
+                        div(class='h-50 rounded-sm bg-gray-300') 
+                            img(src="", alt="")
+
+                        div(class='flex flex-col gap-1')
+                            h1(class='text-2xl font-medium')= item.title
+                            p(class='font-medium')= item.price
+                        
+                        div(class='flex justify-between')
+                            span bed: #{item.bedrooms}
+                            span bath: #{item.bathrooms}
+                            span address: #{item.city}, #{item.state}
+
+                        a(href=`/properties/${item.slug}` class='w-fit self-end')
+                            button(class='px-3 py-1 rounded-sm text-white bg-blue-600 hover:cursor-pointer') View Details 
 
 
 
@@ -45,4 +67,4 @@ block content
 
 
 
-        
+            

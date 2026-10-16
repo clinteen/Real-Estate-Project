@@ -7,9 +7,18 @@ const inquirySchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
+    agent: {
+      type: mongoose.Schema.ObjectId,
+      ref: "Agent",
+      required: true,
+    },
+    property: {
+      type: mongoose.Schema.ObjectId,
+      ref: "Property",
+      required: true,
+    },
     phoneNo: {
       type: String,
-      required: true,
     },
     email: {
       type: String,
@@ -20,6 +29,11 @@ const inquirySchema = new mongoose.Schema(
       required: true,
     },
     message: String,
+    status: {
+      type: String,
+      enum: ["Pending", "Rejected", "Accepted"],
+      default: "Pending",
+    },
   },
   { timestamps: true },
 );

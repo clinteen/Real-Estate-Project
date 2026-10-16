@@ -39,6 +39,10 @@ const userSchema = new mongoose.Schema(
       type: mongoose.Schema.ObjectId,
       ref: "Property",
     },
+    inquiries: {
+      type: mongoose.Schema.ObjectId,
+      ref: "Inquiry",
+    },
     recentlyViewed: {
       type: mongoose.Schema.ObjectId,
       ref: "Property",

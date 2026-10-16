@@ -1,0 +1,44 @@
+extends base 
+
+block content
+
+    article(class='bg-blue-50 min-h-[calc(100vh-56px)] py-10') 
+        form(class='mx-auto w-[60%] bg-white px-10 py-5 min-h-[70vh] space-y-2 flex flex-wrap gap-5 rounded-lg shadow-lg')
+            div(class='w-full flex flex-col gap-1') 
+                h1(class='font-bold text-3xl') Agent Application 
+                p(class='text-[1rem]') Complete the form below to start your application. We'll review and contact you within 2 business days
+
+            div(class='w-[48%] flex flex-col gap-1') 
+                label(for='agencyName' class='font-medium') Agency Name 
+                input(type='text', id='agencyName' class='px-2 py-1 border border-gray-400 rounded-sm')
+
+            div(class='w-[48%] flex flex-col gap-1') 
+                label(for='companyEmail' class='font-medium') Company Email
+                input(type='email', id='companyEmail' class='px-2 py-1 border border-gray-400 rounded-sm')
+
+            div(class='w-[48%] flex flex-col gap-1') 
+                label(for='phoneNo' class='font-medium') Company Phone No 
+                input(type='text', id='phoneNo' class='px-2 py-1 border border-gray-400 rounded-sm')
+
+            div(class='w-[48%] flex flex-col gap-1') 
+                label(for='whatsappNo' class='font-medium') Company What's App No 
+                input(type='text', id='whatsappNo' class='px-2 py-1 border border-gray-400 rounded-sm')
+
+            div(class='w-[48%] flex flex-col gap-1') 
+                label(for='officeAddress' class='font-medium') Office Address 
+                input(type='text', id='officeAddress' class='px-2 py-1 border border-gray-400 rounded-sm')
+
+            div(class='w-[48%] flex flex-col gap-1') 
+                label(for='licenseNo' class='font-medium') License No 
+                input(type='text', id='licenseNo' class='px-2 py-1 border border-gray-400 rounded-sm')
+
+            div(class='w-full flex flex-col gap-1') 
+                label(for='bio' class='font-medium') Bio 
+                input(type='text', id='bio' class='h-14 px-2 py-1 border border-gray-400 rounded-sm')
+            
+            button(class='w-full bg-blue-700 text-white font-medium py-2 rounded-sm hover:cursor-pointer') Apply Now
+
+            div(class='text-[0.8rem]')
+                span By applying, you agree to our 
+                a(href="" class='text-blue-600') Privacy & Policy 
+                span and consent to Background Screening

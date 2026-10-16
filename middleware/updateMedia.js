@@ -55,7 +55,7 @@ exports.saveImagesAndVideos = async (req, res, next) => {
           .resize(2000, 1333)
           .toFormat("jpeg")
           .jpeg({ quality: 90 })
-          .toFile(`src/img/properties/${filename}`);
+          .toFile(`public/img/properties/${filename}`);
 
         req.body.images.push(filename);
       }),
@@ -68,7 +68,7 @@ exports.saveImagesAndVideos = async (req, res, next) => {
     await Promise.all(
       req.files.videos.map(async (file, i) => {
         const filename = `property-video-${req.agent._id}-${Date.now()}-${i + 1}${path.extname(file.originalname)}`;
-        const filepath = `src/videos/properties/${filename}`;
+        const filepath = `public/videos/properties/${filename}`;
 
         await fs.writeFile(filepath, file.buffer);
 

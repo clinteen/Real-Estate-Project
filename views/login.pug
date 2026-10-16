@@ -2,15 +2,19 @@ extends base
 
 block content 
 
-    form#loginForm 
-        div 
-            label(for='email') Email 
-            input#email(type="email")
-        div 
-            label(for='password') Password 
-            input#password(type='password')
-        
-        button Login 
-        span Don't Have an account 
-        span 
-            a(href='/sign-up') Sign Up.
+    section(class='bg-blue-50 min-h-[calc(100vh-56px)] py-20')
+
+        form(id= 'loginForm', class='mx-auto w-max bg-white p-4 rounded-lg shadow-lg') 
+            h1(class='font-bold text-2xl') Log In
+            
+            div(class='flex flex-col gap-1') 
+                label(for='email') Email 
+                input#email(type="email" class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
+            div(class='flex flex-col gap-1') 
+                label(for='password') Password 
+                input#password(type='password' class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
+            
+            button(class='mt-5 w-full py-1.5 rounded-sm bg-blue-700 font-medium text-white hover:cursor-pointer') Login 
+            span(class='text-[0.7rem]') Don't Have an account 
+            span(class='text-[0.7rem] text-blue-700') 
+                a(href='/sign-up') Sign Up.

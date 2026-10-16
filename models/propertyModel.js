@@ -67,6 +67,7 @@ const propertySchema = new mongoose.Schema(
       default: 0,
     },
     yearBuilt: Number,
+    squareFoot: Number,
     amenities: [String],
 
     // 5.) Media
@@ -122,6 +123,8 @@ propertySchema.index({ location: "2dsphere" });
 propertySchema.index({ slug: 1 });
 
 propertySchema.pre("save", async function () {
+  if (!this.isNew) return;
+
   this.slug = slugify(this.title, { lower: true, strict: true });
 });
 
@@ -133,6 +136,13 @@ propertySchema.pre("save", async function () {
   );
 
   console.log(agent);
+});
+
+propertySchema.pre(/^findOne/, async function () {
+  this.populate({
+    path: "agent",
+    populate: { path: "user" },
+  });
 });
 
 const Property = new mongoose.model("Property", propertySchema);

@@ -1,22 +1,26 @@
 extends base
 
 mixin sideNav(text, link)
-    li 
+    div(class='px-4 py-2 rounded-sm bg-indigo-400') 
         a(href=`${link}`)
-            p= text
+            p(class='text-white font-medium text-[0.9rem]')= text
 
 block content
-    nav 
-        ul 
-            +sideNav('profile', '/account/profile')
-            +sideNav('view Inquiries')
+    section(class='grid grid-cols-[20%_80%] pt-14') 
+        nav(class='h-full flex flex-col gap-3 px-4 py-5 w-[20%] fixed bg-blue-950 pt-10')  
+            +sideNav('Overview', '/account/dashboard')
             +sideNav('Saved properties', '/account/favourites')
-            +sideNav('Recently Viewed')
+            +sideNav('Recommended For You', '/account/recommended-for-you')
+            +sideNav('View Scheduled Tours', '/account/inquiries')
+            +sideNav('Account Settings', '/account/account-settings')
 
             if agent 
-                +sideNav('Post a Listing', '/account/agents/create-new-listing')
-                +sideNav('View All Listings', '/account/agents/view-all-listings')
+                h1(class='text-white') FOR AGENTS
 
-    block nav_content
+                +sideNav('Agent Dashboard', '/account/agents/agent-dashboard')
+                +sideNav('My Listings', '/account/agents/view-all-listings')
+                +sideNav('Scheduled Tours', '/account/agents/agent-inquiries')
+
+        block nav_content
 
 

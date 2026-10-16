@@ -38,6 +38,10 @@ const agentSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+agentSchema.pre(/^findOne/, async function () {
+  this.populate("user").populate("properties");
+});
+
 const AgentModel = mongoose.model("Agent", agentSchema);
 
 module.exports = AgentModel;

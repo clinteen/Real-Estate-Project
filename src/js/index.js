@@ -1,46 +1,54 @@
 import api from "./utils/api";
 import { login } from "./modules/signup";
 import { createListing } from "./modules/listings";
+import { showDropdown, removeDropdown, addValue } from "./modules/showDropdown";
+import { searchProperty } from "./modules/searchProperty";
+import { galleryOptions } from "./modules/gallery";
+import { createInquiry } from "./modules/inquiry";
 
 const publicPages = ["/login", "/sign-up"];
 
-// if (!publicPages.includes(window.location.pathname)) {
-//   api
-//     .get("/users/me")
-//     .then((res) => {
-//       console.log("Still logged in: ", res);
-
-//       if (res.config._retry) {
-//         if (!sessionStorage.getItem("reloadedRefreshToken")) {
-//           sessionStorage.setItem("reloadedRefreshToken", "true");
-//           window.location.reload();
-//         }
-//       } else {
-//         console.log("Removing refreshToken");
-//         sessionStorage.removeItem("reloadedRefreshToken");
-//       }
-//     })
-//     .catch((err) => {
-//       console.log("Not Logged In");
-//       // window.location.href = "/login";
-//     });
-// }
-
-// if (!publicPages.includes(window.location.pathname)) {
-//   api
-//     .get("/users/me")
-//     .then((res) => {
-//       console.log("Still logged in: ", res.data.data);
-//     })
-//     .catch(() => {
-//       console.log("Not Logged In");
-//       window.location.href = "/login";
-//     });
-// }
-
+const body = document.querySelector("body");
 const loginForm = document.getElementById("loginForm");
 const accountBtn = document.querySelector(".account_btn");
 const create_listing_form = document.querySelector("#create_listing_form");
+const propertyType_btn = document.querySelector("#propertyType_btn");
+const listingType_btn = document.querySelector("#listingType_btn");
+const bedrooms_btn = document.querySelector("#bedrooms_btn");
+const bathrooms_btn = document.querySelector("#bathrooms_btn");
+const min_price_btn = document.querySelector("#min_price_btn");
+const max_price_btn = document.querySelector("#max_price_btn");
+const pType_dropdown = document.querySelector("#pType_dropdown");
+const lType_dropdown = document.querySelector("#lType_dropdown");
+const beds_dropdown = document.querySelector("#beds_dropdown");
+const baths_dropdown = document.querySelector("#baths_dropdown");
+const min_dropdown = document.querySelector("#min_dropdown");
+const max_dropdown = document.querySelector("#max_dropdown");
+const backdrop = document.querySelector("#backdrop");
+const search_btn = document.querySelector("#search_btn");
+
+const prop_value = document.querySelector("#prop_value");
+const list_value = document.querySelector("#list_value");
+const bed_value = document.querySelector("#bed_value");
+const bath_value = document.querySelector("#bath_value");
+const min_price_value = document.querySelector("#min_price_value");
+const max_price_value = document.querySelector("#max_price_value");
+const prop_items = document.querySelectorAll(".prop_items");
+const list_items = document.querySelectorAll(".list_items");
+const bed_items = document.querySelectorAll(".bed_items");
+const bath_items = document.querySelectorAll(".bath_items");
+const min_price_items = document.querySelectorAll(".min_price_items");
+const max_price_items = document.querySelectorAll(".max_price_items");
+
+const property_imgs = document.querySelectorAll(".property_imgs");
+const gallery_container = document.querySelector("#gallery_container");
+const gallery_img = document.querySelector("#gallery_img");
+const close_btn = document.querySelector("#close_btn");
+const prev_btn = document.querySelector("#prev_btn");
+const next_btn = document.querySelector("#next_btn");
+const img_bg = document.querySelector("#img_bg");
+
+const submit_inquiry_btn = document.querySelector("#submit_inquiry_btn");
 
 console.log("File Loaded");
 
@@ -102,5 +110,173 @@ if (create_listing_form) {
   });
 }
 
-// leticia19@yahoo.com
-// testpassword123
+if (propertyType_btn) {
+  propertyType_btn.addEventListener("click", () => {
+    showDropdown(pType_dropdown);
+  });
+
+  listingType_btn.addEventListener("click", () => {
+    showDropdown(lType_dropdown);
+  });
+
+  bedrooms_btn.addEventListener("click", () => {
+    showDropdown(beds_dropdown);
+  });
+
+  bathrooms_btn.addEventListener("click", () => {
+    showDropdown(baths_dropdown);
+  });
+
+  min_price_btn.addEventListener("click", () => {
+    showDropdown(min_dropdown);
+  });
+
+  max_price_btn.addEventListener("click", () => {
+    showDropdown(max_dropdown);
+  });
+
+  prop_items.forEach((el) => {
+    el.addEventListener("click", () => {
+      addValue(el, prop_value, pType_dropdown);
+    });
+  });
+
+  list_items.forEach((el) => {
+    el.addEventListener("click", () => {
+      addValue(el, list_value, lType_dropdown);
+    });
+  });
+
+  bed_items.forEach((el) => {
+    el.addEventListener("click", () => {
+      addValue(el, bed_value, beds_dropdown);
+    });
+  });
+
+  bath_items.forEach((el) => {
+    el.addEventListener("click", () => {
+      addValue(el, bath_value, baths_dropdown);
+    });
+  });
+
+  min_price_items.forEach((el) => {
+    el.addEventListener("click", () => {
+      addValue(el, min_price_value, min_dropdown);
+    });
+  });
+
+  max_price_items.forEach((el) => {
+    el.addEventListener("click", () => {
+      addValue(el, max_price_value, max_dropdown);
+    });
+  });
+}
+
+if (backdrop) {
+  backdrop.addEventListener("click", () => {
+    removeDropdown();
+  });
+}
+
+if (search_btn) {
+  search_btn.addEventListener("click", async () => {
+    let queries = ``;
+
+    if (prop_value.innerHTML !== "Any") {
+      queries = queries + `propertyType=${prop_value.innerHTML}`;
+    }
+
+    if (list_value.innerHTML !== "Any") {
+      queries = queries + `&ListingType=${list_value.innerHTML}`;
+    }
+
+    if (bed_value.innerHTML !== "Any") {
+      queries = queries + `&bedrooms[gte]=${bed_value.innerHTML}`;
+    }
+
+    if (bath_value.innerHTML !== "Any") {
+      queries = queries + `&bathrooms[gte]=${bath_value.innerHTML}`;
+    }
+
+    console.log(queries);
+    await searchProperty(queries);
+  });
+}
+
+if (property_imgs.length > 0) {
+  let img_count = 0;
+
+  property_imgs.forEach((item, i) => {
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.className = "w-30 h-20 rounded-lg img_lists hover:cursor-pointer";
+
+    img_bg.appendChild(img);
+  });
+
+  property_imgs.forEach((el, i) => {
+    el.addEventListener("click", () => {
+      img_count = i;
+      console.log(img_count);
+
+      gallery_container.classList.remove("hidden");
+      gallery_container.classList.add("flex");
+
+      gallery_img.src = el.src;
+
+      const img_lists = document.querySelectorAll(".img_lists");
+
+      img_lists[i].className =
+        img_lists[i].className + " border-4 border-blue-600";
+
+      body.classList.add("overflow-hidden");
+
+      img_lists.forEach((el, i) => {
+        el.addEventListener("click", () => {
+          console.log("clicked");
+          img_count = galleryOptions("null", i, gallery_img);
+        });
+      });
+    });
+  });
+
+  close_btn.addEventListener("click", () => {
+    gallery_container.classList.remove("flex");
+    gallery_container.classList.add("hidden");
+
+    const img_lists = document.querySelectorAll(".img_lists");
+    img_lists.forEach((el) => {
+      el.classList.remove("border-4", "border-blue-600");
+    });
+
+    gallery_img.src = "";
+
+    body.classList.remove("overflow-hidden");
+  });
+
+  next_btn.addEventListener("click", () => {
+    img_count = galleryOptions("next", img_count, gallery_img);
+  });
+
+  prev_btn.addEventListener("click", () => {
+    img_count = galleryOptions("prev", img_count, gallery_img);
+  });
+}
+
+if (submit_inquiry_btn) {
+  submit_inquiry_btn.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    const agent = submit_inquiry_btn.dataset.agentId;
+    const property = submit_inquiry_btn.dataset.propertyId;
+    const email = document.querySelector("#email").value;
+    const message = document.querySelector("#message").value;
+    const visitDate = document.querySelector("#visitDate").value;
+
+    console.log(visitDate);
+
+    const data = { agent, property, email, message, visitDate };
+
+    await createInquiry(data);
+  });
+}

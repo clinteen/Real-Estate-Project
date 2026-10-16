@@ -1,84 +1,184 @@
 extends base
 
 mixin realEstateSteps(icon, title, text)
-    div 
+    div(class='p-3') 
         img(src="", alt="")
-        h1= title 
+        h1(class='font-bold text-[1.2rem]')= title 
         p= text 
+
+mixin filters(icon, name)
+    div
+        span
+        span= name
+
+
 
 block content 
 
     main 
-        article 
-            h1 Buy or Rent Properties with no Commission
+        article(class="bg-[url('/src/app_utils/img/img_1.jpg')] bg-cover bg-center bg-no-repeat min-h-max pt-20 pb-10 flex flex-col items-center") 
+            span(class='text-[#0f9992] px-2 py-1.2 border border-[#0f9992] bg-white font-bold inline-block rounded-lg') Find Your Perfect Home
+            h1(class='text-white font-bold text-4xl mt-3') Discover Luxury Homes That Fit Your Lifestyle
+            p(class='text-white font-medium mt-1') Search from thousands of verified properties across the city and find your dream home today
 
-        article 
-            section
+
+            div(class='flex flex-wrap gap-3 w-[60%] bg-white p-3 rounded-lg mt-8')     
+                
+                div(class='flex flex-wrap mx-auto w-full gap-3')
+
+                    div(class='flex flex-col gap-2 relative')
+                        p(class='font-medium text-[0.8rem] text-2xl') Property Type
+                        div(class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300')
+                            span(id='prop_value') Any
+                            span(id='propertyType_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                        div(id='pType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 py-1 w-40 z-1 absolute top-18 right-0 bg-white opacity-0 transition-opacity')
+                            for item in ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
+                                span(class='prop_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+                    
+                    div(class='flex flex-col gap-2 relative')
+                       p(class='font-medium text-[0.8rem] text-2xl') Listing Type
+                        div(class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300')
+                            span(id='list_value') Any
+                            span(id='listingType_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                        div(id='lType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-1 absolute top-18 right-0 bg-white') 
+                            for item in ["For Sale", "Rent", "Shortlet"]
+                                span(class='list_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+                    
+                    div(class='flex flex-col gap-2 relative')
+                       p(class='font-medium text-[0.8rem] text-2xl') Bedrooms
+                        div(class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300')
+                            span(id='bed_value') Any
+                            span(id='bedrooms_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                        div(id='beds_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-1 absolute top-18 right-0 bg-white') 
+                            for item in ['1', '2', '3', '4', '5', '6']
+                                span(class='bed_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+                    
+                    div(class='flex flex-col gap-2 relative')
+                       p(class='font-medium text-[0.8rem] text-2xl') Bathrooms
+                        div(class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300')
+                            span(id='bath_value') Any
+                            span(id='bathrooms_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                        div(id='baths_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-20 z-1 absolute top-18 right-0 bg-white') 
+                            for item in ['1', '2', '3', '4', '5', '6']
+                                span(class='bath_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+                    
+                    div(class='flex flex-col gap-2')
+                       p(class='font-medium text-[0.8rem] text-2xl') Location
+                        div(class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300')
+                            input(type='text' class='w-full border-0')
+                
+                    
+                    div(class='flex flex-col gap-2 relative')
+                        p(class='font-medium text-[0.8rem] text-2xl') Price Range
+
+                        -const prices = ['800,000', '900,000', '1,000,000', '5,000,000', '10,000,000', '20,000,000', '30,000,000', '40,000,000', '50,000,000', '60,000,000', '70,000,000', '80,000,000', '90,000,000', '100,000,000', '200,000,000', '300,000,000', '400,000,000', '500,000,000', '600,000,000', '700,000,000', '800,000,000', '900,000,000', '1,000,000,000'];
+
+                        div(class='flex justify-between w-60')
+                            div(class='min-w-28 flex justify-between p-1.5 rounded-lg border-2 border-gray-300 relative')
+                                span(id='min_price_value') Min Price
+                                span(id='min_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+
+                                div(id='min_dropdown' class='dropdowns border border-black hidden flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -left-1 top-10 bg-white') 
+                                    for item in prices 
+                                        span(class='min_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+
+                            div(class='min-w-28 flex justify-between p-1.5 rounded-lg border-2 border-gray-300 relative')
+                                span(id='max_price_value') Max Price
+                                span(id='max_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+
+                                div(id='max_dropdown' class='dropdowns hidden border border-black  flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -right-1 top-10 bg-white')  
+                                    for item in prices
+                                        span(class='max_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+
+                        
+
+                button(id='search_btn' class='w-full px-3 py-2 rounded-lg bg-blue-600 hover:cursor-pointer text-white') Search
+
+        
+        article(class='px-20 pt-5') 
+            h1(class='font-bold text-2xl pb-4') Featured Properties
+            section(class='grid grid-cols-3 gap-4')
                 each property in properties 
-                    div 
-                        h1= property.title 
-                        p= property.price    
-                        p= property.featured
-                        a(href=`/properties/${property.slug}`)
-                            button Details 
+                    div(class='rounded-lg shadow-2xl')
+                        div(class='h-50 pl-2 pt-2.5 bg-gray-400 rounded-lg')
+                            span(class='px-2 py-1 rounded-xl bg-white font-medium text-[0.8rem]')= property.ListingType
+                            img 
+                        
+                        div
+                            h1(class='font-bold text-2xl pl-4 pt-2.5')= property.price    
+                            p(class='font-bold pl-4 pt-2.5')= property.title 
 
-                a(href="")
-                    button Browse More Properties 
+                        div(class='flex px-4 text-[0.9rem] justify-between')
+                            span #{property.city}, #{property.state}
+                            span bed: #{property.bedrooms}
+                            span bath: #{property.bathrooms} 
 
-        article 
-            div 
+                        a(href=`/properties/${property.slug}` class='mx-4 my-3 block w-fit ml-auto')
+                            button(class='px-2 py-1 text-[0.9rem] text-white bg-blue-600 rounded-sm hover:cursor-pointer') View Details 
+
+            a(href="/properties" class='block mx-auto w-fit my-16')
+                button(class='p-2 font-medium text-blue-600 border-2 border-blue-600 rounded-sm hover:cursor-pointer hover:bg-blue-600 hover:text-white transition-colors duration-200') Explore More Properties 
+
+        article(class='grid grid-cols-2 px-23 py-10 gap-10 my-25 bg-blue-200') 
+            div(class='bg-gray-500')
                 img(src="", alt="")
-            div 
-                h1 Modern Space and Premium Design 
+            div(class='space-y-3') 
+                h1(class='font-bold text-3xl') Modern Space and Premium Design 
                 p Lorem ipsum dolor sit amet, consectetur adipisicing elit. Id aut deleniti vel, velit quaerat odit ipsam eum sed pariatur reiciendis.
-                a(href="")
-                    button Search Property 
+                a(href="/properties")
+                    button(class='text-white px-2.5 py-1.5 font-medium rounded-sm bg-blue-600 hover:cursor-pointer') Search Property 
 
-        section 
-            h1 How it works? 
-            h2 Find a perfect Home 
+        section(class='p-23')
+            div(class='mb-3') 
+                h1(class='text-3xl font-bold') How it works? 
+                h2(class='text-3xl font-bold') Find a perfect Home 
 
-            article 
+            article(class='flex gap-3') 
                 +realEstateSteps('#', 'Find Real Estate', 'testing')
                 +realEstateSteps('#', 'Meet a Realtor', 'testing')
                 +realEstateSteps('#', 'Get the Documents', 'testing')
                 +realEstateSteps('#', 'Take the keys', 'testing')
 
-        section 
-            div 
-                h1 Discover a new way of living 
+        section(class="px-30 py-10 bg-[url('/src/app_utils/img/img_3.jpg')] bg-cover bg-center bg-no-repeat grid-cols-2 grid") 
+            div(class='space-y-2 my-auto') 
+                h1(class='text-3xl font-bold') Discover a new way of living 
                 p Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, blanditiis.
 
-            form(action="")
-                h1 Make an Inquiry 
+            form(action="" class='p-6 rounded-sm space-y-3.5 bg-[#ffffffc4]')
+                h1(class='font-bold text-2xl') Make an Inquiry 
                 p Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, natus?
 
-                input(placeholder='Your name*')
-                input(placeholder='Your email*')
-                input(placeholder='Your phone Number*') 
+                div(class='gap-2 flex flex-col space-y-1.5')
+                    input(placeholder='Your name*' class='p-2 bg-white rounded-sm placeholder:font-medium')
+                    input(placeholder='Your email*' class='p-2 bg-white rounded-sm placeholder:font-medium')
+                    input(placeholder='Your phone Number*' class='p-2 bg-white rounded-sm placeholder:font-medium') 
 
-                button Make an Inquiry
+                button(class='bg-blue-600 p-2.5 font-medium text-white rounded-sm hover:cursor-pointer') Make an Inquiry
                 
-        section 
-            h1 Our Experts can help you make the renovation
+        section(class='grid-cols-2 grid px-30 my-30 py-10')
+            div 
+                h1(class='font-bold text-2xl ') Our Experts can help you make the renovation
 
-            article 
-                +realEstateSteps('#', 'Find Inspiration', 'testing')
-                +realEstateSteps('#', 'Find architect or Designer', 'testing')
-                +realEstateSteps('#', 'Begin Renovation', 'testing')
+                article(class='flex flex-col') 
+                    +realEstateSteps('#', 'Find Inspiration', 'testing')
+                    +realEstateSteps('#', 'Find architect or Designer', 'testing')
+                    +realEstateSteps('#', 'Begin Renovation', 'testing')
 
             div 
                 img(src="", alt="")
+                img(src="", alt="")
+                img(src="", alt="")
+
                                   
-        section 
+        section(class='grid grid-cols-2 px-30 py-20 gap-10 bg-blue-300') 
             div 
-                h1 Find a Home that truly suits you 
+                h1(class='text-3xl font-bold') Find a Home that truly suits you 
                 p Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, blanditiis.
 
-            form(action="")
-                h1 Sign to Our Newsletter
+            form(action="" class='space-y-6 p-12 bg-white rounded-sm')
+                h1(class='text-2xl font-medium') Sign to Our Newsletter
                 p Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, natus?
 
-                input(placeholder='Your email*')
-
-                button Sign up            
+                div(class='flex')
+                    input(placeholder='Your email*' class='p-4 rounded-sm')
+                    button(class='bg-blue-600 p-4 text-white rounded-sm') Sign up            

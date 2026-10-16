@@ -141,14 +141,24 @@ const ApiFeatures = class {
     return this;
   }
 
-  paginate() {
-    const page = this.query.page || 1;
-    const limit = this.query.limit || 10;
-    const skip = Number((page - 1) * limit);
+  paginate(num) {
+    if (this.query) {
+      const page = this.query.page || 1;
+      const limit = this.query.limit || num || 10;
+      const skip = Number((page - 1) * limit);
 
-    this.queryString = this.queryString.skip(skip).limit(limit);
+      this.queryString = this.queryString.skip(skip).limit(limit);
 
-    return this;
+      return this;
+    } else {
+      const page = 1;
+      const limit = num || 10;
+      const skip = Number((page - 1) * limit);
+
+      this.queryString = this.Model.skip(skip).limit(limit);
+
+      return this;
+    }
   }
 };
 

@@ -1,0 +1,70 @@
+extends base 
+
+block content 
+
+    section(class='px-10 py-15 bg-blue-50 space-y-3 min-h-screen grid grid-cols-[73%_26%] gap-7')
+
+        div(class='flex flex-col gap-5') 
+            for item in properties 
+                a(href=`/properties/${item.slug}` class='grid grid-cols-[30%_70%] rounded-lg shadow-lg bg-white')
+                    div(class='bg-gray-500 rounded-l-lg') 
+                        img(src="", alt="")
+                    
+                    div(class='my-6 mx-8 space-y-1.5') 
+                        h1(class='font-medium text-3xl')= item.price 
+                        h1(class='font-medium text-2xl')= item.title 
+                        p(class='text-[0.9rem]')= item.description 
+                        span(class='text-[0.9rem]')= item.address 
+                        
+                        div(class='flex gap-10') 
+                            p(class='text-[0.8rem]') #{item.bedrooms} beds 
+                            p(class='text-[0.8rem]') #{item.bathrooms} bath 
+
+                        span(class='text-gray-500 font-medium mt-10 block')= item.agent.agencyName
+
+
+        aside(class='bg-white px-4 py-3 rounded-sm shadow-sm  w-[304.5px] fixed right-[3.2%]') 
+            div(class='flex justify-between mb-6') 
+                h1(class='text-[1.2rem] font-medium') Advanced Filters 
+                span(class='text-[0.9rem] text-gray-600 hover:cursor-pointer') Clear all
+
+            section 
+                div(class='flex justify-between border-b border-gray-300 py-4') 
+                    label Location 
+                    input(type='text' placeholder='state, city')
+                div(class='flex justify-between border-b border-gray-300 py-4') 
+
+                    label Property Type 
+                    -const PropertyType = ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
+                    select Property Type 
+                        option Any
+                        for item in PropertyType
+                            option= item
+
+                div(class='flex justify-between border-b border-gray-300 py-4') 
+
+                    label Listing Type 
+                    -const ListingType = ["For Sale", "Rent", "Shortlet"]
+                    select  Listing Type 
+                        option Any
+                        for item in ListingType 
+                            option= item 
+                div(class='flex justify-between border-b border-gray-300 py-4')  
+                    label Price Range
+                    div 
+                        input(type='text')
+                        input(type='text')
+                div(class='flex justify-between border-b border-gray-300 py-4')  
+                    -const bedrooms = ['1', '2', '3', '4', '5', '6']
+                    label Bedrooms
+                    select(name='bedrooms') Bedrooms 
+                        option Any
+                        for item in bedrooms 
+                            option= item
+                div(class='flex justify-between border-b')  
+                    label Bathrooms
+                    select(name='bedrooms') Bathrooms 
+                        option Any
+                        for item in bedrooms 
+                            option= item
+                

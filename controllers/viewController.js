@@ -1,10 +1,19 @@
 const PropertyModel = require("../models/propertyModel");
 const AgentModel = require("../models/agentModel");
 const UserModel = require("../models/userModel");
+const InquiryModel = require("../models/inquiryModel");
 const AppError = require("../utils/AppError");
+const AppFeatures = require("../utils/ApiFeatures");
 
 exports.homePage = async (req, res, next) => {
-  const properties = await PropertyModel.find({ featured: true });
+  // const properties = await PropertyModel.find({ featured: true });
+
+  const features = new AppFeatures(
+    undefined,
+    PropertyModel.find({ featured: true }),
+  ).paginate(9);
+
+  const properties = await features.Model;
 
   res.status(200).render("homePage", {
     title: "Home Page",
@@ -15,18 +24,32 @@ exports.homePage = async (req, res, next) => {
 exports.propertyDetailPage = async (req, res, next) => {
   const property = await PropertyModel.findOne({
     slug: req.params.propertySlug,
-  }).populate("agent");
+  });
 
   if (!property)
     return next(new AppError("There is no property with this title", 400));
 
-  const properties = await PropertyModel.find({
-    $or: [
-      { state: property.state },
-      { bedrooms: property.bedrooms },
-      { agent: property.agent._id },
-    ],
-  });
+  const features = new AppFeatures(
+    undefined,
+    PropertyModel.find({
+      $or: [
+        { state: property.state },
+        { bedrooms: property.bedrooms },
+        { agent: property.agent._id },
+      ],
+    }),
+  ).paginate(6);
+
+  // const properties = await PropertyModel.find({
+  //   $or: [
+  //     { state: property.state },
+  //     { bedrooms: property.bedrooms },
+  //     { agent: property.agent._id },
+  //   ],
+  // });
+
+  const properties = await features.Model;
+  // console.log(property);
 
   res.status(200).render("propertyDetailPage", {
     title: `${property.title}`,
@@ -35,12 +58,45 @@ exports.propertyDetailPage = async (req, res, next) => {
   });
 };
 
+exports.inquiries_Users = async (req, res) => {
+  const inquiries = await InquiryModel.find({ user: req.user._id })
+    .populate({
+      path: "agent",
+      populate: { path: "user" },
+    })
+    .populate("property");
+
+  res.status(200).render("userInquiries", {
+    title: "Inquiries",
+    inquiries,
+  });
+};
+
+exports.recommendedForUsers = async (req, res) => {
+  const page = Number(req.query.page) || 1;
+  const limit = 12;
+  const skip = (page - 1) * limit;
+
+  const properties = await PropertyModel.find({ featured: true })
+    .limit(limit)
+    .skip(skip);
+
+  const totalDocuments = await PropertyModel.find({ featured: true });
+
+  res.status(200).render("recommendedPage", {
+    title: "Recommended For You",
+    properties,
+    currentPage: page,
+    totalPages: Math.ceil(totalDocuments.length / limit),
+  });
+};
+
 exports.agentsPage = async (req, res) => {
   const agent = await AgentModel.findOne({
     agencyName: req.params.agencyName,
   }).populate("user");
 
-  const agentProperties = await PropertyModel.find({ agent: agent.user });
+  const agentProperties = await PropertyModel.find({ agent: agent._id });
 
   res.status(200).render("agentsPage", {
     title: "Agents Page",
@@ -49,9 +105,23 @@ exports.agentsPage = async (req, res) => {
   });
 };
 
-exports.profilePage = (req, res) => {
-  res.status(200).render("userAccount", {
+exports.userDashboard = async (req, res) => {
+  const features = new AppFeatures(
+    undefined,
+    PropertyModel.find({ featured: true }),
+  ).paginate(3);
+
+  const properties = await features.Model;
+
+  res.status(200).render("userDashboard", {
     title: "Your Profile",
+    properties,
+  });
+};
+
+exports.accountSettings = (req, res) => {
+  res.status(200).render("accountSettings", {
+    title: "Settings",
   });
 };
 
@@ -95,5 +165,70 @@ exports.allListings = async (req, res) => {
 exports.createListing = (req, res) => {
   res.status(200).render("agents/createListings", {
     title: "Create New Listing",
+  });
+};
+
+exports.agentDashboard = async (req, res) => {
+  const agent = await AgentModel.findOne({ user: req.user._id });
+
+  const inquiries = await InquiryModel.find({ agent: agent._id })
+    .populate("user")
+    .populate("property");
+
+  res.status(200).render("agentDashboard", {
+    title: "Agent Dashboard",
+    agent,
+    inquiries,
+  });
+};
+
+exports.inquiries_agents = async (req, res) => {
+  const inquiries = await InquiryModel.find({ agent: req.agent._id })
+    .populate("user")
+    .populate("agent")
+    .populate("property");
+
+  res.status(200).render("agents/agentScheduledTours", {
+    title: "Agent Scheduled Tours",
+    inquiries,
+  });
+};
+
+exports.browseProperties = async (req, res) => {
+  const features = new AppFeatures(req.query, PropertyModel.find())
+    .filter()
+    .textSearch()
+    .geoSearch()
+    .sort()
+    .select()
+    .paginate();
+
+  const properties = await features.Model.populate("agent");
+
+  res.status(200).render("browseProperties", {
+    title: "Browse Properties",
+    properties,
+  });
+};
+
+exports.browseAgents = async (req, res) => {
+  const page = Number(req.query.page) || 1;
+  const limit = 20;
+  const skip = (page - 1) * limit;
+
+  const agents = await AgentModel.find()
+    .populate("user")
+    .limit(limit)
+    .skip(skip);
+
+  res.status(200).render("browseAgents", {
+    title: "Browse Agents",
+    agents,
+  });
+};
+
+exports.becomeAnAgent = async (req, res) => {
+  res.status(200).render("becomeAnAgent", {
+    title: "Become an Agent",
   });
 };
