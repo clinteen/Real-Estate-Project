@@ -33,7 +33,7 @@ const userSchema = new mongoose.Schema(
     },
     photo: {
       type: String,
-      default: "default.png",
+      default: "default.jpg",
     },
     favourites: {
       type: mongoose.Schema.ObjectId,

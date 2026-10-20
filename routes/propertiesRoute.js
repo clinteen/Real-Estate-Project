@@ -16,7 +16,7 @@ router
     authController.isAgent,
     uploadMedia.uploadImagesAndVideos,
     uploadMedia.saveImagesAndVideos,
-    propertiesController.parseLocationField,
+    propertiesController.parseStringFields,
     propertiesController.createProperties,
   );
 

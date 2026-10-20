@@ -14,10 +14,15 @@ block nav_content
 
             div(class='space-y-2')
                 div(class='w-20 h-20 rounded-[50%] bg-blue-500') 
-                    img(src="", alt="")
-                div(class='flex gap-2') 
-                    button(class='bg-blue-600 rounded-sm px-2 py-1 text-white font-medium hover:cursor-pointer') Change Photo 
-                    button(class='border-2 border-gray-500 text-gray-500 px-1.5 rounded-sm hover:cursor-pointer') Remove 
+                    img(src=`/img/users/${user.photo}`, alt="" id='user_photo' class='w-full h-full rounded-[50%]')
+                div(class='flex gap-2')
+                 
+                    label(for='photo_input' class='bg-blue-600 rounded-sm px-2 py-1 text-white font-medium hover:cursor-pointer') Change Photo 
+                    input(id='photo_input' type='file' class='hidden')
+
+                    button(class='border-2 border-gray-500 text-gray-500 px-1.5 rounded-sm hover:cursor-pointer') Remove Photo
+
+                button(id='save_photo_btn' class='px-3 py-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer hidden') Save Changes
 
         section(class='flex flex-col rounded-lg shadow-xl p-4 bg-white space-y-1')  
             div 
@@ -27,11 +32,11 @@ block nav_content
             form(action="" class='flex flex-col py-2 space-y-2 w-[45%]')
                 div(class='flex flex-col')
                     label(for='name' class='font-medium') Full Name 
-                    p(for='text' id='name' class='border-2 rounded-sm border-gray-400 p-1')= user.name
-
+                    input(type='text' id='name' value=`${user.name}` disabled class=' rounded-sm border-gray-400 p-1')
                 div(class='flex flex-col')
                     label(for='email' class='font-medium') Email Address 
-                    p(for='text' id='email' class='border-2 rounded-sm border-gray-400 p-1')= user.email
+                    input(type='text' id='email' value=`${user.email}` disabled class=' rounded-sm border-gray-400 p-1')
 
-                button(class='p-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer w-fit self-end') Edit Profile 
+                button(id='editProfile' class='p-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer w-fit self-end') Edit Profile 
+                button(id='saveChanges' class='hidden p-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer w-fit self-end') Save Changes 
             

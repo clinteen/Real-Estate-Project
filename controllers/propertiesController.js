@@ -24,6 +24,8 @@ const reqBody = (req) => {
     agent: req.body.agent || req.agent._id,
     status: req.body.status,
     isVerified: req.body.isVerified,
+    amenities: req.body.amenities,
+    squareFoot: req.body.squareFoot,
   };
 };
 
@@ -52,8 +54,12 @@ exports.getAllProperties = async (req, res, next) => {
 
 exports.getSingleProperty = factoryController.getSingleResource(PropertyModel);
 
-exports.parseLocationField = (req, res, next) => {
+exports.parseStringFields = (req, res, next) => {
+  if (!req.body.location || !req.body.amenities) return next();
+
   req.body.location = JSON.parse(req.body.location);
+  req.body.amenities = JSON.parse(req.body.amenities);
+  console.log(req.body.amenities);
 
   next();
 };

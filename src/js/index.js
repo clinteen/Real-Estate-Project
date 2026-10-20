@@ -5,6 +5,7 @@ import { showDropdown, removeDropdown, addValue } from "./modules/showDropdown";
 import { searchProperty } from "./modules/searchProperty";
 import { galleryOptions } from "./modules/gallery";
 import { createInquiry } from "./modules/inquiry";
+import { updateMe } from "./modules/updateMe";
 
 const publicPages = ["/login", "/sign-up"];
 
@@ -26,6 +27,11 @@ const min_dropdown = document.querySelector("#min_dropdown");
 const max_dropdown = document.querySelector("#max_dropdown");
 const backdrop = document.querySelector("#backdrop");
 const search_btn = document.querySelector("#search_btn");
+const photo_input = document.querySelector("#photo_input");
+const user_photo = document.querySelector("#user_photo");
+const save_photo_btn = document.querySelector("#save_photo_btn");
+const editProfile = document.querySelector("#editProfile");
+const saveChanges = document.querySelector("#saveChanges");
 
 const prop_value = document.querySelector("#prop_value");
 const list_value = document.querySelector("#list_value");
@@ -78,6 +84,11 @@ if (create_listing_form) {
     const location = {
       coordinates: [Number(lng.value), Number(lat.value)],
     };
+    const amenities_list = document.querySelectorAll(".amenities");
+
+    const amenities = Array.from(amenities_list)
+      .filter((el) => el.checked)
+      .map((el) => el.id);
 
     form.append("title", document.querySelector("#title").value);
     console.log(document.querySelector("#title"));
@@ -97,6 +108,7 @@ if (create_listing_form) {
     form.append("bathrooms", document.querySelector("#bathrooms").value);
     form.append("yearBuilt", document.querySelector("#yearBuilt").value);
     form.append("status", document.querySelector("#status").value);
+    form.append("amenities", JSON.stringify(amenities));
 
     for (let i = 0; i < images.files.length; i++) {
       form.append("images", images.files[i]);
@@ -278,5 +290,62 @@ if (submit_inquiry_btn) {
     const data = { agent, property, email, message, visitDate };
 
     await createInquiry(data);
+  });
+}
+
+if (photo_input) {
+  photo_input.addEventListener("change", (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    user_photo.src = URL.createObjectURL(file);
+
+    save_photo_btn.classList.remove("hidden");
+  });
+
+  save_photo_btn.addEventListener("click", async () => {
+    const form = new FormData();
+
+    form.append("photo", photo_input.files[0]);
+
+    save_photo_btn.classList.add("hidden");
+
+    await updateMe(form);
+  });
+
+  editProfile.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    const email = document.querySelector("#email");
+    const name = document.querySelector("#name");
+
+    email.removeAttribute("disabled");
+    name.removeAttribute("disabled");
+
+    email.classList.add("border-2");
+    name.classList.add("border-2");
+
+    editProfile.classList.add("hidden");
+    saveChanges.classList.remove("hidden");
+  });
+
+  saveChanges.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    const email = document.querySelector("#email");
+    const name = document.querySelector("#name");
+
+    const data = { name: name.value, email: email.value };
+
+    email.setAttribute("disabled", "true");
+    name.setAttribute("disabled", "true");
+
+    email.classList.remove("border-2");
+    name.classList.remove("border-2");
+
+    saveChanges.classList.add("hidden");
+    editProfile.classList.remove("hidden");
+
+    await updateMe(data);
   });
 }

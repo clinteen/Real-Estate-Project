@@ -2,6 +2,7 @@ const express = require("express");
 
 const userController = require("../controllers/userController");
 const authController = require("../controllers/authController");
+const uploadUserPhoto = require("../middleware/updateUserPhoto");
 
 const router = express.Router();
 
@@ -14,6 +15,8 @@ router.post("/reset-password/:resetToken", authController.resetPassword);
 router.patch(
   "/updateMe",
   authController.protectResources,
+  uploadUserPhoto.uploadUserImage,
+  uploadUserPhoto.resizeUserImage,
   userController.updateMe,
 );
 

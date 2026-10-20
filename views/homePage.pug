@@ -16,13 +16,14 @@ mixin filters(icon, name)
 block content 
 
     main 
-        article(class="bg-[url('/src/app_utils/img/img_1.jpg')] bg-cover bg-center bg-no-repeat min-h-max pt-20 pb-10 flex flex-col items-center") 
-            span(class='text-[#0f9992] px-2 py-1.2 border border-[#0f9992] bg-white font-bold inline-block rounded-lg') Find Your Perfect Home
-            h1(class='text-white font-bold text-4xl mt-3') Discover Luxury Homes That Fit Your Lifestyle
-            p(class='text-white font-medium mt-1') Search from thousands of verified properties across the city and find your dream home today
+        article(class="bg-[url('/src/app_utils/img/img_1.jpg')] bg-cover bg-center bg-no-repeat min-h-max pt-20 pb-10 flex flex-col items-center relative") 
+            div(class='absolute top-0 w-full h-full backdrop-blur-xs')
+            span(class='relative z-2 text-[#0f9992] px-2 py-1.2 border border-[#0f9992] bg-white font-bold inline-block rounded-lg') Find Your Perfect Home
+            h1(class='relative z-2 text-white font-bold text-4xl mt-3') Discover Luxury Homes That Fit Your Lifestyle
+            p(class='relative z-2 text-white font-medium mt-1') Search from thousands of verified properties across the city and find your dream home today
 
 
-            div(class='flex flex-wrap gap-3 w-[60%] bg-white p-3 rounded-lg mt-8')     
+            div(class='relative z-2 flex flex-wrap gap-3 w-[60%] bg-white p-3 rounded-lg mt-8')     
                 
                 div(class='flex flex-wrap mx-auto w-full gap-3')
 
@@ -119,10 +120,10 @@ block content
             a(href="/properties" class='block mx-auto w-fit my-16')
                 button(class='p-2 font-medium text-blue-600 border-2 border-blue-600 rounded-sm hover:cursor-pointer hover:bg-blue-600 hover:text-white transition-colors duration-200') Explore More Properties 
 
-        article(class='grid grid-cols-2 px-23 py-10 gap-10 my-25 bg-blue-200') 
-            div(class='bg-gray-500')
-                img(src="", alt="")
-            div(class='space-y-3') 
+        article(class='grid grid-cols-2 px-23 py-10 gap-10 my-25 bg-blue-100') 
+            div(class='h-85')
+                img(src="/img/web_imgs/img_4.jpg", alt="" class='w-full h-full rounded-sm object-cover')
+            div(class='space-y-3 self-center') 
                 h1(class='font-bold text-3xl') Modern Space and Premium Design 
                 p Lorem ipsum dolor sit amet, consectetur adipisicing elit. Id aut deleniti vel, velit quaerat odit ipsam eum sed pariatur reiciendis.
                 a(href="/properties")
@@ -164,21 +165,27 @@ block content
                     +realEstateSteps('#', 'Find architect or Designer', 'testing')
                     +realEstateSteps('#', 'Begin Renovation', 'testing')
 
-            div 
-                img(src="", alt="")
-                img(src="", alt="")
-                img(src="", alt="")
+            div(class='grid grid-cols-2 grid-rows-2 gap-2') 
+                div(class='row-span-full py-3')
+                    img(src="/img/web_imgs/img_7.jpg", alt="" class='h-full rounded-sm object-cover')
+
+                div(class='')
+                    img(src="/img/web_imgs/img_5.jpg", alt="" class='h-full rounded-sm object-cover')
+                
+                div(class='')
+                    img(src="/img/web_imgs/img_6.jpeg", alt="" class='h-full rounded-sm object-cover')
 
                                   
-        section(class='grid grid-cols-2 px-30 py-20 gap-10 bg-blue-300') 
-            div 
+        section(class='relative grid grid-cols-2 px-30 py-20 gap-10 bg-[url("/img/web_imgs/img_8.jpg")] bg-cover bg-no-repeat bg-center bg-blue-300') 
+            div(class='absolute top-0 w-full h-full backdrop-blur-xs') 
+            div(class='relative z-2')
                 h1(class='text-3xl font-bold') Find a Home that truly suits you 
                 p Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, blanditiis.
 
-            form(action="" class='space-y-6 p-12 bg-white rounded-sm')
+            form(action="" class='relative z-2 space-y-6 p-12 bg-[#ffffffe1] rounded-sm')
                 h1(class='text-2xl font-medium') Sign to Our Newsletter
                 p Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, natus?
 
                 div(class='flex')
-                    input(placeholder='Your email*' class='p-4 rounded-sm')
-                    button(class='bg-blue-600 p-4 text-white rounded-sm') Sign up            
+                    input(placeholder='Your email*' class='p-4 rounded-l-sm bg-white')
+                    button(class='bg-blue-600 p-4 text-white rounded-r-sm hover:cursor-pointer') Sign up            

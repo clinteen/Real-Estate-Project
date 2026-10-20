@@ -74,17 +74,22 @@ block nav_content
                 h1(class='font-bold text-2xl') Property Details
 
                 section(class='flex flex-wrap gap-3')
-                    div(class='flex flex-col gap-1 w-[32%]')  
+                    div(class='flex flex-col gap-1 w-[24%]')  
                         label(for='bedrooms' class='font-medium') Bedrooms 
                         input(type='number', id='bedrooms' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
-                    div(class='flex flex-col gap-1 w-[32%]')  
+                    div(class='flex flex-col gap-1 w-[24%]')  
                         label(for='bathrooms' class='font-medium') Bathrooms 
                         input(type='number', id='bathrooms' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white') 
 
-                    div(class='flex flex-col gap-1 w-[32%]')  
+                    div(class='flex flex-col gap-1 w-[24%]')  
                         label(for='yearBuilt' class='font-medium') Year Built 
                         input(type='number', id='yearBuilt' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                    
+                    div(class='flex flex-col gap-1 w-[24%]')  
+                        label(for='squareFoot' class='font-medium') Square Foot 
+                        input(type='number', id='squareFoot' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+
 
                     div(class='w-full flex flex-col gap-1')
                         h1(class='font-medium') Amenities
@@ -93,7 +98,7 @@ block nav_content
                         div(class='grid grid-cols-4 gap-y-1')
                             for item in amenities 
                                 div(class='flex gap-1')
-                                    input(type='checkbox' id=`${item}`)
+                                    input(type='checkbox' id=`${item}` class='amenities')
                                     label(for=`${item}`)= item
             section(class='space-y-2') 
                 h1(class='font-bold text-2xl') Listing Photos and Videos 

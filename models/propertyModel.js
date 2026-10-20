@@ -135,7 +135,7 @@ propertySchema.pre("save", async function () {
     { returnDocument: "after" },
   );
 
-  console.log(agent);
+  // console.log(agent);
 });
 
 propertySchema.pre(/^findOne/, async function () {

@@ -29,6 +29,8 @@ exports.getMe = (req, res, next) => {
 };
 
 exports.updateMe = async (req, res, next) => {
+  console.log("UpdateMe function reached");
+
   if (req.body.password || req.body.confirmPassword)
     return next(new AppError("This route is not used to update password", 400));
 
@@ -36,6 +38,8 @@ exports.updateMe = async (req, res, next) => {
     returnDocument: "after",
     runValidators: false,
   });
+
+  if (!user) return next(new AppError("This user does not exist", 401));
 
   res.status(200).json({
     status: "success",
