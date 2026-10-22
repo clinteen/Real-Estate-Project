@@ -112,10 +112,18 @@ exports.userDashboard = async (req, res) => {
   ).paginate(3);
 
   const properties = await features.Model;
+  const inquiries = await InquiryModel.find({ user: req.user._id })
+    .populate("user")
+    .populate("property")
+    .populate({
+      path: "agent",
+      populate: "user",
+    });
 
   res.status(200).render("userDashboard", {
     title: "Your Profile",
     properties,
+    inquiries,
   });
 };
 
@@ -245,3 +253,15 @@ exports.becomeAnAgent = async (req, res) => {
     title: "Become an Agent",
   });
 };
+
+exports.aboutPage = (req, res) => {
+  res.status(200).render('aboutPage', {
+    title: 'About'
+  })
+};
+
+exports.servicesPage = (req, res) => {
+  res.status(200).render('servicesPage', {
+    title: 'Our Services'
+  })
+}

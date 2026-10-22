@@ -1,0 +1,36 @@
+extends base
+
+mixin missions(icon, h1, p)
+    div(class='flex gap-4 items-center') 
+        div(class='w-10 h-10 rounded-lg bg-blue-300') 
+        div(class='flex flex-col justify-center') 
+            h1(class='font-bold text-[1.1rem]')=h1 
+            p=p
+
+block content 
+
+    section(class='py-20 px-12 space-y-5')
+
+        div(class='flex flex-col gap-2')
+            h1(class='text-3xl font-bold') About Us
+            p(class='text-[1.1rem]') We help people find homes that fit the way they live. Whether you’re buying your first place, renting a family home, or looking for a luxury property, we make the search clear, honest, and fast.  
+
+        aside(class='grid grid-cols-2 gap-10') 
+            section(class='space-y-5')
+                
+                div(class='space-y-2')
+                    h1(class='w-fit font-bold text-blue-900 bg-blue-300 rounded-lg py-1 px-1.5') Our Mission 
+                    p(class='font-bold text-[1.2rem] leading-5.5') To make finding a home simpler and more trustworthy by connecting buyers, renters, and agents through verified listings and clear information.
+
+                p(class='font-medium') We believe finding the right home should be stress-free and empowering. Our team is dedicated to connecting individuals and families with properties that match their lifestyle, budget, and future goals. We combine modern technology with trusted expertise to guide you through every step - from searching to closing and beyond.
+
+                article(class='flex flex-col gap-5')  
+
+                    +missions('#', 'Trust & Transparency', 'Clear processes, no hidden fees, honest guidance.')
+                    +missions('#', 'Innovation First', 'Smart tools and data-driven insights to help you decide confidently.')
+                    +missions('#', 'Community Focused', 'Supporting Local communities and sustainable living for the future.')
+
+
+            section
+                div 
+                    img(src="/img/web_imgs/img_23.jpg", class='rounded-xl')                  

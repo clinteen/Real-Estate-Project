@@ -60,7 +60,10 @@ block content
 
                     div(class='flex gap-2 w-fit')
                         div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300 relative')
-                            span(id='min_price_value' class='text-[0.8rem]')=`${queries.price.gte || "Min Price"}`
+                            if queries.price 
+                                span(id='min_price_value' class='text-[0.8rem]')=queries.price.gte
+                            else
+                                span(id='min_price_value' class='text-[0.8rem]') Min Price
                             span(id='min_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
 
                             div(id='min_dropdown' class='dropdowns border border-black hidden flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -left-1 top-10 bg-white') 
@@ -68,7 +71,10 @@ block content
                                     span(class='min_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
 
                         div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300 relative')
-                            span(id='max_price_value' class='text-[0.8rem]')=`${queries.price.lte || "Max Price"}`
+                            if queries.price
+                                span(id='max_price_value' class='text-[0.8rem]')=queries.price.lte
+                            else
+                                span(id='max_price_value' class='text-[0.8rem]') Max Price
                             span(id='max_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
 
                             div(id='max_dropdown' class='dropdowns hidden border border-black  flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -right-1 top-10 bg-white')  

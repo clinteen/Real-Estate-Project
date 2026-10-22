@@ -37,6 +37,14 @@ router.get(
   viewController.becomeAnAgent,
 );
 
+router.get("/about", authController.isUserLoggedIn, viewController.aboutPage);
+
+router.get(
+  "/services",
+  authController.isUserLoggedIn,
+  viewController.servicesPage,
+);
+
 // Signing In
 router.get("/sign-up", viewController.signUpPage);
 

@@ -1,0 +1,27 @@
+extends base
+
+mixin services(img, h1, p, link, btn_text)
+    div(class='p-9 rounded-lg shadow-[0_7px_18px_0_rgba(0,0,0,0.25)] flex flex-col gap-4 items-center') 
+        img(src=`${img}`, alt="" class='h-50')
+        h1(class='text-2xl font-medium')=h1 
+        p(class='text-[1.2rem] text-center')=p
+        a(href=`link` class='text-blue-600 text-[1.3rem]')=btn_text 
+
+
+block content
+    -const buyText = 'Find your dream home with expert guidance and curated listings'
+    -const rentText = 'Discover rentals that fit your lifestyle and budget, hassle-free'
+    -const sellText = 'Sell quickly with our trusted agents and market insights.'
+
+
+    section(class='py-20 px-10 space-y-15')
+        div(class='w-full flex flex-col items-center gap-1.5 mt-5') 
+            h1(class='text-5xl font-bold') Our Services
+            p(class='text-[1.2rem]') From your first search to the day you get the keys, We support every step of finding your new home. 
+
+        section(class='grid grid-cols-3 gap-10') 
+
+            +services('/img/web_imgs/img_22.jpg', 'Buy a Home', buyText, '#', 'Explore Buying')
+            +services('/img/web_imgs/img_21.jpg', 'Rent a Property', rentText, '#', 'Browse Rentals')
+            +services('/img/web_imgs/img_20.jpg', 'Sell Your Property', sellText, '#', 'Become an Agent')
+        
