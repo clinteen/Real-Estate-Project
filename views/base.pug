@@ -38,10 +38,10 @@ html(lang="en")
 
                 if user 
                     div(class='flex gap-6 items-center') 
-                        a(href='/account/dashboard' class='flex gap-0.5 items-center')
+                        a(href='/account/dashboard' class='flex gap-1 items-center')
                             div 
                                 img(src=`/img/users/${user.photo}`, alt="" class='w-8 h-8 rounded-[50%]')
-                            button(class='hover:cursor-pointer')= user.name.split(' ')[0]
+                            button(class='text-[0.8rem] hover:cursor-pointer')= user.name.split(' ')[0]
                         a(href="/logout")
                             button(class='hover:cursor-pointer') Log Out
                 else 

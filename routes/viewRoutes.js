@@ -70,6 +70,11 @@ router.get("/account/agents/view-all-listings", viewController.allListings);
 
 router.get("/account/agents/create-new-listing", viewController.createListing);
 
+router.get(
+  "/account/agents/edit-listings/:propertyId",
+  viewController.editListing,
+);
+
 router.get("/account/agents/agent-inquiries", viewController.inquiries_agents);
 
 module.exports = router;

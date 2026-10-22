@@ -32,6 +32,7 @@ const user_photo = document.querySelector("#user_photo");
 const save_photo_btn = document.querySelector("#save_photo_btn");
 const editProfile = document.querySelector("#editProfile");
 const saveChanges = document.querySelector("#saveChanges");
+const searchPropertyFilter = document.querySelector("#searchPropertyFilter");
 
 const prop_value = document.querySelector("#prop_value");
 const list_value = document.querySelector("#list_value");
@@ -75,6 +76,8 @@ if (create_listing_form) {
   create_listing_form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
+    const submit_btn = create_listing_form.querySelector("#submit_btn");
+
     const form = new FormData();
 
     const images = document.querySelector("#images");
@@ -82,6 +85,7 @@ if (create_listing_form) {
     const lat = document.querySelector("#lat");
     const lng = document.querySelector("#lng");
     const location = {
+      type: "Point",
       coordinates: [Number(lng.value), Number(lat.value)],
     };
     const amenities_list = document.querySelectorAll(".amenities");
@@ -118,7 +122,13 @@ if (create_listing_form) {
       form.append("videos", videos.files[i]);
     }
 
-    await createListing(form);
+    if (submit_btn.innerHTML === "Create Listing") {
+      await createListing(form, "POST");
+    } else if (submit_btn.innerHTML === "Save Changes") {
+      const propertyId = submit_btn.dataset.propertyId;
+
+      await createListing(form, "PATCH", propertyId);
+    }
   });
 }
 
@@ -192,26 +202,13 @@ if (backdrop) {
 
 if (search_btn) {
   search_btn.addEventListener("click", async () => {
-    let queries = ``;
+    await searchProperty();
+  });
+}
 
-    if (prop_value.innerHTML !== "Any") {
-      queries = queries + `propertyType=${prop_value.innerHTML}`;
-    }
-
-    if (list_value.innerHTML !== "Any") {
-      queries = queries + `&ListingType=${list_value.innerHTML}`;
-    }
-
-    if (bed_value.innerHTML !== "Any") {
-      queries = queries + `&bedrooms[gte]=${bed_value.innerHTML}`;
-    }
-
-    if (bath_value.innerHTML !== "Any") {
-      queries = queries + `&bathrooms[gte]=${bath_value.innerHTML}`;
-    }
-
-    console.log(queries);
-    await searchProperty(queries);
+if (searchPropertyFilter) {
+  searchPropertyFilter.addEventListener("click", async () => {
+    await searchProperty();
   });
 }
 

@@ -168,6 +168,18 @@ exports.createListing = (req, res) => {
   });
 };
 
+exports.editListing = async (req, res, next) => {
+  const property = await PropertyModel.findById(req.params.propertyId);
+
+  if (!property)
+    return next(new AppError("This property does not exist!", 400));
+
+  res.status(200).render("agents/createListings", {
+    title: "Edit Listing",
+    property,
+  });
+};
+
 exports.agentDashboard = async (req, res) => {
   const agent = await AgentModel.findOne({ user: req.user._id });
 
@@ -208,6 +220,7 @@ exports.browseProperties = async (req, res) => {
   res.status(200).render("browseProperties", {
     title: "Browse Properties",
     properties,
+    queries: req.query,
   });
 };
 

@@ -10,11 +10,11 @@ block nav_content
                 section(class='flex flex-wrap gap-3') 
                     div(class='flex flex-col gap-1 w-[49%]') 
                         label(for='title' class='font-medium') Title *
-                        input(type='text', id='title' placeholder='e.g. 3 Bedroom Bungalow in Agip' class='h-12 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white') 
+                        input(type='text', id='title' value=`${property ? property.title : ''}` placeholder='e.g. 3 Bedroom Bungalow in Agip' class='h-12 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white') 
                     
                     div(class='flex flex-col gap-1 w-[49%]') 
                         label(for='description' class='font-medium') Description 
-                        textarea(name="", id='description' class='h-12 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                        textarea(name="", id='description' class='h-12 min-h-fit px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')=`${property ? property.description : ''}`
 
                     div(class='flex flex-col gap-1 w-[49%]')  
                         -const property_types = ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
@@ -22,15 +22,21 @@ block nav_content
                         select(name='property_types', id='propertyType' class='h-9 px-1 py-1 rounded-sm border-2 border-gray-400 bg-white')
                             option
                             each item in property_types 
-                                option(value=`${item}`)= item
+                                if property 
+                                    option(value=`${item}` selected=(property.propertyType === item))= item 
+                                else    
+                                    option(value=`${item}`)= item 
 
                     div(class='flex flex-col gap-1 w-[49%]')  
                         -const listing_types = ["For Sale", "Rent", "Shortlet"]
                         label(for='ListingType' class='font-medium') Listing Type 
                         select(name='listing_types', id='ListingType'  class='h-9 px-1 py-1 rounded-sm border-2 border-gray-400 bg-white')
-                            option()
+                            option
                             each item in listing_types 
-                                option(value=`${item}`)= item 
+                                if property 
+                                    option(value=`${item}` selected=(property.ListingType === item))= item 
+                                else    
+                                    option(value=`${item}`)= item 
 
             section(class='space-y-2') 
                 h1(class='font-bold text-2xl') Price and Payment 
@@ -38,7 +44,7 @@ block nav_content
                 section(class='flex gap-3')
                     div(class='flex flex-col gap-1 w-[49%]')  
                         label(for='price' class='font-medium') Price 
-                        input(type='number', id='price'  class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                        input(type='number', id='price' value=`${property ? property.price : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
                     div(class='flex flex-col gap-1 w-[49%]')  
                         -const payment_duration = ["Year", "Month", "One-time"]
@@ -46,7 +52,10 @@ block nav_content
                         select(name='payment_duration', id='paymentDuration'  class='h-9 px-1 py-1 rounded-sm border-2 border-gray-400 bg-white')
                             option
                             each item in payment_duration 
-                                option(value=`${item}`)= item 
+                                if property 
+                                    option(value=`${item}` selected=(property.paymentDuration === item))= item 
+                                else    
+                                    option(value=`${item}`)= item  
             
             section(class='space-y-2') 
                 h1(class='font-bold text-2xl') Location 
@@ -54,21 +63,21 @@ block nav_content
                 section(class='flex gap-3')
                     div(class='flex flex-col gap-1 w-[24%]') 
                         label(for='address' class='font-medium') Address 
-                        input(type='text', id='address' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                        input(type='text', id='address' value=`${property ? property.address : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
                     
                     div(class='flex flex-col gap-1 w-[24%]')  
                         label(for='city' class='font-medium') City 
-                        input(type='text', id='city' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                        input(type='text', id='city' value=`${property ? property.city : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
                     div(class='flex flex-col gap-1 w-[24%]')  
                         label(for='state' class='font-medium') State 
-                        input(type='text', id='state' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                        input(type='text', id='state' value=`${property ? property.state : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
                     div(class='flex flex-col gap-1 w-[24%]')  
                         label(class='font-medium') Location/Coordinates
                         div(class='flex gap-3')
-                            input(type='number', id='lat', placeholder='latitude', step='any' class='w-[48%] h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
-                            input(type='number', id='lng', placeholder='longitude', step='any' class='w-[48%] h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                            input(type='number', id='lat' value=`${property ? property.location.coordinates[0] : ''}` placeholder='latitude', step='any' class='w-[48%] h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                            input(type='number', id='lng' value=`${property ? property.location.coordinates[1] : ''}` placeholder='longitude', step='any' class='w-[48%] h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
             section(class='space-y-2') 
                 h1(class='font-bold text-2xl') Property Details
@@ -76,30 +85,35 @@ block nav_content
                 section(class='flex flex-wrap gap-3')
                     div(class='flex flex-col gap-1 w-[24%]')  
                         label(for='bedrooms' class='font-medium') Bedrooms 
-                        input(type='number', id='bedrooms' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                        input(type='number', id='bedrooms' value=`${property ? property.bedrooms : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
                     div(class='flex flex-col gap-1 w-[24%]')  
                         label(for='bathrooms' class='font-medium') Bathrooms 
-                        input(type='number', id='bathrooms' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white') 
+                        input(type='number', id='bathrooms' value=`${property ? property.bathrooms : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white') 
 
                     div(class='flex flex-col gap-1 w-[24%]')  
                         label(for='yearBuilt' class='font-medium') Year Built 
-                        input(type='number', id='yearBuilt' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                        input(type='number', id='yearBuilt' value=`${property ? property.yearBuilt : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
                     
                     div(class='flex flex-col gap-1 w-[24%]')  
                         label(for='squareFoot' class='font-medium') Square Foot 
-                        input(type='number', id='squareFoot' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
+                        input(type='number', id='squareFoot' value=`${property ? property.squareFoot : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
 
                     div(class='w-full flex flex-col gap-1')
                         h1(class='font-medium') Amenities
 
-                        -const amenities = ['Parking', 'Pool', 'Air Conditioning', 'Gym', 'Pet Friendly', 'Security', '24hrs Electricity']
+                        -const amenities = ['24hrs Electricity', "Swimming Pool", "Gym", "Parking", "Garden", "Balcony", "Air Conditioning", "Security", "Elevator", "Pet Friendly", "Furnished", "Borehole", "CCTV", "Generator", "POP Ceiling" ]
                         div(class='grid grid-cols-4 gap-y-1')
                             for item in amenities 
-                                div(class='flex gap-1')
-                                    input(type='checkbox' id=`${item}` class='amenities')
-                                    label(for=`${item}`)= item
+                                if property
+                                    div(class='flex gap-1')
+                                        input(type='checkbox' id=`${item}` checked=(property.amenities.includes(item)) class='amenities')
+                                        label(for=`${item}`)= item
+                                else
+                                    div(class='flex gap-1')
+                                        input(type='checkbox' id=`${item}`  class='amenities')
+                                        label(for=`${item}`)= item
             section(class='space-y-2') 
                 h1(class='font-bold text-2xl') Listing Photos and Videos 
 
@@ -121,8 +135,11 @@ block nav_content
                     select(name='status', id='status' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
                         option 
                         each item in status 
-                            option(value=`${item}`)= item
+                            if property 
+                                option(value=`${item}` selected=(property.status === item))= item 
+                            else    
+                                option(value=`${item}`)= item 
  
             
             div(class='flex justify-end') 
-                button(class='font-medium text-white px-3 py-1 rounded-sm bg-blue-600 hover:cursor-pointer') Create Listing
+                button(id='submit_btn' data-property-id=(property ? property._id : '') class='font-medium text-white px-3 py-1 rounded-sm bg-blue-600 hover:cursor-pointer') #{property ? 'Save Changes' : 'Create Listing'}

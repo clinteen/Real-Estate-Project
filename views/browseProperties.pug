@@ -2,7 +2,7 @@ extends base
 
 block content 
 
-    section(class='px-10 py-15 bg-blue-50 space-y-3 min-h-screen grid grid-cols-[73%_26%] gap-7')
+    section(class='px-10 py-20 bg-blue-50 space-y-3 min-h-screen grid grid-cols-[73%_26%] gap-7')
 
         div(class='flex flex-col gap-5') 
             for item in properties 
@@ -23,48 +23,81 @@ block content
                         span(class='text-gray-500 font-medium mt-10 block')= item.agent.agencyName
 
 
-        aside(class='bg-white px-4 py-3 rounded-sm shadow-sm  w-[304.5px] fixed right-[3.2%]') 
+        aside(class='bg-white px-4 py-3 rounded-sm shadow-sm  w-[304.5px] sticky top-20 max-h-fit') 
             div(class='flex justify-between mb-6') 
                 h1(class='text-[1.2rem] font-medium') Advanced Filters 
                 span(class='text-[0.9rem] text-gray-600 hover:cursor-pointer') Clear all
 
             section 
-                div(class='flex justify-between border-b border-gray-300 py-4') 
-                    label Location 
+                div(class='flex justify-between border-b border-gray-300 pb-4 pt-2') 
+                    label(class='font-medium text-[0.9rem]') Location 
                     input(type='text' placeholder='state, city')
-                div(class='flex justify-between border-b border-gray-300 py-4') 
-
-                    label Property Type 
-                    -const PropertyType = ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
-                    select Property Type 
-                        option Any
-                        for item in PropertyType
-                            option= item
-
-                div(class='flex justify-between border-b border-gray-300 py-4') 
-
-                    label Listing Type 
-                    -const ListingType = ["For Sale", "Rent", "Shortlet"]
-                    select  Listing Type 
-                        option Any
-                        for item in ListingType 
-                            option= item 
-                div(class='flex justify-between border-b border-gray-300 py-4')  
-                    label Price Range
-                    div 
-                        input(type='text')
-                        input(type='text')
-                div(class='flex justify-between border-b border-gray-300 py-4')  
-                    -const bedrooms = ['1', '2', '3', '4', '5', '6']
-                    label Bedrooms
-                    select(name='bedrooms') Bedrooms 
-                        option Any
-                        for item in bedrooms 
-                            option= item
-                div(class='flex justify-between border-b')  
-                    label Bathrooms
-                    select(name='bedrooms') Bathrooms 
-                        option Any
-                        for item in bedrooms 
-                            option= item
                 
+                div(class='flex justify-between border-b border-gray-300 py-2') 
+
+                    p(class='font-medium text-[0.9rem]') Property Type
+                    div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
+                        span(id='prop_value' class='text-[0.9rem]')=`${queries.propertyType || "Any"}`
+                        span(id='propertyType_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                    div(id='pType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 py-1 w-40 z-1 absolute top-18 right-0 bg-white opacity-0 transition-opacity')
+                        for item in ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
+                            span(class='prop_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+
+                div(class='flex justify-between border-b border-gray-300 py-2') 
+
+                    p(class='font-medium text-[0.9rem]') Listing Type
+                    div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
+                        span(id='list_value' class='text-[0.9rem]')=`${queries.ListingType || "Any"}`
+                        span(id='listingType_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                    div(id='lType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-1 absolute top-18 right-0 bg-white') 
+                        for item in ["For Sale", "Rent", "Shortlet"]
+                            span(class='list_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item 
+                
+                div(class='flex justify-between border-b border-gray-300 py-4')  
+                    p(class='font-medium text-[0.9rem]') Price Range
+
+                    -const prices = ['800,000', '900,000', '1,000,000', '5,000,000', '10,000,000', '20,000,000', '30,000,000', '40,000,000', '50,000,000', '60,000,000', '70,000,000', '80,000,000', '90,000,000', '100,000,000', '200,000,000', '300,000,000', '400,000,000', '500,000,000', '600,000,000', '700,000,000', '800,000,000', '900,000,000', '1,000,000,000'];
+
+                    div(class='flex gap-2 w-fit')
+                        div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300 relative')
+                            span(id='min_price_value' class='text-[0.8rem]')=`${queries.price.gte || "Min Price"}`
+                            span(id='min_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+
+                            div(id='min_dropdown' class='dropdowns border border-black hidden flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -left-1 top-10 bg-white') 
+                                for item in prices 
+                                    span(class='min_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+
+                        div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300 relative')
+                            span(id='max_price_value' class='text-[0.8rem]')=`${queries.price.lte || "Max Price"}`
+                            span(id='max_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+
+                            div(id='max_dropdown' class='dropdowns hidden border border-black  flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -right-1 top-10 bg-white')  
+                                for item in prices
+                                    span(class='max_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+                
+                div(class='flex justify-between border-b border-gray-300 py-4')  
+                    p(class='font-medium text-[0.8rem] text-2xl') Bedrooms
+                    div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
+                        if queries.bedrooms 
+                            span(id='bed_value')=queries.bedrooms.gte
+                        else
+                            span(id='bed_value') Any
+                        span(id='bedrooms_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                    div(id='beds_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-1 absolute top-18 right-0 bg-white') 
+                        for item in ['1', '2', '3', '4', '5', '6']
+                            span(class='bed_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+                
+                div(class='flex justify-between border-b border-gray-300 py-4')  
+                    p(class='font-medium text-[0.8rem] text-2xl') Bathrooms
+                    div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
+                        if queries.bathrooms 
+                            span(id='bath_value')=queries.bathrooms.gte
+                        else
+                            span(id='bath_value') Any
+                        span(id='bathrooms_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                    div(id='baths_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-20 z-1 absolute top-18 right-0 bg-white') 
+                        for item in ['1', '2', '3', '4', '5', '6']
+                            span(class='bath_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
+                
+                div(class='flex justify-center mt-5')
+                    button(id='searchPropertyFilter' class='px-3 py-1 rounded-sm bg-blue-700 text-white font-medium text-[0.8rem] hover:cursor-pointer') Apply Filters

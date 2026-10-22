@@ -10,7 +10,10 @@ block nav_content
                 for item in properties 
                     div(class='flex flex-col p-2.5 rounded-lg shadow-xl space-y-2 border-[0.5px] border-gray-400') 
                         div(class='bg-gray-400 rounded-sm h-50') 
-                            span(class='ml-2 bg-white py-1 px-2 mt-2 rounded-2xl inline-block')= item.price
+                            div(class='w-full flex justify-between mt-2 px-2')
+                                span(class='text-[0.8rem] bg-white py-1 px-2 rounded-2xl border border-black inline-block')= item.price
+                                a(href=`/account/agents/edit-listings/${item._id}`) 
+                                    span(class='text-[0.8rem] font-medium px-2 py-0.5 rounded-2xl border border-black bg-white hover:cursor-pointer') Edit
                             img(src="", alt="")
                         
                         div 

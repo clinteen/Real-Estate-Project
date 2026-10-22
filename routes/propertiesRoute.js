@@ -23,7 +23,14 @@ router
 router
   .route("/:id")
   .get(propertiesController.getSingleProperty)
-  .patch(propertiesController.updateProperty)
+  .patch(
+    authController.protectResources,
+    authController.isAgent,
+    uploadMedia.uploadImagesAndVideos,
+    uploadMedia.saveImagesAndVideos,
+    propertiesController.parseStringFields,
+    propertiesController.updateProperty,
+  )
   .delete(propertiesController.deleteProperty);
 
 module.exports = router;
