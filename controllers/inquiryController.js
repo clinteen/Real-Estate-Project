@@ -15,6 +15,13 @@ const reqBody = (req) => {
   };
 };
 
+const updateBody = (req) => {
+  const body = { ...reqBody(req) };
+  body.user = req.body.user;
+
+  return body;
+};
+
 exports.getAllInquiries = factoryController.getAllResource(InquiryModel);
 
 exports.getSingleInquiry = factoryController.getSingleResource(InquiryModel);
@@ -24,6 +31,9 @@ exports.createNewInquiry = factoryController.createResource(
   reqBody,
 );
 
-exports.updateInquiry = factoryController.updateResource(InquiryModel, reqBody);
+exports.updateInquiry = factoryController.updateResource(
+  InquiryModel,
+  updateBody,
+);
 
 exports.deleteInquiry = factoryController.deleteResource(InquiryModel);

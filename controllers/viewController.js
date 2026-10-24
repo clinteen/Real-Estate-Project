@@ -215,27 +215,55 @@ exports.inquiries_agents = async (req, res) => {
 };
 
 exports.browseProperties = async (req, res) => {
+  const page = Number(req.query.page) || 1;
+  const limit = 12;
+  const skip = (page - 1) * limit;
+
+  const rawQuery = req.originalUrl.split("?")[1] || "";
+  const next = new URLSearchParams(rawQuery);
+  const prev = new URLSearchParams(rawQuery);
+
+  next.set("page", page + 1);
+  prev.set("page", page - 1);
+
+  const countFeatures = new AppFeatures(
+    req.query,
+    PropertyModel.find(),
+  ).filter();
+
+  const total = await PropertyModel.countDocuments(
+    countFeatures.queryString.getFilter(),
+  );
+
   const features = new AppFeatures(req.query, PropertyModel.find())
     .filter()
     .textSearch()
     .geoSearch()
     .sort()
-    .select()
-    .paginate();
+    .select();
 
-  const properties = await features.Model.populate("agent");
+  const properties = await features.Model.populate("agent")
+    .limit(limit)
+    .skip(skip);
 
   res.status(200).render("browseProperties", {
     title: "Browse Properties",
     properties,
     queries: req.query,
+    next: "?" + next.toString(),
+    prev: "?" + prev.toString(),
+    currentPage: page,
+    total,
+    totalPages: Math.ceil(total / limit),
   });
 };
 
 exports.browseAgents = async (req, res) => {
   const page = Number(req.query.page) || 1;
-  const limit = 20;
+  const limit = 21;
   const skip = (page - 1) * limit;
+
+  const totalDocs = await AgentModel.find();
 
   const agents = await AgentModel.find()
     .populate("user")
@@ -245,6 +273,8 @@ exports.browseAgents = async (req, res) => {
   res.status(200).render("browseAgents", {
     title: "Browse Agents",
     agents,
+    currentPage: page,
+    totalPages: Math.ceil(totalDocs.length / limit),
   });
 };
 
@@ -255,13 +285,13 @@ exports.becomeAnAgent = async (req, res) => {
 };
 
 exports.aboutPage = (req, res) => {
-  res.status(200).render('aboutPage', {
-    title: 'About'
-  })
+  res.status(200).render("aboutPage", {
+    title: "About",
+  });
 };
 
 exports.servicesPage = (req, res) => {
-  res.status(200).render('servicesPage', {
-    title: 'Our Services'
-  })
-}
+  res.status(200).render("servicesPage", {
+    title: "Our Services",
+  });
+};

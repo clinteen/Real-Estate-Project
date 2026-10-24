@@ -29,6 +29,16 @@ block nav_content
                         p(class='self-center line-clamp-1 text-[0.9rem] max-w-40')= item.message 
                         span(class='self-center justify-self-center text-[0.8rem] font-medium max-w-45 line-clamp-1')= item.property.title
                         p(class='self-center justify-self-center text-[0.85rem] font-medium')= item.visitDate.toLocaleString('en-GB', {day: 'numeric' ,weekday: 'long', month: 'long', year: 'numeric'}) 
-                        div(class='self-center justify-self-center flex gap-4 w-full') 
-                            button(class='px-3 py-1 bg-green-500 text-white text-[0.8rem] font-medium rounded-sm hover:cursor-pointer') Accept 
-                            button(class='px-3 py-1 border border-red-600 text-red-600 text-[0.8rem] font-medium rounded-sm hover:cursor-pointer') Decline 
+
+                        if item.status === 'Accepted'
+                            div(class='self-center justify-self-end flex gap-4 w-max')
+                                button(class='px-3 py-0.5 bg-green-500 text-white text-[0.8rem] font-medium rounded-xl') Accepted
+
+                        else if item.status === 'Rejected'
+                            div(class='self-center w-max justify-self-end flex gap-4')
+                                button(class='px-3 py-0.5 bg-red-500 text-white text-[0.8rem] font-medium rounded-xl') Rejected
+
+                        else
+                            div(class='self-center justify-self-center flex gap-4 w-full') 
+                                button(class='acceptInquiries' data-inquiry-id=item._id class='px-3 py-1 bg-green-500 text-white text-[0.8rem] font-medium rounded-sm hover:cursor-pointer') Accept 
+                                button(class='rejectInquiries' data-inquiry-id=item._id class='px-3 py-1 border border-red-600 text-red-600 text-[0.8rem] font-medium rounded-sm hover:cursor-pointer') Decline 

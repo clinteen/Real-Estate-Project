@@ -2,7 +2,7 @@ extends base
 
 block content 
 
-    section(class='px-20 py-8 bg-blue-50 space-y-8')
+    section(class='px-20 pb-8 pt-21 bg-blue-50 space-y-8')
 
         div 
             h1(class='text-4xl font-bold') Agents 
@@ -23,5 +23,16 @@ block content
                     div(class='flex gap-3') 
                         button(class='flex-1 border rounded-sm border-blue-700 hover:cursor-pointer text-[0.8rem] font-medium py-1') View Profile 
                         button(class='flex-1 bg-blue-700 rounded-sm hover:cursor-pointer text-white text-[0.8rem] font-medium py-1') Contact Agent
+            
 
+        div(class='mt-10 flex items-center gap-3 w-max ml-auto') 
+            if currentPage > 1
+                a(href=`?page=${currentPage - 1}`) 
+                    button(class='bg-blue-600 px-3 py-1 rounded-2xl text-white hover:cursor-pointer') Previous 
+
+            span(class='text-[0.9rem]')=`Page ${currentPage} out of ${totalPages}`
+            
+            if currentPage < totalPages
+                a(href=`?page=${currentPage + 1}`)
+                    button(class='bg-blue-600 px-3 py-1 rounded-2xl text-white hover:cursor-pointer') Next 
                         

@@ -22,6 +22,18 @@ block content
 
                         span(class='text-gray-500 font-medium mt-10 block')= item.agent.agencyName
 
+            div(class='mt-10 flex items-center gap-3 self-end') 
+
+
+                if currentPage > 1
+                    a(href=prev) 
+                        button(class='bg-blue-600 px-3 py-1 rounded-2xl text-white hover:cursor-pointer') Previous 
+
+                span(class='text-[0.9rem]')=`Page ${currentPage} out of ${totalPages}`
+                
+                if currentPage < totalPages
+                    a(href=next)
+                        button(class='bg-blue-600 px-3 py-1 rounded-2xl text-white hover:cursor-pointer') Next 
 
         aside(class='bg-white px-4 py-3 rounded-sm shadow-sm  w-[304.5px] sticky top-20 max-h-fit') 
             div(class='flex justify-between mb-6') 
@@ -107,3 +119,5 @@ block content
                 
                 div(class='flex justify-center mt-5')
                     button(id='searchPropertyFilter' class='px-3 py-1 rounded-sm bg-blue-700 text-white font-medium text-[0.8rem] hover:cursor-pointer') Apply Filters
+
+        

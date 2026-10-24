@@ -42,6 +42,8 @@ exports.getSingleResource = (Model) => {
 
 exports.updateResource = (Model, reqBody) => {
   return async (req, res, next) => {
+    console.log("Update route hit");
+
     const id = req.params.id;
     const document = await Model.findByIdAndUpdate(id, reqBody(req), {
       runValidators: true,

@@ -68,8 +68,8 @@ block content
                 h2(class='text-[1.3rem] font-medium') Contact #{property.agent.user.name.split(' ')[0]} 
 
                 form(id='inquiry_form' class='flex flex-col gap-2') 
-                    input(type='text' value=`${user.name}` placeholder='Enter Your Full Name *' class='p-2 border border-gray-400 rounded-sm')
-                    input(id='email' type='email' value=`${user.email}` placeholder='Your Email *' class='p-2 border border-gray-400 rounded-sm')
+                    input(type='text' value=`${user ? user.name : ""}` placeholder='Enter Your Full Name *' class='p-2 border border-gray-400 rounded-sm')
+                    input(id='email' type='email' value=`${user ? user.email : ""}` placeholder='Your Email *' class='p-2 border border-gray-400 rounded-sm')
                     input(id='message' type='textarea' placeholder='Your Message *' class='p-2 border border-gray-400 rounded-sm')
 
                     div(class='flex flex-col gap-1') 

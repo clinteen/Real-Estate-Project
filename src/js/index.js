@@ -4,7 +4,7 @@ import { createListing } from "./modules/listings";
 import { showDropdown, removeDropdown, addValue } from "./modules/showDropdown";
 import { searchProperty } from "./modules/searchProperty";
 import { galleryOptions } from "./modules/gallery";
-import { createInquiry } from "./modules/inquiry";
+import { createInquiry, inquiriesAction } from "./modules/inquiry";
 import { updateMe } from "./modules/updateMe";
 
 const publicPages = ["/login", "/sign-up"];
@@ -33,6 +33,8 @@ const save_photo_btn = document.querySelector("#save_photo_btn");
 const editProfile = document.querySelector("#editProfile");
 const saveChanges = document.querySelector("#saveChanges");
 const searchPropertyFilter = document.querySelector("#searchPropertyFilter");
+const acceptInquiries_btns = document.querySelectorAll(".acceptInquiries");
+const rejectInquiries_btns = document.querySelectorAll(".rejectInquiries");
 
 const prop_value = document.querySelector("#prop_value");
 const list_value = document.querySelector("#list_value");
@@ -344,5 +346,25 @@ if (photo_input) {
     editProfile.classList.remove("hidden");
 
     await updateMe(data);
+  });
+}
+
+if (acceptInquiries_btns.length > 0) {
+  acceptInquiries_btns.forEach((el) => {
+    el.addEventListener("click", async () => {
+      const inquiryId = el.dataset.inquiryId;
+      const data = { status: "Accepted" };
+
+      await inquiriesAction("Accepted", data, inquiryId);
+    });
+  });
+
+  rejectInquiries_btns.forEach((el) => {
+    el.addEventListener("click", async () => {
+      const inquiryId = el.dataset.inquiryId;
+      const data = { status: "Rejected" };
+
+      await inquiriesAction("Rejected", data, inquiryId);
+    });
   });
 }
