@@ -46,3 +46,38 @@ exports.updateMe = async (req, res, next) => {
     user,
   });
 };
+
+exports.likeProperty = async (req, res, next) => {
+  console.log(req.user._id);
+  const user = await UserModel.findOneAndUpdate(
+    req.user._id,
+    { $addToSet: { favourites: req.body.property } },
+    { returnDocument: "after" },
+  );
+
+  if (!user) return next(new AppError("This user does not exist", 404));
+
+  res.status(200).json({
+    status: "success",
+    data: {
+      favourites: user.favourites,
+    },
+  });
+};
+
+exports.unlikeProperty = async (req, res, next) => {
+  const user = await UserModel.findOneAndUpdate(
+    req.user._id,
+    { $pull: { favourites: req.body.property } },
+    { returnDocument: "after" },
+  );
+
+  if (!user) return next(new AppError("This user does not exist", 404));
+
+  res.status(200).json({
+    status: "success",
+    data: {
+      favourites: user.favourites,
+    },
+  });
+};

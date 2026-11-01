@@ -1,0 +1,82 @@
+extends base 
+
+block content
+
+    header(class='px-17 py-3 w-full fixed bg-white z-100 shadow-lg') 
+        nav(class='flex justify-between')
+
+            a(href='/')
+                p(class='font-bold text-2xl') Home
+
+            ul(class='flex gap-10') 
+                a(href="/services") 
+                    li(class='font-medium') Services 
+                a(href="/about")
+                    li(class='font-medium') About 
+                a(href='/agents')
+                    li(class='font-medium') Find Agents
+                a(href='/become-an-agent')
+                    li(class='font-medium') Become An Agent
+
+            if user 
+                div(class='flex gap-6 items-center') 
+                    a(href='/account/dashboard' class='flex gap-1 items-center')
+                        div 
+                            img(src=`/img/users/${user.photo}`, alt="" class='w-8 h-8 rounded-[50%]')
+                        button(class='text-[0.8rem] hover:cursor-pointer')= user.name.split(' ')[0]
+                    a(href="/logout")
+                        button(class='hover:cursor-pointer') Log Out
+            else 
+                a(href="/login")
+                    button(class='bg-green-400 px-5 py-1 rounded-lg w-max text-white font-medium hover:cursor-pointer') Log In
+
+    
+    block webpage 
+
+    
+    footer(class='bg-[#040125] text-white px-20 py-5')
+        div(class='grid grid-cols-3 gap-10 py-10 border-b border-gray-700')
+            section(class='space-y-3') 
+                div(class='flex gap-2') 
+                    img(src="", alt="")
+                    h1(class='text-3xl font-bold') Houses.com
+
+                p Your trusted partner in finding luxury homes that match your lifestyle. Discover verified properties and connect with professional agents today.
+                div(class='flex gap-5') 
+                    each icon in ['f', 'tw', 'ig', 'in']
+                        a(class='w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 text-white')
+                            span(class='text-sm font-bold')=icon
+            
+            section(class='flex justify-between')
+                div(class='flex flex-col gap-2')
+                    h1(class='text-2xl font-bold') Quick Links 
+
+                    div(class='flex flex-col gap-1.5')
+                        a(href="/services") Services 
+                        a(href="/about") About 
+                        a(href="/agents") Find Agents 
+                        a(href="/become-an-agent") Become an Agent
+
+                div(class='flex flex-col gap-2')
+                    h1(class='text-2xl font-bold') Property Types
+
+                    div(class='flex flex-col gap-1.5') 
+                        a(href="/properties?propertyType=Duplex") Duplex 
+                        a(href="/properties?propertyType=Bungalow") Bungalow 
+                        a(href="/properties?propertyType=Land") Land 
+                        a(href="/properties?propertyType=Flat") Flat  
+
+            section(class='flex flex-col gap-2') 
+                h1(class='text-2xl font-bold') Contact & NewsLetter 
+                p Subscribe to get the latest property updates and deals.
+
+                div(class='flex gap-2 mt-5') 
+                    input(type="email" placeholder='Enter your email' class='p-2 rounded-sm text-black bg-white placeholder:text-black')
+                    button(class='p-2 font-medium text-[0.9rem] rounded-sm bg-blue-600 hover:cursor-pointer') Subscribe
+
+        div(class='flex justify-between pt-5') 
+            p(class='') 2026 Houses.com. All rights reserved. 
+            
+            div(class='flex gap-15')
+                a(href="") Privacy Policy 
+                a(href="") Terms of Service 

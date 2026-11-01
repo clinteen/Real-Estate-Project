@@ -1,5 +1,7 @@
 const factoryController = require("../utils/factoryController");
 const PropertyModel = require("../models/propertyModel");
+const UserModel = require("../models/userModel");
+const AppError = require("../utils/AppError");
 
 const ApiFeatures = require("../utils/ApiFeatures");
 

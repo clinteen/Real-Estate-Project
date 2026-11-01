@@ -86,21 +86,33 @@ exports.login = async (req, res, next) => {
   await sendUserToken(res, user, 200);
 };
 
-exports.logout = (req, res) => {
-  res.cookie("accessToken", "Logged Out Successfully", {
-    httpOnly: true,
-    maxAge: 60 * 1000,
-  });
+exports.logout = async (req, res) => {
+  const refreshToken = req.cookies.refreshToken;
 
-  res.cookie("refreshToken", "Logged Out Successfully", {
+  if (refreshToken) {
+    const hashedToken = crypto
+      .createHash("sha256")
+      .update(refreshToken)
+      .digest("hex");
+
+    await UserModel.updateOne(
+      { "refreshTokens.token": hashedToken },
+      { $pull: { refreshTokens: { token: hashedToken } } },
+    );
+  }
+
+  const cookieOptions = {
     httpOnly: true,
-    maxAge: 60 * 1000,
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+  };
+
+  res.clearCookie("accessToken", cookieOptions);
+  res.clearCookie("refreshToken", cookieOptions);
+  res.clearCookie("refreshToken", {
+    ...cookieOptions,
     path: "/api/v1/users/update-refreshToken",
   });
-
-  // res.status(200).json({
-  //   status: "success",
-  // });
 
   res.redirect("/");
 };
@@ -119,9 +131,12 @@ exports.protectResources = async (req, res, next) => {
   }
   // console.log(token);
   if (!token) {
-    // return next(
-    //   new AppError("You are not logged in, Please log in to get access", 401),
-    // );
+    if (req.originalUrl.startsWith("/api")) {
+      return res.status(401).json({
+        status: "Unauthorized",
+        message: "You must be logged in to perform this action",
+      });
+    }
     return res.redirect("/login");
   }
 

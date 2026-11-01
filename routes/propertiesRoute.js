@@ -6,8 +6,6 @@ const uploadMedia = require("../middleware/updateMedia");
 
 const router = express.Router({ mergeParams: true });
 
-// router.use(authController.protectResources, authController.isAgent);
-
 router
   .route("/")
   .get(propertiesController.getAllProperties)

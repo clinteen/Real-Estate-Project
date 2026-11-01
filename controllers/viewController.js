@@ -14,10 +14,12 @@ exports.homePage = async (req, res, next) => {
   ).paginate(9);
 
   const properties = await features.Model;
+  const favourites = req.user?.favourites;
 
-  res.status(200).render("homePage", {
+  res.status(200).render("web_page/homePage", {
     title: "Home Page",
     properties,
+    favourites,
   });
 };
 
@@ -51,7 +53,7 @@ exports.propertyDetailPage = async (req, res, next) => {
   const properties = await features.Model;
   // console.log(property);
 
-  res.status(200).render("propertyDetailPage", {
+  res.status(200).render("web_page/propertyDetailPage", {
     title: `${property.title}`,
     property,
     relatedProperties: properties,
@@ -66,7 +68,7 @@ exports.inquiries_Users = async (req, res) => {
     })
     .populate("property");
 
-  res.status(200).render("userInquiries", {
+  res.status(200).render("users/userInquiries", {
     title: "Inquiries",
     inquiries,
   });
@@ -83,7 +85,7 @@ exports.recommendedForUsers = async (req, res) => {
 
   const totalDocuments = await PropertyModel.find({ featured: true });
 
-  res.status(200).render("recommendedPage", {
+  res.status(200).render("users/recommendedPage", {
     title: "Recommended For You",
     properties,
     currentPage: page,
@@ -98,7 +100,7 @@ exports.agentsPage = async (req, res) => {
 
   const agentProperties = await PropertyModel.find({ agent: agent._id });
 
-  res.status(200).render("agentsPage", {
+  res.status(200).render("web_page/agentsPage", {
     title: "Agents Page",
     agent,
     agentProperties,
@@ -120,7 +122,7 @@ exports.userDashboard = async (req, res) => {
       populate: "user",
     });
 
-  res.status(200).render("userDashboard", {
+  res.status(200).render("users/userDashboard", {
     title: "Your Profile",
     properties,
     inquiries,
@@ -128,29 +130,29 @@ exports.userDashboard = async (req, res) => {
 };
 
 exports.accountSettings = (req, res) => {
-  res.status(200).render("accountSettings", {
+  res.status(200).render("users/accountSettings", {
     title: "Settings",
   });
 };
 
 exports.signUpPage = (req, res) => {
-  res.status(200).render("sign-up", {
+  res.status(200).render("auth/sign-up", {
     title: "Sign Up Page",
   });
 };
 
 exports.loginPage = (req, res) => {
-  res.status(200).render("login", {
+  res.status(200).render("auth/login", {
     title: "Login Page",
   });
 };
 
 exports.savedPropertiesPage = async (req, res) => {
-  const user = await UserModel.findById(req.user._id);
-  const savedProperties = user.favourites;
+  const user = await UserModel.findById(req.user._id).populate("favourites");
 
-  res.status(200).render("myProperties", {
+  res.status(200).render("users/myProperties", {
     title: "My Favourites",
+    savedProperties: user.favourites,
   });
 };
 
@@ -195,7 +197,7 @@ exports.agentDashboard = async (req, res) => {
     .populate("user")
     .populate("property");
 
-  res.status(200).render("agentDashboard", {
+  res.status(200).render("agents/agentDashboard", {
     title: "Agent Dashboard",
     agent,
     inquiries,
@@ -246,7 +248,7 @@ exports.browseProperties = async (req, res) => {
     .limit(limit)
     .skip(skip);
 
-  res.status(200).render("browseProperties", {
+  res.status(200).render("web_page/browseProperties", {
     title: "Browse Properties",
     properties,
     queries: req.query,
@@ -270,7 +272,7 @@ exports.browseAgents = async (req, res) => {
     .limit(limit)
     .skip(skip);
 
-  res.status(200).render("browseAgents", {
+  res.status(200).render("web_page/browseAgents", {
     title: "Browse Agents",
     agents,
     currentPage: page,
@@ -279,19 +281,19 @@ exports.browseAgents = async (req, res) => {
 };
 
 exports.becomeAnAgent = async (req, res) => {
-  res.status(200).render("becomeAnAgent", {
+  res.status(200).render("web_page/becomeAnAgent", {
     title: "Become an Agent",
   });
 };
 
 exports.aboutPage = (req, res) => {
-  res.status(200).render("aboutPage", {
+  res.status(200).render("webpage/aboutPage", {
     title: "About",
   });
 };
 
 exports.servicesPage = (req, res) => {
-  res.status(200).render("servicesPage", {
+  res.status(200).render("web_page/servicesPage", {
     title: "Our Services",
   });
 };

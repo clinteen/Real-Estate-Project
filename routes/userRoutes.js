@@ -33,6 +33,17 @@ router.patch(
   authController.updateMyPassword,
 );
 
+router.patch(
+  "/likeProperty",
+  authController.protectResources,
+  userController.likeProperty,
+);
+router.patch(
+  "/unlikeProperty",
+  authController.protectResources,
+  userController.unlikeProperty,
+);
+
 router
   .route("/")
   .get(userController.getAllUsers)

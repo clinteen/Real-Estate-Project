@@ -1,6 +1,7 @@
 const path = require("path");
 const express = require("express");
 const cookieParser = require("cookie-parser");
+const morgan = require("morgan");
 
 const propertyRouter = require("./routes/propertiesRoute");
 const userRouter = require("./routes/userRoutes");
@@ -22,6 +23,8 @@ app.set("query parser", "extended");
 app.use(express.json());
 app.use(cookieParser());
 
+app.use(morgan("dev"));
+
 app.use("/", viewRouter);
 app.use("/api/v1/properties", propertyRouter);
 app.use("/api/v1/users", userRouter);
@@ -30,6 +33,7 @@ app.use("/api/v1/inquiry", inquiryRouter);
 app.use("/api/v1/agents", agentRouter);
 
 app.use((error, req, res, next) => {
+  console.log(error);
   error.statusCode = error.statusCode || 500;
   error.status = error.status || "Error";
 

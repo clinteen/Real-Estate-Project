@@ -1,4 +1,4 @@
-extends base
+extends ../menus/template
 
 mixin services(img, h1, p, link, btn_text)
     div(class='p-9 rounded-lg shadow-[0_7px_18px_0_rgba(0,0,0,0.25)] flex flex-col gap-4 items-center') 
@@ -8,7 +8,7 @@ mixin services(img, h1, p, link, btn_text)
         a(href=`link` class='text-blue-600 text-[1.3rem]')=btn_text 
 
 
-block content
+block webpage
     -const buyText = 'Find your dream home with expert guidance and curated listings'
     -const rentText = 'Discover rentals that fit your lifestyle and budget, hassle-free'
     -const sellText = 'Sell quickly with our trusted agents and market insights.'

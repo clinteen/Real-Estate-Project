@@ -1,9 +1,9 @@
-extends base
+extends ../menus/template
 
 mixin realEstateSteps(icon, title, text)
-    div(class='p-3') 
-        img(src="", alt="")
-        h1(class='font-bold text-[1.2rem]')= title 
+    div(class='flex-1 py-3 px-5 flex flex-col gap-1 nth-[n+2]:border-l') 
+        span!= icon 
+        h1(class='font-medium text-[1.5rem]')= title 
         p= text 
 
 mixin filters(icon, name)
@@ -13,7 +13,7 @@ mixin filters(icon, name)
 
 
 
-block content 
+block webpage
 
     main 
         article(class="bg-[url('/src/app_utils/img/img_1.jpg')] bg-cover bg-center bg-no-repeat min-h-max pt-20 pb-10 flex flex-col items-center relative") 
@@ -31,7 +31,11 @@ block content
                         p(class='font-medium text-[0.8rem] text-2xl') Property Type
                         div(class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300')
                             span(id='prop_value') Any
-                            span(id='propertyType_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                            span(id='propertyType_btn' class='font-medium hover:cursor-pointer')
+                                svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                    path(d="M480-360 280-560h400L480-360Z")
+                             
+
                         div(id='pType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 py-1 w-40 z-1 absolute top-18 right-0 bg-white opacity-0 transition-opacity')
                             for item in ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
                                 span(class='prop_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
@@ -40,7 +44,11 @@ block content
                        p(class='font-medium text-[0.8rem] text-2xl') Listing Type
                         div(class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300')
                             span(id='list_value') Any
-                            span(id='listingType_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                            span(id='listingType_btn' class='hover:cursor-pointer')
+                                svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                    path(d="M480-360 280-560h400L480-360Z")
+
+
                         div(id='lType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-1 absolute top-18 right-0 bg-white') 
                             for item in ["For Sale", "Rent", "Shortlet"]
                                 span(class='list_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
@@ -49,7 +57,9 @@ block content
                         p(class='font-medium text-[0.8rem] text-2xl') Bedrooms
                         div(class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300')
                             span(id='bed_value') Any
-                            span(id='bedrooms_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                            span(id='bedrooms_btn' class='hover:cursor-pointer')
+                                svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                    path(d="M480-360 280-560h400L480-360Z")
                         div(id='beds_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-1 absolute top-18 right-0 bg-white') 
                             for item in ['1', '2', '3', '4', '5', '6']
                                 span(class='bed_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
@@ -58,7 +68,9 @@ block content
                         p(class='font-medium text-[0.8rem] text-2xl') Bathrooms
                         div(class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300')
                             span(id='bath_value') Any
-                            span(id='bathrooms_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                            span(id='bathrooms_btn' class='hover:cursor-pointer')
+                                svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                    path(d="M480-360 280-560h400L480-360Z")
                         div(id='baths_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-20 z-1 absolute top-18 right-0 bg-white') 
                             for item in ['1', '2', '3', '4', '5', '6']
                                 span(class='bath_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
@@ -77,7 +89,9 @@ block content
                         div(class='flex justify-between w-60')
                             div(class='min-w-28 flex justify-between p-1.5 rounded-lg border-2 border-gray-300 relative')
                                 span(id='min_price_value') Min Price
-                                span(id='min_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                                span(id='min_price_btn' class='hover:cursor-pointer')
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                        path(d="M480-360 280-560h400L480-360Z")
 
                                 div(id='min_dropdown' class='dropdowns border border-black hidden flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -left-1 top-10 bg-white') 
                                     for item in prices 
@@ -85,15 +99,19 @@ block content
 
                             div(class='min-w-28 flex justify-between p-1.5 rounded-lg border-2 border-gray-300 relative')
                                 span(id='max_price_value') Max Price
-                                span(id='max_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                                span(id='max_price_btn' class='hover:cursor-pointer')
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                        path(d="M480-360 280-560h400L480-360Z")
 
                                 div(id='max_dropdown' class='dropdowns hidden border border-black  flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -right-1 top-10 bg-white')  
                                     for item in prices
                                         span(class='max_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
 
                         
-
-                button(id='search_btn' class='w-full px-3 py-2 rounded-lg bg-blue-600 hover:cursor-pointer text-white') Search
+                div(id='search_btn' class='flex justify-center items-center gap-1 w-full px-3 py-2 rounded-lg bg-blue-600 hover:cursor-pointer text-white')
+                    svg(xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#fff")
+                        path( d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z")
+                    p Search
 
         
         article(class='px-20 pt-5') 
@@ -101,8 +119,16 @@ block content
             section(class='grid grid-cols-3 gap-4')
                 each property in properties 
                     div(class='rounded-lg shadow-2xl')
-                        div(class='h-50 pl-2 pt-2.5 bg-gray-400 rounded-lg')
-                            span(class='px-2 py-1 rounded-xl bg-white font-medium text-[0.8rem]')= property.ListingType
+                        div(class='h-50 px-2 pt-2.5 bg-gray-400 rounded-lg')
+                            div(class='flex justify-between')
+                                span(class='px-2 py-1 rounded-xl bg-white font-medium text-[0.8rem]')= property.ListingType
+                                span( class='hover:cursor-pointer')
+                                    svg(class='like_btns' data-property-id=property._id xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#fff")
+                                        if user
+                                            path(class=`liked ${favourites.includes(property._id) ? "" : "hidden"}` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
+                                        else
+                                            path(class=`liked hidden` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
+                                        path(d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z")
                             img 
                         
                         div
@@ -129,16 +155,22 @@ block content
                 a(href="/properties")
                     button(class='text-white px-2.5 py-1.5 font-medium rounded-sm bg-blue-600 hover:cursor-pointer') Search Property 
 
-        section(class='p-23')
+        section(class='p-20 ')
             div(class='mb-3') 
                 h1(class='text-3xl font-bold') How it works? 
                 h2(class='text-3xl font-bold') Find a perfect Home 
 
             article(class='flex gap-3') 
-                +realEstateSteps('#', 'Find Real Estate', 'testing')
-                +realEstateSteps('#', 'Meet a Realtor', 'testing')
-                +realEstateSteps('#', 'Get the Documents', 'testing')
-                +realEstateSteps('#', 'Take the keys', 'testing')
+            
+                -const num_1 = '<svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" height="4rem" viewBox="0 -960 960 960" width="4rem" fill="#000"><path d="M680-600h80v-80h-80v80Zm0 160h80v-80h-80v80Zm0 160h80v-80h-80v80Zm0 160v-80h160v-560H480v56l-80-58v-78h520v720H680Zm-640 0v-400l280-200 280 200v400H360v-200h-80v200H40Zm80-80h80v-200h240v200h80v-280L320-622 120-480v280Zm560-360ZM440-200v-200H200v200-200h240v200Z"/></svg>'
+                -const num_2 = '<svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" height="4rem" viewBox="0 -960 960 960" width="4rem" fill="#000"><path d="M760-400v-260L560-800 360-660v60h-80v-100l280-200 280 200v300h-80ZM560-800Zm20 160h40v-40h-40v40Zm-80 0h40v-40h-40v40Zm80 80h40v-40h-40v40Zm-80 0h40v-40h-40v40ZM280-220l278 76 238-74q-5-9-14.5-15.5T760-240H558q-27 0-43-2t-33-8l-93-31 22-78 81 27q17 5 40 8t68 4q0-11-6.5-21T578-354l-234-86h-64v220ZM40-80v-440h304q7 0 14 1.5t13 3.5l235 87q33 12 53.5 42t20.5 66h80q50 0 85 33t35 87v40L560-60l-280-78v58H40Zm80-80h80v-280h-80v280Z"/></svg>'
+                -const num_3 = '<svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" width="4rem" height="4rem" viewBox="0 0 16 16"><path d="M0 0h16v16H0z" fill="none" /><path fill="currentColor" d="M8.8 0c.274 0 .537.113.726.312l3.2 3.428c.176.186.274.433.274.689V13a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zM12 5H8.5a.5.5 0 0 1-.5-.5V1H2v12h10zm-7.5 6a.5.5 0 1 1 0-1h5a.5.5 0 1 1 0 1zm0-3a.5.5 0 0 1 0-1h5a.5.5 0 1 1 0 1zm1 8a.5.5 0 1 1 0-1H14V6.5a.5.5 0 1 1 1 0V15a1 1 0 0 1-1 1z" /></svg>'
+                -const num_4 = '<svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" width="4rem" height="4rem" viewBox="0 0 15 15"><path d="M0 0h15v15H0z" fill="none" /><path fill="currentColor" d="M8.3 3.9c.03-.18.05-.37.05-.55c0-2.07-1.92-3.71-4.1-3.28c-1.3.25-2.35 1.27-2.63 2.55c-.36 1.7.59 3.23 2.04 3.82V3.78c-.5-.21-.75-.75-.59-1.25a1 1 0 0 1 .72-.7c.7-.18 1.34.34 1.34 1c0 .43-.25.79-.63.95l.02 4.56l-3.77 2.78l.77 1.07l.45-.34L1.96 15H7.9v-3.13l.42.33l.77-.99l-3.74-2.87V6.67c.56-.07 1.1-.28 1.54-.58l1.07.66l.69-.27l.51.37v.63l1.34.81l.69-.27l.52.37v.64l.93.56l1.61-.67V7.37zm-2.53 7.77v1.25H4.08v-1.25z" /></svg>'
+
+                +realEstateSteps(num_1, 'Find Real Estate', 'testing')
+                +realEstateSteps(num_2, 'Meet a Realtor', 'testing')
+                +realEstateSteps(num_3, 'Get the Documents', 'testing')
+                +realEstateSteps(num_4, 'Take the keys', 'testing')
 
         section(class="px-30 py-10 bg-[url('/src/app_utils/img/img_3.jpg')] bg-cover bg-center bg-no-repeat grid-cols-2 grid") 
             div(class='space-y-2 my-auto') 
@@ -158,12 +190,16 @@ block content
                 
         section(class='grid-cols-2 grid px-30 my-30 py-10')
             div 
-                h1(class='font-bold text-2xl ') Our Experts can help you make the renovation
+                h1(class='font-bold text-3xl ') Our Experts can help you make the renovation
 
                 article(class='flex flex-col') 
-                    +realEstateSteps('#', 'Find Inspiration', 'testing')
-                    +realEstateSteps('#', 'Find architect or Designer', 'testing')
-                    +realEstateSteps('#', 'Begin Renovation', 'testing')
+                    -const icon_1 = '<svg xmlns="http://www.w3.org/2000/svg" width="3rem" height="3rem" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none" /><path fill="currentColor" d="M5 20v-8H2l10-9l10 9h-3v8zm7-14.31l-5 4.5V18h10v-7.81zM11 17v-1h2v1zm0-2c-.28 0-.5-.22-.5-.5v-.9C9.6 13.08 9 12.11 9 11c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.11-.6 2.08-1.5 2.6v.9c0 .28-.22.5-.5.5z" /></svg>';
+                    -const icon_2 = '<svg xmlns="http://www.w3.org/2000/svg" width="3rem" height="3rem" viewBox="0 0 32 32"><path d="M0 0h32v32H0z" fill="none" /><path fill="currentColor" d="M9.14 4.57V6.1h21.34v22.85H3.05v1.53H32V4.57z" /><path fill="currentColor" d="M19.81 13.72h1.52v1.52h-1.52Zm-1.52 7.61h1.52v1.53h-1.52Zm-1.53 1.53h1.53v1.52h-1.53Z" /><path fill="currentColor" d="M12.19 24.38H6.1v1.53h10.66v-1.53h-3.04v-7.62h1.52v-1.52h3.05v-1.52h-3.05v-3.05h10.67v3.05h-3.05v1.52h3.05v9.14h-3.05v-4.57h-3.05v1.52h1.52v4.58h6.1V9.14H12.19v1.53h1.53v4.57H9.14v1.52h3.05zM9.14 9.14h1.53v1.53H9.14ZM1.52 27.43h1.53v1.52H1.52Z" /><path fill="currentColor" d="M3.05 24.38v-1.52h4.57V3.05H6.1V1.52H3.05v1.53H1.52v1.52H0v22.86h1.52v-3.05z" /></svg>'
+                    -const icon_3 = '<svg xmlns="http://www.w3.org/2000/svg" height="3rem" viewBox="0 -960 960 960" width="3rem" fill="#000"><path d="M600-40H440q-17 0-28.5-11.5T400-80v-240q0-17 11.5-28.5T440-360h40v-120H160q-33 0-56.5-23.5T80-560v-160q0-33 23.5-56.5T160-800h80v-40q0-17 11.5-28.5T280-880h480q17 0 28.5 11.5T800-840v160q0 17-11.5 28.5T760-640H280q-17 0-28.5-11.5T240-680v-40h-80v160h320q33 0 56.5 23.5T560-480v120h40q17 0 28.5 11.5T640-320v240q0 17-11.5 28.5T600-40Zm-120-80h80v-160h-80v160ZM320-720h400v-80H320v80Zm160 600h80-80ZM320-720v-80 80Z"/></svg>'
+
+                    +realEstateSteps(icon_1, 'Find Inspiration', 'testing')
+                    +realEstateSteps(icon_2, 'Find architect or Designer', 'testing')
+                    +realEstateSteps(icon_3, 'Begin Renovation', 'testing')
 
             div(class='grid grid-cols-2 grid-rows-2 gap-2') 
                 div(class='row-span-full py-3')

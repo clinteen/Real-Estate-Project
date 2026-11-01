@@ -1,0 +1,30 @@
+doctype html
+html(lang="en")
+    head
+        block head
+            meta(charset="UTF-8")
+            meta(name="viewport", content="width=device-width, initial-scale=1.0")
+            link(rel="stylesheet" href="/css/style.css")
+            title Real Estate Website || #{title}
+    
+    body
+
+        div(id='backdrop' class='hidden min-h-screen min-w-screen fixed')
+        div(id='gallery_container' class='hidden fixed w-full min-h-screen flex-col gap-y-5 bg-[#000000c0] z-101')
+            p(id='close_btn' class='flex justify-center rounded-[50%] font-medium leading-7 w-10 h-10 px-2 mt-3 mr-3 self-end text-red-600 text-3xl border-red-600 border-2 hover:cursor-pointer') x
+            
+            div(class='mx-auto flex items-center gap-2')
+                span(id='prev_btn' class='text-[0.8rem] font-medium text-white p-2 border-2 bg-blue-400 rounded-lg hover:cursor-pointer') Prev
+                img(src='' id='gallery_img' class='w-180 h-110 rounded-lg')
+                span(id='next_btn' class='text-[0.8rem] font-medium text-white p-2 border-2 bg-blue-400 rounded-lg hover:cursor-pointer') Next
+
+            div(id='img_bg' class='flex px-5 gap-2 w-screen overflow-x-scroll') 
+
+
+        block content
+
+        
+    script(src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js')
+    script(type="module", src="/js/main.js") 
+
+

@@ -1,6 +1,6 @@
-extends base 
+extends ../menus/template 
 
-block content 
+block webpage
 
     section(class='px-20 pb-8 pt-21 bg-blue-50 space-y-8')
 
@@ -20,9 +20,11 @@ block content
                                 h1(class='font-bold text-[1.3rem] line-clamp-1')= item.agencyName
                                 span(class='text-[0.9rem]')= item.user.name
                             span= item.officeAddress
-                    div(class='flex gap-3') 
-                        button(class='flex-1 border rounded-sm border-blue-700 hover:cursor-pointer text-[0.8rem] font-medium py-1') View Profile 
-                        button(class='flex-1 bg-blue-700 rounded-sm hover:cursor-pointer text-white text-[0.8rem] font-medium py-1') Contact Agent
+                    div(class='flex gap-3')
+                        a(href=`agents/${item.agencyName}`)  
+                            button(class='flex-1 border rounded-sm border-blue-700 hover:cursor-pointer text-[0.8rem] font-medium py-1 px-2') View Profile 
+                        a(href="") 
+                            button(class='flex-1 bg-blue-700 rounded-sm hover:cursor-pointer text-white text-[0.8rem] font-medium py-1 px-2') Contact Agent
             
 
         div(class='mt-10 flex items-center gap-3 w-max ml-auto') 

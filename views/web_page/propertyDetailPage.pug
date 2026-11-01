@@ -1,6 +1,9 @@
-extends base 
+extends ../menus/template 
 
-block content 
+block append head 
+    link(rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css')
+
+block webpage
 
     main(class='bg-blue-50 p-10 space-y-5 pt-18')
         section(class='bg-white rounded-sm shadow-lg grid grid-cols-5 gap-2') 
@@ -53,7 +56,7 @@ block content
                 h2(class='font-medium text-2xl') Maps and Location 
                 div 
                     p #{property.address}    
-                div(class='w-full h-90 bg-blue-50 rounded-lg shadow-lg')
+                div(id='mapEl' class='w-full h-90 bg-blue-50 rounded-lg shadow-lg' data-lat=property.location.coordinates[0] data-lng=property.location.coordinates[1] data-title=property.title data-price=property.price)
 
 
             section(class='bg-white p-4 shadow-lg space-y-2 rounded-lg sticky top-[10%] row-start-1 col-start-2') 

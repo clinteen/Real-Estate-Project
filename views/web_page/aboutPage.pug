@@ -1,0 +1,41 @@
+extends ../menus/template
+
+mixin missions(icon, h1, p)
+    div(class='flex gap-4 items-center') 
+        div(class='w-10 h-10 rounded-lg bg-blue-300 flex justify-center items-center')
+            span!= icon 
+        div(class='flex flex-col justify-center') 
+            h1(class='font-bold text-[1.1rem]')=h1 
+            p=p
+
+block webpage
+
+    section(class='py-20 px-12 space-y-5')
+
+        div(class='flex flex-col gap-2')
+            h1(class='text-3xl font-bold') About Us
+            p(class='text-[1.1rem]') We help people find homes that fit the way they live. Whether you’re buying your first place, renting a family home, or looking for a luxury property, we make the search clear, honest, and fast.  
+
+        aside(class='grid grid-cols-2 gap-10') 
+            section(class='space-y-5')
+                
+                div(class='space-y-2')
+                    h1(class='w-fit font-bold text-blue-900 bg-blue-300 rounded-lg py-1 px-1.5') Our Mission 
+                    p(class='font-bold text-[1.2rem] leading-5.5') To make finding a home simpler and more trustworthy by connecting buyers, renters, and agents through verified listings and clear information.
+
+                p(class='font-medium') We believe finding the right home should be stress-free and empowering. Our team is dedicated to connecting individuals and families with properties that match their lifestyle, budget, and future goals. We combine modern technology with trusted expertise to guide you through every step - from searching to closing and beyond.
+
+                article(class='flex flex-col gap-5')  
+                    -const trust = '<svg xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#1c398e"><path d="M200-280v-280h80v280h-80Zm240 0v-280h80v280h-80ZM80-640v-80l400-200 400 200v80H80Zm179-80h442L480-830 259-720ZM80-120v-80h482q2 21 5 40.5t9 39.5H80Zm600-310v-130h80v90l-80 40ZM800 0q-69-17-114.5-79.5T640-218v-102l160-80 160 80v102q0 76-45.5 138.5T800 0Zm-29-120 139-138-42-42-97 95-39-39-42 43 81 81ZM259-720h442-442Z"/></svg>'
+                    -const innovation = '<svg xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#1c398e"><path d="M423.5-103.5Q400-127 400-160h160q0 33-23.5 56.5T480-80q-33 0-56.5-23.5ZM320-200v-80h320v80H320Zm10-120q-69-41-109.5-110T180-580q0-125 87.5-212.5T480-880q125 0 212.5 87.5T780-580q0 81-40.5 150T630-320H330Zm24-80h252q45-32 69.5-79T700-580q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 54 24.5 101t69.5 79Zm126 0Z"/></svg>'
+                    -const community = '<svg xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#1c398e"><path d="M0-240v-63q0-43 44-70t116-27q13 0 25 .5t23 2.5q-14 21-21 44t-7 48v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-26-6.5-49T754-397q11-2 22.5-2.5t23.5-.5q72 0 116 26.5t44 70.5v63H780Zm-455-80h311q-10-20-55.5-35T480-370q-55 0-100.5 15T325-320ZM160-440q-33 0-56.5-23.5T80-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T160-440Zm640 0q-33 0-56.5-23.5T720-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T800-440Zm-320-40q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm0-80q17 0 28.5-11.5T520-600q0-17-11.5-28.5T480-640q-17 0-28.5 11.5T440-600q0 17 11.5 28.5T480-560Zm1 240Zm-1-280Z"/></svg>'
+
+
+                    +missions(trust, 'Trust & Transparency', 'Clear processes, no hidden fees, honest guidance.')
+                    +missions(innovation, 'Innovation First', 'Smart tools and data-driven insights to help you decide confidently.')
+                    +missions(community, 'Community Focused', 'Supporting Local communities and sustainable living for the future.')
+
+
+            section
+                div 
+                    img(src="/img/web_imgs/img_23.jpg", class='rounded-xl')                  

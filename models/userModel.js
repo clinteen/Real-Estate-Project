@@ -35,10 +35,12 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "default.jpg",
     },
-    favourites: {
-      type: mongoose.Schema.ObjectId,
-      ref: "Property",
-    },
+    favourites: [
+      {
+        type: mongoose.Schema.ObjectId,
+        ref: "Property",
+      },
+    ],
     inquiries: {
       type: mongoose.Schema.ObjectId,
       ref: "Inquiry",

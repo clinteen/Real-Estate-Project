@@ -6,6 +6,8 @@ import { searchProperty } from "./modules/searchProperty";
 import { galleryOptions } from "./modules/gallery";
 import { createInquiry, inquiriesAction } from "./modules/inquiry";
 import { updateMe } from "./modules/updateMe";
+import { displayMap } from "./modules/map";
+import { likeAction } from "./modules/likeProperty";
 
 const publicPages = ["/login", "/sign-up"];
 
@@ -35,6 +37,8 @@ const saveChanges = document.querySelector("#saveChanges");
 const searchPropertyFilter = document.querySelector("#searchPropertyFilter");
 const acceptInquiries_btns = document.querySelectorAll(".acceptInquiries");
 const rejectInquiries_btns = document.querySelectorAll(".rejectInquiries");
+const mapEl = document.querySelector("#mapEl");
+const like_btns = document.querySelectorAll(".like_btns");
 
 const prop_value = document.querySelector("#prop_value");
 const list_value = document.querySelector("#list_value");
@@ -365,6 +369,31 @@ if (acceptInquiries_btns.length > 0) {
       const data = { status: "Rejected" };
 
       await inquiriesAction("Rejected", data, inquiryId);
+    });
+  });
+}
+
+if (mapEl) {
+  console.log("Before display");
+  displayMap();
+  console.log("After display");
+}
+
+if (like_btns.length > 0) {
+  like_btns.forEach((el) => {
+    el.addEventListener("click", async () => {
+      const liked = el.querySelector(".liked");
+      const propertyId = el.dataset.propertyId;
+
+      const data = { property: propertyId };
+
+      const action = liked.classList.contains("hidden") ? "like" : "unlike";
+
+      const succeeded = await likeAction(action, data);
+
+      if (succeeded) {
+        liked.classList.toggle("hidden");
+      }
     });
   });
 }
