@@ -14,12 +14,12 @@ block webpage
     -const sellText = 'Sell quickly with our trusted agents and market insights.'
 
 
-    section(class='py-20 px-10 space-y-15')
+    section(class='py-20 px-10 space-y-15 max-h-max')
         div(class='w-full flex flex-col items-center gap-1.5 mt-5') 
-            h1(class='text-5xl font-bold') Our Services
-            p(class='text-[1.2rem]') From your first search to the day you get the keys, We support every step of finding your new home. 
+            h1(class='text-5xl font-bold text-center') Our Services
+            p(class='text-[1.2rem] text-center') From your first search to the day you get the keys, We support every step of finding your new home. 
 
-        section(class='grid grid-cols-3 gap-10') 
+        section(class='grid grid-cols-3 gap-10 max-[1024px]:grid-cols-1') 
 
             +services('/img/web_imgs/img_22.jpg', 'Buy a Home', buyText, '#', 'Explore Buying')
             +services('/img/web_imgs/img_21.jpg', 'Rent a Property', rentText, '#', 'Browse Rentals')

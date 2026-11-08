@@ -2,36 +2,36 @@ extends ../menus/accountNav
 
 block nav_content 
 
-    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 min-h-[calc(100vh-56px)]')
+    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 min-h-fit max-[769px]:px-[2%]')
 
         if inquiries.length > 0 
 
-            section(class='px-5 py-8 bg-white rounded-lg shadow-lg') 
-                div(class='flex flex-col gap-1 mb-3') 
+            section(class='px-5 py-8 min-[500px]:bg-white rounded-lg min-[500px]:shadow-lg max-[769px]:px-[2%] max-[500px]:py-0') 
+                div(class='flex flex-col gap-1 mb-3 max-[500px]:bg-white max-[500px]:p-[3%] max-[500px]:rounded-lg max-[500px]:shadow-lg') 
                     h1(class='font-bold text-2xl') Inquiries 
                     p View when an Agent has accepted your visit requests.
 
-                div(class='grid grid-cols-5 bg-gray-200 px-2 py-1 rounded-t-lg')  
+                div(class='grid grid-cols-5 bg-gray-200 px-2 py-1 rounded-t-lg max-[500px]:hidden')  
                     span(class='justify-self-center font-medium') Agent 
                     span(class='justify-self-center font-medium') Message 
                     span(class='justify-self-center font-medium') Property
                     span(class='justify-self-center font-medium') Visit Date 
                     span(class='justify-self-center font-medium') Action
 
-                div(class='border border-gray-200 border-t-0 rounded-b-lg flex flex-col')
+                div(class='border border-gray-200 border-t-0 rounded-b-lg flex flex-col max-[500px]:border-0 max-[500px]:gap-2')
                     for item in inquiries 
-                        div(class='grid grid-cols-[repeat(5,minmax(max-content,1fr))] gap-3 border-b border-gray-200 px-3.5 py-3.5 last:border-0') 
+                        div(class='inquiries transition-all duration-300 hover:cursor-pointer grid grid-cols-[repeat(5,minmax(max-content,1fr))] gap-3 border-b border-gray-200 px-3.5 py-3.5 min-[500px]:last:border-0 max-[769px]:grid-cols-5 max-[769px]:p-[2.5%] max-[500px]:grid-rows-[repeat(5,minmax(fit-content,fit-content))] max-[500px]:grid-cols-1 max-[500px]:gap-2.5 max-[500px]:border max-[500px]:rounded-lg max-[500px]:bg-white max-[500px]:shadow-lg max-[500px]:px-4') 
                             div(class='flex gap-2')
-                                div(class='h-10 w-10 bg-blue-600 rounded-[50%] self-center')
+                                div(class='min-h-10 min-w-10 bg-blue-600 rounded-[50%] self-center')
                                     img(src="", alt="")
                                 div(class='flex flex-col')
                                     h1(class='font-medium text-[0.9rem]')= item.agent.agencyName 
                                     span(class='text-[0.7rem]')= item.agent.user.name
 
-                            p(class='self-center line-clamp-1 text-[0.9rem] max-w-40')= item.message 
-                            span(class='self-center justify-self-center text-[0.8rem] font-medium max-w-45 line-clamp-1')= item.property.title
-                            p(class='self-center justify-self-center text-[0.85rem] font-medium')= item.visitDate.toLocaleString('en-GB', {day: 'numeric' ,weekday: 'long', month: 'long', year: 'numeric'}) 
-                            div(class='self-center justify-self-center gap-4 w-full flex justify-center') 
+                            p(class='self-center min-[500px]:line-clamp-1 text-[0.9rem] min-[500px]:max-w-40')= item.message 
+                            span(class='self-center justify-self-center text-[0.8rem] font-medium min-[500px]:max-w-45 line-clamp-1 max-[500px]:justify-self-start max-[500px]:text-[1rem]')= item.property.title
+                            p(class='self-center justify-self-center text-[0.85rem] font-medium max-[769px]:line-clamp-1 max-[500px]:justify-self-start max-[500px]:text-[0.75rem]')= item.visitDate.toLocaleString('en-GB', {day: 'numeric' ,weekday: 'long', month: 'long', year: 'numeric'}) 
+                            div(class='self-center justify-self-center gap-4 w-full flex justify-center max-[500px]:row-start-1 max-[500px]:justify-end') 
                                 if item.status === 'Pending'
                                     button(class='px-3 py-0.5 bg-yellow-500 text-white text-[0.8rem] font-medium rounded-xl')= item.status 
                                 else if item.status === 'Rejected'

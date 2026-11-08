@@ -2,13 +2,13 @@ extends ../menus/template
 
 block webpage
 
-    section(class='px-20 pb-8 pt-21 bg-blue-50 space-y-8')
+    section(class='px-20 pb-8 pt-21 bg-blue-50 space-y-8 max-[1033px]:px-[5%]')
 
         div 
             h1(class='text-4xl font-bold') Agents 
             p(class='') Connect with verified Real Estate Agents in your area  
         
-        article(class='grid grid-cols-3 gap-x-3 gap-y-10') 
+        article(class='grid grid-cols-3 gap-x-3 gap-y-5 max-[1024px]:grid-cols-2 max-[1024px]:gap-x-5 max-[480px]:grid-cols-1') 
             for item in agents 
                 section(class='flex flex-col gap-4 bg-white px-3.5 py-2.5 rounded-lg shadow-lg')
                     div(class='flex gap-4')

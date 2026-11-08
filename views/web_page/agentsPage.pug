@@ -1,8 +1,8 @@
 extends ../menus/template
 
 block webpage
-    aside(class='bg-blue-50 min-h-screen space-y-5 px-10 py-20')
-        section(class='flex px-8 py-5 gap-13 bg-white rounded-lg shadow-lg')
+    aside(class='bg-blue-50 min-h-screen space-y-5 px-10 py-20 max-[769px]:px-[2%]')
+        section(class='flex px-8 py-5 gap-13 bg-white rounded-lg shadow-lg max-[769px]:px-[3%] max-[500px]:flex-col max-[500px]:gap-2')
             div(class='w-40 h-40 rounded-[50%] bg-blue-50') 
                 img(src="", alt="")
 
@@ -17,26 +17,26 @@ block webpage
                 p(class='text-[0.8rem]')= `An Agent on the website since ${agent.createdAt.toLocaleString('en-us', {month: 'long', year: 'numeric'})}`
                 
                 div(class='flex gap-2')
-                    div(class='text-white px-4 py-1 rounded-sm flex gap-3 bg-blue-950 hover:cursor-pointer')
+                    div(class='text-white px-4 py-1 rounded-sm flex gap-3 bg-blue-950 hover:cursor-pointer max-[769px]:px-2 max-[500px]:items-center')
                         svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3")
                             path(d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z")
                         p(class=' font-medium ') Call #{agent.phoneNo}
-                    p(class='px-4 py-1 rounded-sm border border-gray-400 font-medium hover:cursor-pointer')= agent.whatsappNo
-                    div(class='px-4 py-1 rounded-sm border border-gray-400 flex gap-3 hover:cursor-pointer')
+                    p(class='px-4 py-1 rounded-sm border border-gray-400 font-medium hover:cursor-pointer max-[769px]:px-2')= agent.whatsappNo
+                    div(class='px-4 py-1 rounded-sm border border-gray-400 flex gap-3 hover:cursor-pointer max-[769px]:px-2 max-[500px]:items-center')
                         svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
                             path(d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z")
                         p(class=' font-medium ') Send Email
 
-        section(class='flex flex-col px-8 py-5 bg-white rounded-lg shadow-lg gap-3')
+        section(class='flex flex-col px-8 py-5 bg-white rounded-lg shadow-lg gap-3 max-[500px]:px-3')
             h1(class='font-medium text-2xl')= `About ${agent.user.name}`
             p #{agent.bio}. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eligendi corporis ducimus fuga veniam sed quas atque soluta sapiente quis, cupiditate cumque tempora ipsum? Porro qui dolorum maiores molestiae, ipsa sequi?
 
-        section(class='flex flex-col px-8 py-5 bg-white rounded-lg shadow-lg gap-5') 
+        section(class='flex flex-col px-8 py-5 bg-white rounded-lg shadow-lg gap-5 max-[500px]:px-3') 
             div
                 h1(class='font-medium text-2xl') Feel free to write this agent 
                 p Save your time and easily rent or sell your property with the lowest commission on real estate.
 
-            form(action="" class='border border-gray-400 shadow-xs rounded-sm flex flex-col gap-2 max-w-[35%] p-4')
+            form(action="" class='border border-gray-400 shadow-xs rounded-sm flex flex-col gap-2 max-w-[35%] p-4 max-[769px]:max-w-full')
                 input(type='text', placeholder='Your name*' class='bg-white border border-gray-400 rounded-sm p-2.5 placeholder:font-medium')         
                 input(type='text', placeholder='Your email*' class='bg-white border border-gray-400 rounded-sm p-2.5 placeholder:font-medium')         
                 input(type='textarea', placeholder='Message' class='bg-white border border-gray-400 rounded-sm p-2.5 placeholder:font-medium')
@@ -46,7 +46,7 @@ block webpage
         section(class='flex flex-col') 
             h1(class='font-medium text-2xl my-7') Listings from this Agency 
 
-            aside(class='grid grid-cols-3 gap-4') 
+            aside(class='grid grid-cols-3 gap-4 max-[769px]:grid-cols-2 max-[500px]:grid-cols-1') 
                 for item in agentProperties
                     div(class='flex flex-col gap-2 p-3.5 rounded-lg shadow-lg bg-white') 
                         div(class='h-50 rounded-sm bg-gray-300') 

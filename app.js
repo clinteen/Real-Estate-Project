@@ -10,6 +10,7 @@ const inquiryRouter = require("./routes/inquiryRoute");
 const agentRouter = require("./routes/agentRoute");
 const viewRouter = require("./routes/viewRoutes");
 const AppError = require("./utils/AppError");
+const errorController = require("./controllers/errorController");
 
 const app = express();
 
@@ -32,21 +33,6 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/inquiry", inquiryRouter);
 app.use("/api/v1/agents", agentRouter);
 
-app.use((error, req, res, next) => {
-  console.log(error);
-  error.statusCode = error.statusCode || 500;
-  error.status = error.status || "Error";
-
-  // if (error.name === "TokenExpiredError") {
-  //   error = new AppError("Token has expired", 401);
-  // }
-
-  res.status(error.statusCode).json({
-    status: error.status,
-    message: error.message,
-    stack: error.stack,
-    error,
-  });
-});
+app.use(errorController);
 
 module.exports = app;

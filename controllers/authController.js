@@ -5,7 +5,11 @@ const UserModel = require("../models/userModel");
 const AgentModel = require("../models/agentModel");
 const factoryController = require("../utils/factoryController");
 const AppError = require("../utils/AppError");
-const { sendProtectToken } = require("../middleware/sendProtectToken");
+const {
+  sendProtectToken,
+  refreshSession,
+} = require("../middleware/sendProtectToken");
+const catchAsyncError = require("../utils/catchAsyncError");
 
 const signAccessToken = (id) => {
   return jwt.sign({ id }, process.env.ACCESS_TOKEN_SECRET, {
@@ -54,7 +58,7 @@ const sendUserToken = async (res, user, statusCode) => {
   });
 };
 
-exports.register = async (req, res, next) => {
+exports.register = catchAsyncError(async (req, res, next) => {
   //1.) Get data from user
 
   const user = await UserModel.create({
@@ -67,9 +71,9 @@ exports.register = async (req, res, next) => {
   });
 
   await sendUserToken(res, user, 201);
-};
+});
 
-exports.login = async (req, res, next) => {
+exports.login = catchAsyncError(async (req, res, next) => {
   console.log("Login route hit");
   const user = await UserModel.findOne({ email: req.body.email }).select(
     "+password",
@@ -84,9 +88,9 @@ exports.login = async (req, res, next) => {
     return next(new AppError("The password is incorrect!", 400));
 
   await sendUserToken(res, user, 200);
-};
+});
 
-exports.logout = async (req, res) => {
+exports.logout = catchAsyncError(async (req, res) => {
   const refreshToken = req.cookies.refreshToken;
 
   if (refreshToken) {
@@ -115,9 +119,9 @@ exports.logout = async (req, res) => {
   });
 
   res.redirect("/");
-};
+});
 
-exports.protectResources = async (req, res, next) => {
+exports.protectResources = catchAsyncError(async (req, res, next) => {
   // 1.) Check if the user is logged in and get the token
   let token;
 
@@ -188,6 +192,7 @@ exports.protectResources = async (req, res, next) => {
           process.env.REFRESH_TOKEN_SECRET,
         );
         const user = await UserModel.findById(decodedRefreshToken.id);
+        if (!user) return next(new AppError("This user does not exist", 401));
 
         const hashedToken = crypto
           .createHash("sha256")
@@ -198,9 +203,11 @@ exports.protectResources = async (req, res, next) => {
           (rt) => rt.token === hashedToken,
         );
 
-        if (!user || !userRefreshToken.length == 1) {
-          return next(new AppError("There is no user", 401));
-          // return res.redirect("/login");
+        if (userRefreshToken.length !== 1) {
+          // return next(
+          //   new AppError("This token does not exist, Please log in again", 401),
+          // );
+          return res.redirect("/login");
         }
         user.refreshTokens = user.refreshTokens.filter(
           (rt) => rt.token !== hashedToken,
@@ -213,18 +220,13 @@ exports.protectResources = async (req, res, next) => {
 
         return next();
       } catch (refreshErr) {
-        console.log(refreshErr);
         return next(refreshErr);
-        // return res.redirect("/login");
       }
-    } else {
-      return next(err);
-      // return res.redirect("/login");
     }
   }
-};
+});
 
-exports.isUserLoggedIn = async (req, res, next) => {
+exports.isUserLoggedIn = catchAsyncError(async (req, res, next) => {
   if (req.cookies.accessToken) {
     try {
       // 1.) Check if user is logged in and get the token
@@ -303,7 +305,7 @@ exports.isUserLoggedIn = async (req, res, next) => {
   }
 
   next();
-};
+});
 
 exports.restrictTo = (...roles) => {
   return (req, res, next) => {
@@ -317,7 +319,7 @@ exports.restrictTo = (...roles) => {
   };
 };
 
-exports.updateRefreshToken = async (req, res, next) => {
+exports.updateRefreshToken = catchAsyncError(async (req, res, next) => {
   // 1.) Get the refresh Token from the user
 
   let token;
@@ -348,9 +350,9 @@ exports.updateRefreshToken = async (req, res, next) => {
   // 4.) Issue new tokens and delete the old one
 
   await sendUserToken(res, user, 200);
-};
+});
 
-exports.sendPasswordLink = async (req, res, next) => {
+exports.sendPasswordLink = catchAsyncError(async (req, res, next) => {
   // 1.) Check if the user still exists in the database
   const user = await UserModel.findOne({ email: req.body.email });
 
@@ -365,9 +367,9 @@ exports.sendPasswordLink = async (req, res, next) => {
     status: "success",
     token: passwordResetToken,
   });
-};
+});
 
-exports.resetPassword = async (req, res, next) => {
+exports.resetPassword = catchAsyncError(async (req, res, next) => {
   // 1.) Get the token from the user
 
   const token = crypto
@@ -396,9 +398,9 @@ exports.resetPassword = async (req, res, next) => {
   // 4.) Save the user new password and log the user in
 
   await sendUserToken(res, user, 200);
-};
+});
 
-exports.updateMyPassword = async (req, res, next) => {
+exports.updateMyPassword = catchAsyncError(async (req, res, next) => {
   const user = await UserModel.findById(req.user.id).select("+password");
 
   if (!user) return next(new AppError("This user no longer exists", 400));
@@ -417,9 +419,13 @@ exports.updateMyPassword = async (req, res, next) => {
   await user.save();
 
   await sendUserToken(res, user, 200);
-};
+});
 
-exports.isAgent = async (req, res, next) => {
+exports.isAgent = catchAsyncError(async (req, res, next) => {
+  console.log("isAgent Reached");
+
+  if (!req.user) return next();
+
   const agent = await AgentModel.findOne({ user: req.user._id });
 
   if (!agent) return next();
@@ -428,9 +434,9 @@ exports.isAgent = async (req, res, next) => {
   res.locals.agent = agent;
 
   next();
-};
+});
 
-exports.protectAgentResource = async (req, res, next) => {
+exports.protectAgentResource = catchAsyncError(async (req, res, next) => {
   const agent = await AgentModel.findOne({ user: req.user._id });
 
   if (!agent)
@@ -440,4 +446,4 @@ exports.protectAgentResource = async (req, res, next) => {
   res.locals.agent = agent;
 
   next();
-};
+});

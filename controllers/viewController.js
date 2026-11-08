@@ -248,8 +248,11 @@ exports.browseProperties = async (req, res) => {
     .limit(limit)
     .skip(skip);
 
+  const favourites = req.user?.favourites;
+
   res.status(200).render("web_page/browseProperties", {
     title: "Browse Properties",
+    favourites,
     properties,
     queries: req.query,
     next: "?" + next.toString(),
@@ -262,7 +265,7 @@ exports.browseProperties = async (req, res) => {
 
 exports.browseAgents = async (req, res) => {
   const page = Number(req.query.page) || 1;
-  const limit = 21;
+  const limit = 15;
   const skip = (page - 1) * limit;
 
   const totalDocs = await AgentModel.find();
@@ -287,7 +290,7 @@ exports.becomeAnAgent = async (req, res) => {
 };
 
 exports.aboutPage = (req, res) => {
-  res.status(200).render("webpage/aboutPage", {
+  res.status(200).render("web_page/aboutPage", {
     title: "About",
   });
 };

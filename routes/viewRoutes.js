@@ -5,43 +5,59 @@ const authController = require("../controllers/authController");
 const router = express.Router();
 
 // Unprotected Pages
-router.get("/", authController.isUserLoggedIn, viewController.homePage);
+router.get(
+  "/",
+  authController.isUserLoggedIn,
+  authController.isAgent,
+  viewController.homePage,
+);
 
 router.get(
   "/properties/:propertySlug",
   authController.isUserLoggedIn,
+  authController.isAgent,
   viewController.propertyDetailPage,
 );
 
 router.get(
   "/agents/:agencyName",
   authController.isUserLoggedIn,
+  authController.isAgent,
   viewController.agentsPage,
 );
 
 router.get(
   "/properties",
   authController.isUserLoggedIn,
+  authController.isAgent,
   viewController.browseProperties,
 );
 
 router.get(
   "/agents",
   authController.isUserLoggedIn,
+  authController.isAgent,
   viewController.browseAgents,
 );
 
 router.get(
   "/become-an-agent",
   authController.isUserLoggedIn,
+  authController.isAgent,
   viewController.becomeAnAgent,
 );
 
-router.get("/about", authController.isUserLoggedIn, viewController.aboutPage);
+router.get(
+  "/about",
+  authController.isUserLoggedIn,
+  authController.isAgent,
+  viewController.aboutPage,
+);
 
 router.get(
   "/services",
   authController.isUserLoggedIn,
+  authController.isAgent,
   viewController.servicesPage,
 );
 

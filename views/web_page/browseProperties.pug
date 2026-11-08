@@ -2,18 +2,26 @@ extends ../menus/template
 
 block webpage 
 
-    section(class='px-10 py-20 bg-blue-50 space-y-3 min-h-screen grid grid-cols-[73%_26%] gap-7')
+    section(class='px-10 py-20 bg-blue-50 space-y-3 min-h-screen grid grid-cols-[73%_26%] gap-7 max-[1045px]:grid-cols-1 max-[1045px]:px-[3%] max-[1045px]:min-w-full max-[1045px]:pt-35')
 
         div(class='flex flex-col gap-5') 
             for item in properties 
-                a(href=`/properties/${item.slug}` class='grid grid-cols-[30%_70%] rounded-lg shadow-lg bg-white')
-                    div(class='bg-gray-500 rounded-l-lg') 
+                a(href=`/properties/${item.slug}` class='grid grid-cols-[30%_70%] rounded-lg shadow-lg bg-white max-[769px]:w-full max-[769px]:grid-cols-1 max-[769px]:grid-rows-[minmax(274px,274px)_1fr]')
+                    div(class='bg-gray-500 rounded-l-lg max-[769px]:rounded-lg') 
+                        div(class='flex justify-between pt-2 px-2')
+                            span(class='px-2 py-1 bg-white rounded-2xl')= item.ListingType
+                            svg(class='like_btns' data-property-id=item._id xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#fff")
+                                if user
+                                    path(class=`liked ${favourites.includes(item._id) ? "" : "hidden"}` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
+                                else
+                                    path(class=`liked hidden` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
+                                path(d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z")
                         img(src="", alt="")
                     
-                    div(class='my-6 mx-8 space-y-1.5') 
+                    div(class='my-6 mx-8 space-y-1.5 max-[769px]:m-[5%]') 
                         h1(class='font-medium text-3xl')= item.price 
                         h1(class='font-medium text-2xl')= item.title 
-                        p(class='text-[0.9rem]')= item.description 
+                        p(class='text-[0.9rem] max-[769px]:line-clamp-3')= item.description 
                         span(class='text-[0.9rem]')= item.address 
                         
                         div(class='flex gap-10') 
@@ -35,7 +43,8 @@ block webpage
                     a(href=next)
                         button(class='bg-blue-600 px-3 py-1 rounded-2xl text-white hover:cursor-pointer') Next 
 
-        aside(class='bg-white px-4 py-3 rounded-sm shadow-sm  w-[304.5px] sticky top-20 max-h-fit') 
+        aside(id='filters' class='bg-white px-4 py-3 rounded-sm shadow-sm  w-full sticky top-20 max-h-fit transition-all duration-400 max-[1045px]:w-[94%] max-[1045px]:fixed max-[1045px]:translate-y-[-150%]') 
+        
             div(class='flex justify-between mb-6') 
                 h1(class='text-[1.2rem] font-medium') Advanced Filters 
                 span(class='text-[0.9rem] text-gray-600 hover:cursor-pointer') Clear all
@@ -121,3 +130,5 @@ block webpage
                     button(id='searchPropertyFilter' class='px-3 py-1 rounded-sm bg-blue-700 text-white font-medium text-[0.8rem] hover:cursor-pointer') Apply Filters
 
         
+        div( class='min-[1044px]:hidden w-screen row-start-1 fixed left-0 top-15 z-101 bg-white shadow-lg py-2 px-[5%]') 
+            button(id='filter_btn' class='bg-blue-600 px-2 py-1 text-white rounded-lg w-fit block ml-auto') Filters

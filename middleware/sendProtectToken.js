@@ -1,6 +1,8 @@
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 
+const UserModel = require("../models/userModel");
+
 const signAccessToken = (id) => {
   return jwt.sign({ id }, process.env.ACCESS_TOKEN_SECRET, {
     expiresIn: "1m",
@@ -40,4 +42,31 @@ exports.sendProtectToken = async (res, user) => {
     path: "/",
     maxAge: 30 * 24 * 60 * 60 * 1000,
   });
+};
+
+exports.refreshSession = async (req, res) => {
+  const refreshToken = req.cookies.refreshToken;
+  if (!refreshToken) {
+    return res.redirect("/login");
+  }
+
+  const decoded = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET);
+
+  const user = await UserModel.findById(decoded.id);
+  if (!user) return res.redirect("/login");
+
+  const hashedToken = crypto
+    .createHash("sha256")
+    .update(refreshToken)
+    .digest("hex");
+  const stored = user.refreshTokens.some((rt) => rt.token === hashedToken);
+
+  if (!stored) return res.redirect("/login");
+
+  user.refreshTokens = user.refreshTokens.filter(
+    (rt) => rt.token !== hashedToken,
+  );
+  await exports.sendProtectToken(res, user);
+
+  return user;
 };

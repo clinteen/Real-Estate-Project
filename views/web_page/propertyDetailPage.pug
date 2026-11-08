@@ -5,8 +5,8 @@ block append head
 
 block webpage
 
-    main(class='bg-blue-50 p-10 space-y-5 pt-18')
-        section(class='bg-white rounded-sm shadow-lg grid grid-cols-5 gap-2') 
+    main(class='bg-blue-50 p-10 space-y-5 pt-18 max-[1024px]:px-[2.5%]')
+        section(class='bg-white rounded-sm shadow-lg grid grid-cols-5 gap-2 max-[500px]:gap-0.5') 
             for photo, i in property.images
                 div(class='relative first-of-type:col-span-3 first-of-type:row-span-3 nth-[2]:col-span-2 nth-[n+7]:hidden') 
                     img(id=`img-${i}` class='property_imgs rounded-sm hover:cursor-pointer h-full' src=`/img/properties/${photo}`, alt=`Property-${i+1}`)
@@ -15,51 +15,53 @@ block webpage
                         div(class='absolute inset-0 bg-[#0000009d] flex justify-center items-center pointer-events-none')
                             span(class='text-2xl font-medium text-white') +#{property.images.length - 6}
 
-        aside(class='grid grid-cols-[65%_32%] gap-5 relative min-h-max')
+        aside(class='grid grid-cols-[65%_33.5%] gap-5 relative min-h-max max-[1024px]:grid-cols-1')
 
-            section(class='bg-white rounded-lg shadow-lg p-4') 
-                h1(class='text-3xl font-medium')= property.title
-                p= property.address
-                div(class='flex gap-1 items-end')
-                    h2(class='font-medium text-2xl') Price: $#{property.price} $ 
-                    h2 / #{property.paymentDuration}
-                span= property.ListingType
-            
-            section(class='col-start-1 space-y-1 bg-white rounded-lg shadow-lg p-4') 
-                h2(class='font-medium text-2xl') About This Property
-                p= property.description 
+            div(class='space-y-2.5')
 
-            section(class='col-start-1 space-y-3 bg-white rounded-lg shadow-lg p-4')
-                h2(class='font-medium text-2xl') Property Features & Amenities
-                div(class='flex flex-col gap-2')
-                    for feature in property.amenities 
-                        span= feature
-
-            section(class='col-start-1 space-y-3 bg-white rounded-lg shadow-lg p-4') 
-                h2(class='font-medium text-2xl') Property Details 
-                div(class='flex gap-3') 
+                section(class='bg-white rounded-lg shadow-lg p-4 h-max') 
+                    h1(class='text-3xl font-medium')= property.title
+                    p= property.address
+                    div(class='flex gap-1 items-end')
+                        h2(class='font-medium text-2xl') Price: $#{property.price} $ 
+                        h2 / #{property.paymentDuration}
+                    span= property.ListingType
                 
-                    div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm') 
-                        span(class='font-medium') #{property.bedrooms} Bedrooms
-                        span(class='text-[0.8rem]') Bedrooms 
-                    div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm')  
-                        span(class='font-medium') #{property.bathrooms} Bathrooms
-                        span(class='text-[0.8rem]') Bathrooms 
-                    div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm')  
-                        span(class='font-medium') #{property.yearBuilt} 
-                        span(class='text-[0.8rem]') Year Built 
-                    div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm')  
-                        span(class='font-medium') #{property.squareFoot} sq ft
-                        span(class='text-[0.8rem]') Square Foot
+                section(class='col-start-1 space-y-1 bg-white rounded-lg shadow-lg p-4') 
+                    h2(class='font-medium text-2xl') About This Property
+                    p= property.description 
 
-            section(class='col-start-1 space-y-2 bg-white rounded-lg shadow-lg p-4') 
-                h2(class='font-medium text-2xl') Maps and Location 
-                div 
-                    p #{property.address}    
-                div(id='mapEl' class='w-full h-90 bg-blue-50 rounded-lg shadow-lg' data-lat=property.location.coordinates[0] data-lng=property.location.coordinates[1] data-title=property.title data-price=property.price)
+                section(class='col-start-1 space-y-3 bg-white rounded-lg shadow-lg p-4')
+                    h2(class='font-medium text-2xl') Property Features & Amenities
+                    div(class='flex flex-col gap-2')
+                        for feature in property.amenities 
+                            span= feature
+
+                section(class='col-start-1 space-y-3 bg-white rounded-lg shadow-lg p-4') 
+                    h2(class='font-medium text-2xl') Property Details 
+                    div(class='flex gap-3 flex-wrap') 
+                    
+                        div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center') 
+                            span(class='font-medium') #{property.bedrooms} Bedrooms
+                            span(class='text-[0.8rem]') Bedrooms 
+                        div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center')  
+                            span(class='font-medium') #{property.bathrooms} Bathrooms
+                            span(class='text-[0.8rem]') Bathrooms 
+                        div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center')  
+                            span(class='font-medium') #{property.yearBuilt} 
+                            span(class='text-[0.8rem]') Year Built 
+                        div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center')  
+                            span(class='font-medium') #{property.squareFoot} sq ft
+                            span(class='text-[0.8rem]') Square Foot
+
+                section(class='col-start-1 space-y-2 bg-white rounded-lg shadow-lg p-4') 
+                    h2(class='font-medium text-2xl') Maps and Location 
+                    div 
+                        p #{property.address}    
+                    div(id='mapEl' class='w-full h-90 bg-blue-50 rounded-lg shadow-lg max-[500px]:max-h-75' data-lat=property.location.coordinates[0] data-lng=property.location.coordinates[1] data-title=property.title data-price=property.price)
 
 
-            section(class='bg-white p-4 shadow-lg space-y-2 rounded-lg sticky top-[10%] row-start-1 col-start-2') 
+            section(class='max-h-fit bg-white p-4 shadow-lg space-y-2 rounded-lg sticky top-[10%] row-start-1 col-start-2 max-[1024px]:row-start-2 max-[1024px]:col-start-1 max-[1024px]:relative max-[1024px]:top-0') 
                 div(class='flex gap-3') 
                     div(class='bg-blue-50 w-17 h-17 rounded-[50%]') 
                         img(src="", alt="")
@@ -92,10 +94,10 @@ block webpage
                         a(href="" class='text-[0.8rem] text-blue-600') Privacy Policy & Terms 
 
 
-        section(class='space-y-4') 
+        section(class='space-y-4 max-[500px]:mt-20') 
             h2(class='font-medium text-2xl') Related Properties
 
-            aside(class='grid grid-cols-3 gap-4') 
+            aside(class='grid grid-cols-3 gap-4 max-[769px]:grid-cols-2 max-[500px]:grid-cols-1') 
                 for item in relatedProperties
                     div(class='flex flex-col gap-2 p-3.5 rounded-lg shadow-lg bg-white') 
                         div(class='h-50 rounded-sm bg-gray-300') 

@@ -1,7 +1,7 @@
 extends ../menus/accountNav 
 
 mixin cardStats(icon, text, num, detail)
-    div(class='flex-1 p-2 flex flex-col items-center gap-1 bg-blue-100 shadow-lg rounded-sm') 
+    div(class='flex-1 p-2 flex flex-col items-center gap-1 bg-blue-100 shadow-lg rounded-sm max-[500px]:min-w-[48%]') 
         div(class='flex gap-4 items-center')
             span!= icon
             p(class='font-medium text-[1.1rem]')= text 
@@ -10,16 +10,16 @@ mixin cardStats(icon, text, num, detail)
 
 block nav_content 
 
-    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 min-h-[calc(100vh-56px)]')
+    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 min-h-fit max-[1100px]:col-start-1 max-[769px]:px-[3%]')
 
-        section(class='flex justify-between items-center')
+        section(class='flex justify-between items-center max-[500px]:flex-col max-[500px]:gap-4')
             div(class='flex flex-col')
                 h1(class='text-3xl font-semibold') Agent Dashboard 
                 span Welcome back, #{agent.user.name.split(' ')[0]}! Here's what's happening with your business today 
-            a(href="/account/agents/create-new-listing" class='w-fit')
+            a(href="/account/agents/create-new-listing" class='w-fit max-[500px]:self-end')
                 button(class='px-4 py-2 font-medium text-white bg-blue-600 rounded-lg hover:cursor-pointer') Add New Listing 
 
-        section(class='flex gap-3 mt-4')
+        section(class='flex gap-3 mt-4 max-[500px]:flex-wrap')
             -const unread = inquiries.filter(el => el.status === 'Pending');
             -const sold = agent.properties.filter(el => el.status !== 'Available');
             -const active = agent.properties.filter(el => el.status !== 'Rented');
@@ -42,41 +42,55 @@ block nav_content
 
                 div(class='flex flex-col gap-2')
                     for item in agent.properties.slice(-3) 
-                        a(href=`/properties/${item.slug}` class='flex gap-2 items-center')
+                        a(href=`/properties/${item.slug}` class='flex gap-2 items-center border border-gray-400 rounded-lg p-1')
                             div(class='bg-blue-500 rounded-sm w-20 h-15 gap-1') 
                                 img(src="", alt="")
-                            div(class='flex w-full gap-5')     
-                                h1(class='font-bold flex-1')= item.title 
-                                div(class='flex-1 grid grid-cols-3') 
-                                    span #{item.bedrooms} beds 
-                                    span #{item.bathrooms} baths 
-                                    span= item.ListingType
+                            div(class='flex w-full gap-5 max-[500px]:flex-col max-[500px]:gap-2')     
+                                h1(class='font-medium flex-1 text-[1.1rem] max-[500px]:line-clamp-1')= item.title 
+                                div(class='flex-1 grid grid-cols-4 items-center')
+                                    span #{item.price} 
+                                    div(class='flex gap-1 justify-center items-center') 
+                                        div
+                                            svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                                path(d="M80-200v-240q0-27 11-49t29-39v-112q0-50 35-85t85-35h160q23 0 43 8.5t37 23.5q17-15 37-23.5t43-8.5h160q50 0 85 35t35 85v112q18 17 29 39t11 49v240h-80v-80H160v80H80Zm440-360h240v-80q0-17-11.5-28.5T720-680H560q-17 0-28.5 11.5T520-640v80Zm-320 0h240v-80q0-17-11.5-28.5T400-680H240q-17 0-28.5 11.5T200-640v80Zm-40 200h640v-80q0-17-11.5-28.5T760-480H200q-17 0-28.5 11.5T160-440v80Zm640 0H160h640Z")
+                                        span(class='text-[0.8rem]') #{item.bedrooms} 
+
+                                    div(class='flex gap-1 justify-center items-center')  
+                                        div
+                                            svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bath preview-icon")
+                                                path(d="M10 4 8 6")
+                                                path(d="M17 19v2")
+                                                path(d="M2 12h20")
+                                                path(d="M7 19v2")
+                                                path(d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5")
+                                        span(class='text-[0.8rem]') #{item.bathrooms}  
+                                    span(class='max-[500px]:text-[0.9rem]')= item.ListingType
 
             aside(class='bg-white rounded-sm shadow-lg p-3 space-y-3 pb-6')
-                div(class='flex justify-between') 
+                div(class='flex justify-between max-[500px]:flex-col max-[500px]:gap-2') 
                     h1(class='font-bold text-[1.2rem]') Scheduled Tours From Buyers
                     
-                    a(href="/account/agents/agent-inquiries") 
+                    a(href="/account/agents/agent-inquiries" class='max-[500px]:self-end') 
                         span(class='text-blue-500 text-[0.8rem] hover:cursor-pointer') View all ->
 
-                div(class='grid grid-cols-4 bg-gray-200 px-2 py-1 rounded-t-lg')  
+                div(class='grid grid-cols-4 bg-gray-200 px-2 py-1 rounded-t-lg max-[500px]:hidden')  
                     span(class='justify-self-center font-medium') Client 
                     span(class='justify-self-center font-medium') Message 
                     span(class='justify-self-center font-medium') Property
                     span(class='justify-self-center font-medium') Visit Date 
 
 
-                div(class='border border-gray-200 border-t-0 rounded-b-lg flex flex-col')
+                div(class='min-[500px]:border border-gray-200 border-t-0 rounded-b-lg flex flex-col max-[500px]:gap-2')
                     for item in inquiries.slice(-3)
                         a(href="/account/agents/agent-inquiries")  
-                            div(class='grid grid-cols-[repeat(4,minmax(max-content,1fr))] gap-3 border-b border-gray-200 px-3.5 py-3.5 last:border-0') 
+                            div(class='grid grid-cols-[repeat(4,minmax(max-content,1fr))] gap-3 border-b border-gray-200 px-3.5 py-3.5 min-[500px]:last:border-0 max-[769px]:grid-cols-4 max-[769px]:px-[1%] max-[500px]:grid-cols-1 max-[500px]:grid-rows-[repeat(4,minmax(fit-content,fit-content))] max-[500px]:gap-3 max-[500px]:border max-[500px]:px-3 max-[500px]:shadow-sm max-[500px]:rounded-lg') 
                                 div(class='flex gap-2')
-                                    div(class='h-10 w-10 bg-blue-600 rounded-[50%] self-center')
+                                    div(class='min-h-10 min-w-10 bg-blue-600 rounded-[50%] self-center')
                                         img(src="", alt="")
-                                    div(class='flex flex-col')
-                                        h1(class='font-medium text-[0.9rem]')= item.user.name 
-                                        span(class='text-[0.7rem]')= item.user.email
+                                    div(class='flex flex-col w-26.25')
+                                        h1(class='font-medium text-[0.9rem] max-[769px]:max-w-full max-[769px]:line-clamp-1')= item.user.name 
+                                        span(class='text-[0.7rem] max-[769px]:max-w-full max-[769px]:line-clamp-1')= item.user.email
 
-                                p(class='self-center line-clamp-1 text-[0.9rem] max-w-40')= item.message 
-                                span(class='self-center justify-self-center text-[0.8rem] font-medium max-w-45 line-clamp-1')= item.property.title
-                                p(class='self-center justify-self-center text-[0.85rem] font-medium')= item.visitDate.toLocaleString('en-GB', {day: 'numeric' ,weekday: 'long', month: 'long', year: 'numeric'}) 
+                                p(class='self-center min-[500px]:line-clamp-1 text-[0.9rem] min-[500px]:max-w-40')= item.message 
+                                span(class='self-center justify-self-center text-[0.8rem] font-medium max-w-45 line-clamp-1 max-[500px]:justify-self-start')= item.property.title
+                                p(class='self-center justify-self-center text-[0.85rem] font-medium max-[500px]:justify-self-start')= item.visitDate.toLocaleString('en-GB', {day: 'numeric' ,weekday: 'long', month: 'long', year: 'numeric'}) 

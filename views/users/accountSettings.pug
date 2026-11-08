@@ -1,7 +1,7 @@
 extends ../menus/accountNav 
 
 block nav_content
-    aside(class='col-start-2 p-10 bg-gray-100 space-y-6')
+    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 max-[1100px]:col-start-1 max-[500px]:px-[3%]')
 
         div(class='space-y-1') 
             h1(class='text-3xl font-bold') Settings 
@@ -26,17 +26,17 @@ block nav_content
 
         section(class='flex flex-col rounded-lg shadow-xl p-4 bg-white space-y-1')  
             div 
-                h1(class='text-[1.1rem] font-medium') Personal Information 
+                h1(class='text-[1.1rem] font-medium max-[500px]:text-[1.3rem]') Personal Information 
                 span(class='font-medium text-[0.8rem]') Update Your Personal Details 
 
             form(action="" class='flex flex-col py-2 space-y-2 w-[45%]')
                 div(class='flex flex-col')
                     label(for='name' class='font-medium') Full Name 
-                    input(type='text' id='name' value=`${user.name}` disabled class=' rounded-sm border-gray-400 p-1')
+                    input(type='text' id='name' value=`${user.name}` disabled class=' rounded-sm border-gray-400 p-1 max-[500px]:p-0')
                 div(class='flex flex-col')
                     label(for='email' class='font-medium') Email Address 
-                    input(type='text' id='email' value=`${user.email}` disabled class=' rounded-sm border-gray-400 p-1')
+                    input(type='text' id='email' value=`${user.email}` disabled class=' rounded-sm border-gray-400 p-1 max-[500px]:p-0')
 
-                button(id='editProfile' class='p-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer w-fit self-end') Edit Profile 
-                button(id='saveChanges' class='hidden p-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer w-fit self-end') Save Changes 
+            button(id='editProfile' class='p-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer w-fit self-end') Edit Profile 
+            button(id='saveChanges' class='hidden p-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer w-fit self-end') Save Changes 
             

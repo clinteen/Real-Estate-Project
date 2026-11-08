@@ -1,20 +1,20 @@
 extends ../menus/accountNav 
 
 mixin overviewCards(icon, text, num, link, color, detail)
-    a(href=link class='flex-1 border border-blue-600 rounded-sm') 
+    a(href=link class='min-[500px]:flex-1 border border-blue-600 rounded-sm max-[769px]:min-w-[48%] max-[500px]:max-w-[48%]') 
         div(class='px-4 py-8 flex gap-1 flex-col rounded-lg shadow-xl ')
             span(class=`self-center ${color ? 'text-green-500' : ""}`)!= icon
-            span(class='font-medium text-[1.1rem] self-center')= text
-            span(class='font-bold text-4xl self-center')= num 
+            span(class='font-medium text-[1.1rem] self-center text-center max-[1100px]:text-[0.9rem] max-[500px]:text-[0.8rem] max-[376px]:font-normal')= text
+            span(class='font-bold text-4xl self-center max-[500px]:text-3xl')= num 
             span(class='text-[0.7rem] text-green-500 self-center')= detail
 
 block nav_content
-    section(class='col-start-2 p-10')
+    section(class='col-start-2 p-10 max-[769px]:px-[2%] max-[769px]:max-w-full')
         div 
             h1(class='font-bold text-4xl') Welcome Back, #{user.name.split(' ')[0]}
             p Here is what's happening with your real estate activity today
 
-        section(class='flex gap-4 mt-6') 
+        section(class='flex gap-4 mt-6 flex-wrap max-[500px]:gap-2') 
             -const user_fav = user.favourites?.length ? user.favourites.length : 0;
             -const recommended = properties.length;
             if inquiries.length > 0
@@ -36,7 +36,7 @@ block nav_content
                 a(href="/account/recommended-for-you") 
                     span(class='font-medium text-blue-500 text-[0.9rem]') View all ->
 
-            section(class='grid grid-cols-3 gap-3') 
+            section(class='grid grid-cols-3 gap-3 max-[769px]:grid-cols-2 max-[500px]:grid-cols-1') 
                 for item in properties 
                     div(class='flex flex-col p-2.5 rounded-lg shadow-xl space-y-2 border-[0.5px] border-gray-400') 
                         div(class='bg-gray-400 rounded-sm h-50') 
@@ -54,35 +54,35 @@ block nav_content
                         a(href=`/properties/${item.slug}` class='w-fit self-end')  
                             button(class='bg-blue-600 px-2 py-1 font-medium text-white rounded-sm hover:cursor-pointer') View Details
 
-        section(class='mt-10 border border-gray-200 rounded-lg') 
+        section(class='mt-10 border border-gray-200 rounded-lg max-[500px]:border-0') 
             if inquiries.length > 0 
 
-                section(class='px-5 py-8 bg-white rounded-lg shadow-lg') 
+                section(class='px-5 py-8 min-[500px]:bg-white rounded-lg min-[500px]:shadow-lg max-[769px]:p-[1%] max-[769px]:max-w-full max-[500px]:p-0') 
                     div(class='w-full flex justify-between mb-3') 
                         h1(class='font-medium text-[1.2rem]') Inquiries Sent to Agents
                         a(href="/account/inquiries" class='text-[0.8rem] text-blue-600') View All -> 
 
-                    div(class='grid grid-cols-5 bg-gray-200 px-2 py-1 rounded-t-lg')  
+                    div(class='grid grid-cols-5 bg-gray-200 px-2 py-1 rounded-t-lg max-[500px]:hidden')  
                         span(class='justify-self-center font-medium') Agent 
                         span(class='justify-self-center font-medium') Message 
                         span(class='justify-self-center font-medium') Property
                         span(class='justify-self-center font-medium') Visit Date 
                         span(class='justify-self-center font-medium') Status
 
-                    div(class='border border-gray-200 border-t-0 rounded-b-lg flex flex-col')
+                    div(class='border border-gray-200 border-t-0 rounded-b-lg flex flex-col max-[500px]:gap-4 max-[500px]:border-0 ')
                         for item in inquiries.slice(-3) 
-                            a(href='/account/inquiries' class='grid grid-cols-[repeat(5,minmax(max-content,1fr))] gap-3 border-b border-gray-200 px-3.5 py-3.5 last:border-0') 
+                            a(href='/account/inquiries' class='grid grid-cols-[repeat(5,minmax(max-content,1fr))] gap-3 border-b border-gray-200 px-3.5 py-3.5 min-[500px]:last:border-0 max-[769px]:grid-cols-5 max-[769px]:px-[3%] max-[769px]:gap-1.5 max-[500px]:grid-cols-1 max-[500px]:grid-rows-[minmax(max-content,max-content)] max-[500px]:gap-2 max-[500px]:border max-[500px]:rounded-lg max-[500px]:shadow-lg') 
                                 div(class='flex gap-2')
-                                    div(class='h-10 w-10 bg-blue-600 rounded-[50%] self-center')
+                                    div(class='h-10 w-10 bg-blue-600 rounded-[50%] self-center max-[769px]:min-w-10 max-[769px]:min-h-10')
                                         img(src="", alt="")
                                     div(class='flex flex-col')
-                                        h1(class='font-medium text-[0.9rem]')= item.agent.agencyName 
+                                        h1(class='font-medium text-[0.9rem] max-[769px]:line-clamp-1')= item.agent.agencyName 
                                         span(class='text-[0.7rem]')= item.agent.user.name
 
-                                p(class='self-center line-clamp-1 text-[0.9rem] max-w-40')= item.message 
-                                span(class='self-center justify-self-center text-[0.8rem] font-medium max-w-45 line-clamp-1')= item.property.title
-                                p(class='self-center justify-self-center text-[0.85rem] font-medium')= item.visitDate.toLocaleString('en-GB', {day: 'numeric' ,weekday: 'long', month: 'long', year: 'numeric'}) 
-                                div(class='self-center justify-self-center gap-4 w-full flex justify-center') 
+                                p(class='self-center min-[500]:line-clamp-1 text-[0.9rem] max-w-40 max-[500px]:max-w-full')= item.message 
+                                span(class='self-center justify-self-center text-[0.8rem] font-medium max-w-45 line-clamp-1 max-[500px]:justify-self-start')= item.property.title
+                                p(class='self-center justify-self-center text-[0.85rem] font-medium max-[769px]:line-clamp-1 max-[500px]:justify-self-start')= item.visitDate.toLocaleString('en-GB', {day: 'numeric' ,weekday: 'long', month: 'long', year: 'numeric'}) 
+                                div(class='self-center justify-self-center gap-4 w-full flex justify-center max-[500px]:row-start-1 max-[500px]:justify-end') 
                                     if item.status === 'Pending'
                                         button(class='px-3 py-0.5 bg-yellow-500 text-white text-[0.8rem] font-medium rounded-xl')= item.status 
                                     else if item.status === 'Rejected'

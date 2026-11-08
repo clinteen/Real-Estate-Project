@@ -1,13 +1,13 @@
-extends base
+extends template
 
 mixin sideNav(text, link, icon)
     a(href=`${link}` class='flex gap-3 px-4 py-2 rounded-sm bg-indigo-400') 
         span(class='text-white')!= icon
         p(class='text-white font-medium text-[0.9rem]')= text
 
-block content
-    section(class='grid grid-cols-[20%_80%] pt-14') 
-        nav(class='h-full flex flex-col gap-3 px-4 py-5 w-[20%] fixed bg-blue-950 pt-10')  
+block webpage
+    section(class='relative grid grid-cols-[20%_80%] pt-14 max-[1100px]:grid-cols-1') 
+        nav(class='flex flex-col gap-3 px-4 py-5 max-h-150 w-full sticky top-14 bg-blue-950 pt-10 max-[1100px]:hidden')  
             -const overview = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z"/></svg>'
             -const fave = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M440-501Zm0 381L313-234q-72-65-123.5-116t-85-96q-33.5-45-49-87T40-621q0-94 63-156.5T260-840q52 0 99 22t81 62q34-40 81-62t99-22q81 0 136 45.5T831-680h-85q-18-40-53-60t-73-20q-51 0-88 27.5T463-660h-46q-31-45-70.5-72.5T260-760q-57 0-98.5 39.5T120-621q0 33 14 67t50 78.5q36 44.5 98 104T440-228q26-23 61-53t56-50l9 9 19.5 19.5L605-283l9 9q-22 20-56 49.5T498-172l-58 52Zm280-160v-120H600v-80h120v-120h80v120h120v80H800v120h-80Z"/></svg>'
             -const rec = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M720-120H280v-520l280-280 50 50q7 7 11.5 19t4.5 23v14l-44 174h258q32 0 56 24t24 56v80q0 7-2 15t-4 15L794-168q-9 20-30 34t-44 14Zm-360-80h360l120-280v-80H480l54-220-174 174v406Zm0-406v406-406Zm-80-34v80H160v360h120v80H80v-520h200Z"/></svg>'

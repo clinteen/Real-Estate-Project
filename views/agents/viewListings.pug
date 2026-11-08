@@ -1,12 +1,12 @@
 extends ../menus/accountNav 
 
 block nav_content 
-    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 min-h-[calc(100vh-56px)]')
+    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 min-h-fit max-[769px]:px-[4%] max-[769px]:col-start-1')
             section(class='flex justify-end')
                 a(href="/account/agents/create-new-listing" class='w-fit')
                     button(class='px-4 py-2 font-medium text-white bg-blue-600 rounded-lg hover:cursor-pointer') Create New Listing 
 
-            section(class='grid grid-cols-3 gap-3') 
+            section(class='grid grid-cols-3 gap-3 max-[769px]:grid-cols-2 max-[500px]:grid-cols-1') 
                 for item in properties 
                     div(class='flex flex-col p-2.5 rounded-lg shadow-xl space-y-2 border-[0.5px] border-gray-400') 
                         div(class='bg-gray-400 rounded-sm h-50') 

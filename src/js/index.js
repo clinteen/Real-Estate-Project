@@ -39,6 +39,14 @@ const acceptInquiries_btns = document.querySelectorAll(".acceptInquiries");
 const rejectInquiries_btns = document.querySelectorAll(".rejectInquiries");
 const mapEl = document.querySelector("#mapEl");
 const like_btns = document.querySelectorAll(".like_btns");
+const expand_overflow = document.querySelector("#expand_overflow");
+const overflow_property = document.querySelector("#overflow_property");
+const filters = document.querySelector("#filters");
+const filter_btn = document.querySelector("#filter_btn");
+const menu_content = document.querySelector("#menu_content");
+const close_menu_content = document.querySelector("#close_menu_content");
+const hamburger_menu = document.querySelector("#hamburger_menu");
+const inquiries = document.querySelectorAll(".inquiries");
 
 const prop_value = document.querySelector("#prop_value");
 const list_value = document.querySelector("#list_value");
@@ -381,7 +389,10 @@ if (mapEl) {
 
 if (like_btns.length > 0) {
   like_btns.forEach((el) => {
-    el.addEventListener("click", async () => {
+    el.addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
       const liked = el.querySelector(".liked");
       const propertyId = el.dataset.propertyId;
 
@@ -394,6 +405,56 @@ if (like_btns.length > 0) {
       if (succeeded) {
         liked.classList.toggle("hidden");
       }
+    });
+  });
+}
+
+if (expand_overflow) {
+  expand_overflow.addEventListener("click", () => {
+    expand_overflow.classList.toggle("rotate-180");
+
+    overflow_property.classList.toggle("overflow-hidden");
+    overflow_property.classList.toggle("max-h-58");
+    overflow_property.classList.toggle("max-h-[466.281px]");
+  });
+}
+
+if (filter_btn) {
+  filter_btn.addEventListener("click", () => {
+    if (filters.classList.contains("max-[1045px]:translate-y-[-150%]")) {
+      filters.classList.remove("max-[1045px]:translate-y-[-150%]");
+      filters.classList.add("max-[1045px]:translate-y-[10%]");
+    } else {
+      filters.classList.add("max-[1045px]:translate-y-[-150%]");
+      filters.classList.remove("max-[1045px]:translate-y-[10%]");
+    }
+  });
+}
+
+if (hamburger_menu) {
+  hamburger_menu.addEventListener("click", () => {
+    menu_content.classList.remove("translate-x-full");
+  });
+
+  close_menu_content.addEventListener("click", () => {
+    menu_content.classList.add("translate-x-full");
+  });
+}
+
+if (inquiries.length > 1) {
+  inquiries.forEach((el) => {
+    el.addEventListener("click", () => {
+      const text_name = el.querySelector(".text_name");
+      const text_email = el.querySelector(".text_email");
+      const text_message = el.querySelector(".text_message");
+      const p = el.querySelector("p");
+
+      p.classList.toggle("min-[500px]:line-clamp-1");
+      el.classList.toggle("max-h-fit");
+
+      text_name.classList.toggle("line-clamp-1");
+      text_email.classList.toggle("line-clamp-1");
+      text_message.classList.toggle("justify-self-center");
     });
   });
 }

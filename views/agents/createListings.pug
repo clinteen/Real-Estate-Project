@@ -2,21 +2,21 @@ extends ../menus/accountNav
 
 block nav_content
 
-    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 min-h-[calc(100vh-56px)]')
+    aside(class='col-start-2 p-10 bg-gray-100 space-y-6 min-h-fit max-[1100px]:col-start-1 max-[1100px]:px-[2%]')
         form#create_listing_form(enctype='multipart/form-data' class='space-y-4') 
-            section(class='space-y-2') 
+            section(class='space-y-2 max-[1100px]:max-w-full') 
                 h1(class='font-bold text-2xl') Basic Info 
                 
                 section(class='flex flex-wrap gap-3') 
-                    div(class='flex flex-col gap-1 w-[49%]') 
+                    div(class='flex flex-col gap-1 w-[49%] max-[500px]:w-full') 
                         label(for='title' class='font-medium') Title *
                         input(type='text', id='title' value=`${property ? property.title : ''}` placeholder='e.g. 3 Bedroom Bungalow in Agip' class='h-12 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white') 
                     
-                    div(class='flex flex-col gap-1 w-[49%]') 
+                    div(class='flex flex-col gap-1 w-[49%] max-[500px]:w-full') 
                         label(for='description' class='font-medium') Description 
                         textarea(name="", id='description' class='h-12 min-h-fit px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')=`${property ? property.description : ''}`
 
-                    div(class='flex flex-col gap-1 w-[49%]')  
+                    div(class='flex flex-col gap-1 w-[49%] max-[500px]:w-full')  
                         -const property_types = ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
                         label(for='propertyType' class='font-medium') Property Type 
                         select(name='property_types', id='propertyType' class='h-9 px-1 py-1 rounded-sm border-2 border-gray-400 bg-white')
@@ -27,7 +27,7 @@ block nav_content
                                 else    
                                     option(value=`${item}`)= item 
 
-                    div(class='flex flex-col gap-1 w-[49%]')  
+                    div(class='flex flex-col gap-1 w-[49%] max-[500px]:w-full')  
                         -const listing_types = ["For Sale", "Rent", "Shortlet"]
                         label(for='ListingType' class='font-medium') Listing Type 
                         select(name='listing_types', id='ListingType'  class='h-9 px-1 py-1 rounded-sm border-2 border-gray-400 bg-white')
@@ -60,20 +60,20 @@ block nav_content
             section(class='space-y-2') 
                 h1(class='font-bold text-2xl') Location 
 
-                section(class='flex gap-3')
-                    div(class='flex flex-col gap-1 w-[24%]') 
+                section(class='flex gap-3 flex-wrap')
+                    div(class='flex flex-col gap-1 w-[24%] max-[500px]:w-[48%]') 
                         label(for='address' class='font-medium') Address 
                         input(type='text', id='address' value=`${property ? property.address : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
                     
-                    div(class='flex flex-col gap-1 w-[24%]')  
+                    div(class='flex flex-col gap-1 w-[24%] max-[500px]:w-[48%]')  
                         label(for='city' class='font-medium') City 
                         input(type='text', id='city' value=`${property ? property.city : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
-                    div(class='flex flex-col gap-1 w-[24%]')  
+                    div(class='flex flex-col gap-1 w-[24%] max-[500px]:w-[48%]')  
                         label(for='state' class='font-medium') State 
                         input(type='text', id='state' value=`${property ? property.state : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
-                    div(class='flex flex-col gap-1 w-[24%]')  
+                    div(class='flex flex-col gap-1 w-[24%] max-[500px]:w-[48%]')  
                         label(class='font-medium') Location/Coordinates
                         div(class='flex gap-3')
                             input(type='number', id='lat' value=`${property ? property.location.coordinates[0] : ''}` placeholder='latitude', step='any' class='w-[48%] h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
@@ -83,19 +83,19 @@ block nav_content
                 h1(class='font-bold text-2xl') Property Details
 
                 section(class='flex flex-wrap gap-3')
-                    div(class='flex flex-col gap-1 w-[24%]')  
+                    div(class='flex flex-col gap-1 w-[24%] max-[500px]:w-[48%]')  
                         label(for='bedrooms' class='font-medium') Bedrooms 
                         input(type='number', id='bedrooms' value=`${property ? property.bedrooms : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
-                    div(class='flex flex-col gap-1 w-[24%]')  
+                    div(class='flex flex-col gap-1 w-[24%] max-[500px]:w-[48%]')  
                         label(for='bathrooms' class='font-medium') Bathrooms 
                         input(type='number', id='bathrooms' value=`${property ? property.bathrooms : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white') 
 
-                    div(class='flex flex-col gap-1 w-[24%]')  
+                    div(class='flex flex-col gap-1 w-[24%] max-[500px]:w-[48%]')  
                         label(for='yearBuilt' class='font-medium') Year Built 
                         input(type='number', id='yearBuilt' value=`${property ? property.yearBuilt : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
                     
-                    div(class='flex flex-col gap-1 w-[24%]')  
+                    div(class='flex flex-col gap-1 w-[24%] max-[500px]:w-[48%]')  
                         label(for='squareFoot' class='font-medium') Square Foot 
                         input(type='number', id='squareFoot' value=`${property ? property.squareFoot : ''}` class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
 
@@ -104,7 +104,7 @@ block nav_content
                         h1(class='font-medium') Amenities
 
                         -const amenities = ['24hrs Electricity', "Swimming Pool", "Gym", "Parking", "Garden", "Balcony", "Air Conditioning", "Security", "Elevator", "Pet Friendly", "Furnished", "Borehole", "CCTV", "Generator", "POP Ceiling" ]
-                        div(class='grid grid-cols-4 gap-y-1')
+                        div(class='grid grid-cols-4 gap-y-1 max-[500px]:grid-cols-2')
                             for item in amenities 
                                 if property
                                     div(class='flex gap-1')
@@ -117,19 +117,19 @@ block nav_content
             section(class='space-y-2') 
                 h1(class='font-bold text-2xl') Listing Photos and Videos 
 
-                section(class='flex gap-3')
-                    div(class='flex flex-col gap-1 w-[49%]') 
+                section(class='flex gap-3 max-[500px]:flex-col')
+                    div(class='flex flex-col gap-1 w-[49%] max-[500px]:w-full') 
                         label(for='images' class='font-medium') Property Images 
-                        input(type='file', id='images', multiple class='px-[28%] py-10 bg-white rounded-lg border-dashed border-2 border-gray-400 hover:cursor-pointer')
+                        input(type='file', id='images', multiple class='px-[28%] py-10 bg-white rounded-lg border-dashed border-2 border-gray-400 hover:cursor-pointer max-[500px]:px-[5%]')
 
-                    div(class='flex flex-col gap-1 w-[49%]')  
+                    div(class='flex flex-col gap-1 w-[49%] max-[500px]:w-full')  
                         label(for='videos' class='font-medium') Property Videos 
-                        input(type='file', id='videos', multiple class='px-[28%] py-10 bg-white rounded-lg border-dashed border-2 border-gray-400 hover:cursor-pointer')
+                        input(type='file', id='videos', multiple class='px-[28%] py-10 bg-white rounded-lg border-dashed border-2 border-gray-400 hover:cursor-pointer max-[500px]:px-[5%]')
 
             section 
                 h1(class='font-bold text-2xl') Property Status 
 
-                div(class='flex flex-col gap-1 w-[20%]') 
+                div(class='flex flex-col gap-1 w-[20%] max-[500px]:w-[70%]') 
                     -const status = ["Available", "Rented", "Not Furnished", "Building In Progress"]
                     label(for='status' class='font-medium') Status 
                     select(name='status', id='status' class='h-9 px-2 py-1 rounded-sm border-2 border-gray-400 bg-white')
