@@ -74,15 +74,33 @@ const submit_inquiry_btn = document.querySelector("#submit_inquiry_btn");
 console.log("File Loaded");
 
 if (loginForm) {
-  loginForm.addEventListener("submit", (e) => {
+  loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    const login_btn = loginForm.querySelector("button");
+
+    login_btn.textContent = "Logging In...";
+    login_btn.classList.add(
+      "pointer-events-none",
+      "opacity-50",
+      "cursor-not-allowed",
+    );
 
     console.log("route Hit!!");
 
     const email = document.querySelector("#email").value;
     const password = document.querySelector("#password").value;
 
-    login(email, password);
+    const res = await login(email, password);
+
+    if (res === "Failed") {
+      login_btn.textContent = "Log In";
+      login_btn.classList.remove(
+        "pointer-events-none",
+        "opacity-50",
+        "cursor-not-allowed",
+      );
+    }
   });
 }
 
@@ -137,11 +155,43 @@ if (create_listing_form) {
     }
 
     if (submit_btn.innerHTML === "Create Listing") {
-      await createListing(form, "POST");
+      submit_btn.textContent = "Creating Listing...";
+      submit_btn.classList.add(
+        "pointer-events-none",
+        "opacity-50",
+        "cursor-not-allowed",
+      );
+
+      const res = await createListing(form, "POST");
+
+      if (res === "Failed") {
+        submit_btn.textContent = "Create Listing";
+        submit_btn.classList.remove(
+          "pointer-events-none",
+          "opacity-50",
+          "cursor-not-allowed",
+        );
+      }
     } else if (submit_btn.innerHTML === "Save Changes") {
       const propertyId = submit_btn.dataset.propertyId;
 
-      await createListing(form, "PATCH", propertyId);
+      submit_btn.textContent = "Updating...";
+      submit_btn.classList.add(
+        "pointer-events-none",
+        "opacity-50",
+        "cursor-not-allowed",
+      );
+
+      const res = await createListing(form, "PATCH", propertyId);
+
+      if (res === "Failed") {
+        submit_btn.textContent = "Save Changes";
+        submit_btn.classList.remove(
+          "pointer-events-none",
+          "opacity-50",
+          "cursor-not-allowed",
+        );
+      }
     }
   });
 }
@@ -296,11 +346,25 @@ if (submit_inquiry_btn) {
     const message = document.querySelector("#message").value;
     const visitDate = document.querySelector("#visitDate").value;
 
-    console.log(visitDate);
-
     const data = { agent, property, email, message, visitDate };
 
-    await createInquiry(data);
+    submit_inquiry_btn.textContent = "Submitting...";
+    submit_inquiry_btn.classList.add(
+      "pointer-events-none",
+      "opacity-50",
+      "cursor-not-allowed",
+    );
+
+    const res = await createInquiry(data);
+
+    if (res === "Failed" || res === "error") {
+      submit_inquiry_btn.textContent = "Schedule Tour";
+      submit_inquiry_btn.classList.remove(
+        "pointer-events-none",
+        "opacity-50",
+        "cursor-not-allowed",
+      );
+    }
   });
 }
 
@@ -400,9 +464,9 @@ if (like_btns.length > 0) {
 
       const action = liked.classList.contains("hidden") ? "like" : "unlike";
 
-      const succeeded = await likeAction(action, data);
+      const res = await likeAction(action, data);
 
-      if (succeeded) {
+      if (res === "success") {
         liked.classList.toggle("hidden");
       }
     });

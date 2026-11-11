@@ -29,7 +29,9 @@ exports.propertyDetailPage = async (req, res, next) => {
   });
 
   if (!property)
-    return next(new AppError("There is no property with this title", 400));
+    return next(
+      new AppError("There is no property found with this title", 404),
+    );
 
   const features = new AppFeatures(
     undefined,

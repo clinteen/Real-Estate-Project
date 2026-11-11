@@ -1,9 +1,12 @@
 extends ../menus/template
 
-block content
-    main.main 
+block webpage
+    main(class=' py-45 mx-auto w-fit').main 
         div 
             div 
-                h2 Uh oh! Something went wrong! 
-                h2 😰🤯
-            div= msg
+                h2(class='text-center font-medium text-3xl') Uh oh! Something went wrong! 
+            div
+                h2(class='text-center text-4xl font-bold')= msg
+
+            a(href="/" class='w-fit block mx-auto mt-10') 
+                button(class='text-white bg-blue-700 px-2 py-1 rounded-lg shadow-sm hover:cursor-pointer') Go Back Home

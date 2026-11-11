@@ -33,6 +33,10 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/inquiry", inquiryRouter);
 app.use("/api/v1/agents", agentRouter);
 
+app.all("/{*splat}", (req, res, next) => {
+  next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
+});
+
 app.use(errorController);
 
 module.exports = app;

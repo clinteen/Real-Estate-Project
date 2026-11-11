@@ -1,8 +1,9 @@
 import api from "../utils/api";
+import { showAlert } from "./showAlert";
 
 export const likeAction = async (action, data) => {
+  let res;
   try {
-    let res;
     if (action === "like") {
       res = await api.patch("/users/likeProperty", data);
     } else if (action === "unlike") {
@@ -12,8 +13,13 @@ export const likeAction = async (action, data) => {
     }
 
     if (res.data.status === "success") {
-      console.log("Property saved!");
-      return true;
+      const message =
+        action === "like"
+          ? "Property saved to Saved Properties"
+          : "Property removed from Saved Properties";
+      showAlert("success", message);
+
+      return res.data.status;
     }
 
     return false;
