@@ -19,7 +19,7 @@ const MongoValidationError = (err) => {
   new_errors = new_errors.map((el) => el.replace(".", ""));
   new_errors = new_errors.map((el) => el.replaceAll("`", '"'));
 
-  const message = `Invalid input data: ${new_errors.join(", ")}`;
+  const message = `Invalid input data: ${new_errors.join("\n")}`;
 
   return new AppError(message, 400);
 };

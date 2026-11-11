@@ -1,21 +1,33 @@
 const alert_div = document.querySelector("#alert_div");
 
+let showDiv;
+let hideDiv;
+
 const hideAlert = () => {
   alert_div.classList.replace("translate-y-[30%]", "translate-y-[-150%]");
 };
 
 export const showAlert = (status, message, time = 5) => {
-  if (status === "error") {
-    alert_div.classList.replace("bg-green-500", "bg-red-500");
-  } else if (status === "success") {
-    alert_div.classList.replace("bg-red-500", "bg-green-500");
-  }
+  clearTimeout(showDiv);
+  clearTimeout(hideDiv);
 
-  if (alert_div.textContent.length > 1) {
-    window.clearTimeout(hideAlert);
-  }
+  const isVisible = alert_div.classList.contains("translate-y-[30%]");
 
-  alert_div.textContent = message;
-  alert_div.classList.replace("translate-y-[-150%]", "translate-y-[30%]");
-  window.setTimeout(hideAlert, time * 1000);
+  if (isVisible) hideAlert();
+
+  showDiv = setTimeout(
+    () => {
+      if (status === "error") {
+        alert_div.classList.replace("bg-green-500", "bg-red-500");
+      } else if (status === "success") {
+        alert_div.classList.replace("bg-red-500", "bg-green-500");
+      }
+
+      alert_div.textContent = message;
+      alert_div.classList.replace("translate-y-[-150%]", "translate-y-[30%]");
+
+      hideDiv = setTimeout(hideAlert, time * 1000);
+    },
+    isVisible ? 300 : 0,
+  );
 };

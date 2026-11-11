@@ -23,7 +23,7 @@ block webpage
                     h1(class='text-3xl font-medium')= property.title
                     p= property.address
                     div(class='flex gap-1 items-end')
-                        h2(class='font-medium text-2xl') Price: $#{property.price} $ 
+                        h2(class='font-medium text-2xl') Price: #{formatPrice(property.price)}
                         h2 / #{property.paymentDuration}
                     span= property.ListingType
                 
@@ -104,8 +104,8 @@ block webpage
                             img(src="", alt="")
 
                         div(class='flex flex-col gap-1')
-                            h1(class='text-2xl font-medium')= item.title
-                            p(class='font-medium')= item.price
+                            h1(class='text-2xl font-bold')= item.title
+                            p(class='font-medium text-[1.3rem]')= formatPrice(item.price)
                         
                         div(class='flex justify-between')
                             span bed: #{item.bedrooms}
