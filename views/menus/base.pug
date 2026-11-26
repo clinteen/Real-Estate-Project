@@ -9,13 +9,13 @@ html(lang="en")
     
     body
 
-        div(id='backdrop' class='hidden min-h-screen min-w-screen fixed')
-        div(id='gallery_container' class='hidden fixed w-full min-h-screen flex-col gap-y-5 bg-[#000000c0] z-101')
+        div(id='backdrop' class='hidden min-h-screen min-w-screen fixed z-2')
+        div(id='gallery_container' class='hidden fixed w-full min-h-screen flex-col gap-y-5 bg-[#000000c0] z-103')
             p(id='close_btn' class='flex justify-center rounded-[50%] font-medium leading-7 w-10 h-10 px-2 mt-3 mr-3 self-end text-red-600 text-3xl border-red-600 border-2 hover:cursor-pointer') x
             
-            div(class='mx-auto flex items-center gap-2')
+            div(class='mx-auto flex items-center gap-2 max-[500px]:flex-col max-[500px]:w-full max-[500px]:px-[3%] max-[500px]:my-[40%]')
                 span(id='prev_btn' class='text-[0.8rem] font-medium text-white p-2 border-2 bg-blue-400 rounded-lg hover:cursor-pointer') Prev
-                img(src='' id='gallery_img' class='w-180 h-110 rounded-lg')
+                img(src='' id='gallery_img' class='w-180 h-110 object-cover rounded-lg max-[500px]:w-full max-[500px]:h-55')
                 span(id='next_btn' class='text-[0.8rem] font-medium text-white p-2 border-2 bg-blue-400 rounded-lg hover:cursor-pointer') Next
 
             div(id='img_bg' class='flex px-5 gap-2 w-screen overflow-x-scroll') 

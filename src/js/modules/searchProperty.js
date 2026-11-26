@@ -1,4 +1,5 @@
 import api from "../utils/api";
+import { showAlert } from "./showAlert";
 
 const prop_value = document.querySelector("#prop_value");
 const list_value = document.querySelector("#list_value");
@@ -17,6 +18,7 @@ const searchRoute = async (queries) => {
       location.assign(`/properties?${queries}`);
     }
   } catch (err) {
+    showAlert("error", err.response.data.message);
     console.log(err.response.data.message);
   }
 };

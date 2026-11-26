@@ -1,24 +1,26 @@
 extends ../menus/base
 
 block content 
-    section(class='bg-blue-50 min-h-[calc(100vh-56px)] py-20')
-        form(class='mx-auto w-max bg-white p-4 rounded-lg shadow-lg')  
-            h1(class='font-bold text-2xl') Sign Up
+    section(class='bg-blue-50 min-h-[calc(100vh-56px)] py-20 flex items-center')
+        form(id='signUpForm' class='mx-auto w-max bg-white px-8 py-5 rounded-lg shadow-lg max-[800px]:w-[90%]')  
+            h1(class='font-bold text-2xl text-center') Create your account!
 
-            div(class='flex flex-col gap-1')  
-                label(for='name') Name 
-                input#name(type='text' class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
-            div(class='flex flex-col gap-1')  
-                label(for='email') Email 
-                input#email(type="email" class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
-            div(class='flex flex-col gap-1')  
-                label(for='password') Password 
-                input#password(type='password' class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
-            div(class='flex flex-col gap-1')  
-                label(for='confirmPassword') Confirm Password 
-                input#confirmPassword(type='confirmPassword' class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
+            div(class='flex flex-col gap-5 mt-5 mb-10')
+                div(class='flex flex-col gap-1')  
+                    label(for='name' class='text-[0.8rem] font-medium') Name 
+                    input#name(type='text' class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
+                div(class='flex flex-col gap-1')  
+                    label(for='email' class='text-[0.8rem] font-medium') Email 
+                    input#email(type="email" class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
+                div(class='flex flex-col gap-1')  
+                    label(for='password' class='text-[0.8rem] font-medium') Password 
+                    input#password(type='password' class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
+                div(class='flex flex-col gap-1')  
+                    label(for='confirmPassword' class='text-[0.8rem] font-medium') Confirm Password 
+                    input#confirmPassword(type='password' class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
 
-            button(class='mt-5 w-full py-1.5 rounded-sm bg-blue-700 font-medium text-white hover:cursor-pointer')  Sign Up! 
-            span(class='text-[0.7rem]') Already Have an account?
-            span(class='text-[0.7rem] text-blue-700')  
-                a(href="/login") Login
+            button(class='mb-3 w-full py-1.5 rounded-sm bg-blue-700 font-medium text-white hover:cursor-pointer')  Sign Up! 
+            div(class='flex justify-center')
+                span(class='text-[0.7rem]') Already Have an account?
+                span(class='text-[0.7rem] text-blue-700')  
+                    a(href="/login") Login

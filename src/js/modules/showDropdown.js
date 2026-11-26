@@ -1,5 +1,6 @@
 const backdrop = document.querySelector("#backdrop");
 const dropdowns = document.querySelectorAll(".dropdowns");
+const svgs = document.querySelectorAll(".svgs");
 
 export function showDropdown(dropdown_el) {
   if (dropdown_el.classList.contains("hidden")) {
@@ -7,6 +8,12 @@ export function showDropdown(dropdown_el) {
       if (el.classList.contains("flex")) {
         el.classList.remove("flex");
         el.classList.add("hidden");
+      }
+    });
+
+    svgs.forEach((el) => {
+      if (el.classList.contains("rotate-180")) {
+        el.classList.remove("rotate-180");
       }
     });
 
@@ -35,14 +42,26 @@ export function removeDropdown() {
     el.classList.remove("flex");
     el.classList.add("hidden");
   });
+
+  svgs.forEach((el) => {
+    if (el.classList.contains("rotate-180")) {
+      el.classList.remove("rotate-180");
+    }
+  });
 }
 
 export function addValue(item, value_el, dropdown_el) {
   value_el.innerHTML = item.innerHTML;
 
-  dropdown_el.classList.remove("block");
+  dropdown_el.classList.remove("flex", "block");
   dropdown_el.classList.add("hidden");
 
   backdrop.classList.remove("block");
   backdrop.classList.add("hidden");
+
+  svgs.forEach((el) => {
+    if (el.classList.contains("rotate-180")) {
+      el.classList.remove("rotate-180");
+    }
+  });
 }

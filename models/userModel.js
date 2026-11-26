@@ -67,6 +67,12 @@ const userSchema = new mongoose.Schema(
     changedPasswordDate: Date,
     resetPasswordToken: String,
     resetPasswordTokenExpiresIn: Date,
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
+    emailVerificationToken: String,
+    emailVerificationTokenExpiresIn: Date,
   },
   { timestamps: true },
 );
@@ -110,6 +116,18 @@ userSchema.methods.createPasswordResetToken = function () {
   const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
   this.resetPasswordToken = hashedToken;
   this.resetPasswordTokenExpiresIn = Date.now() + 10 * 60 * 1000;
+
+  return token;
+};
+
+userSchema.methods.createEmailVerificationToken = function () {
+  const token = crypto.randomBytes(32).toString("hex");
+
+  this.emailVerificationToken = crypto
+    .createHash("sha256")
+    .update(token)
+    .digest("hex");
+  this.emailVerificationTokenExpiresIn = Date.now() + 24 * 60 * 60 * 1000;
 
   return token;
 };

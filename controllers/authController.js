@@ -10,6 +10,7 @@ const {
   refreshSession,
 } = require("../middleware/sendProtectToken");
 const catchAsyncError = require("../utils/catchAsyncError");
+const Email = require("../utils/email");
 
 const signAccessToken = (id) => {
   return jwt.sign({ id }, process.env.ACCESS_TOKEN_SECRET, {
@@ -32,23 +33,23 @@ const sendUserToken = async (res, user, statusCode) => {
     .update(refreshToken)
     .digest("hex");
 
-  // await user.refreshTokens.push({ token: hashedToken });
   user.refreshTokens.push({ token: hashedToken });
   await user.save({ validateBeforeSave: false });
 
   res.cookie("accessToken", accessToken, {
     httpOnly: true,
     maxAge: 60 * 60 * 1000, // 15 minutes,
-    // expires: new Date(Date.now() + 15 * 60 * 1000), // 15 minutes
-    secure: process.env.NODE_ENV === "production" ? true : false,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
   });
 
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production" ? true : false,
+    secure: process.env.NODE_ENV === "production",
     // path: "/api/v1/users/update-refreshToken",
     path: "/",
     maxAge: 30 * 24 * 60 * 60 * 1000,
+    sameSite: "strict",
   });
 
   res.status(statusCode).json({
@@ -70,7 +71,31 @@ exports.register = catchAsyncError(async (req, res, next) => {
     role: req.body.role,
   });
 
-  await sendUserToken(res, user, 201);
+  const token = user.createEmailVerificationToken();
+  await user.save({ validateBeforeSave: false });
+
+  const url = `${req.protocol}://${req.get("host")}/api/v1/auth/verify-email/${token}`;
+
+  try {
+    await new Email(user, url).sendEmailVerification();
+  } catch (err) {
+    console.log(err);
+    user.emailVerificationToken = undefined;
+    user.emailVerificationTokenExpiresIn = undefined;
+    await user.save({ validateBeforeSave: false });
+
+    return next(
+      new AppError(
+        "Could not send Verification email. Please try again later",
+        500,
+      ),
+    );
+  }
+
+  res.status(201).json({
+    status: "success",
+    message: "Please check your email to verify your account",
+  });
 });
 
 exports.login = catchAsyncError(async (req, res, next) => {
@@ -86,6 +111,9 @@ exports.login = catchAsyncError(async (req, res, next) => {
 
   if (!correctPassword)
     return next(new AppError("The password is incorrect!", 400));
+
+  if (!user.emailVerified)
+    return next(new AppError("Please Verify your email address first", 400));
 
   await sendUserToken(res, user, 200);
 });
@@ -174,6 +202,7 @@ exports.protectResources = catchAsyncError(async (req, res, next) => {
 
     req.user = currentUser;
     res.locals.user = currentUser;
+    res.locals.currentPath = req.originalUrl;
 
     return next();
   } catch (err) {
@@ -216,6 +245,7 @@ exports.protectResources = catchAsyncError(async (req, res, next) => {
         await sendProtectToken(res, user);
 
         res.locals.user = user;
+        res.locals.currentPath = req.originalUrl;
         req.user = user;
 
         return next();
@@ -270,6 +300,7 @@ exports.isUserLoggedIn = catchAsyncError(async (req, res, next) => {
             process.env.REFRESH_TOKEN_SECRET,
           );
           const user = await UserModel.findById(decodedRefreshToken.id);
+          if (!user) return next(new AppError("This user does not exist", 401));
 
           const hashedToken = crypto
             .createHash("sha256")
@@ -280,9 +311,10 @@ exports.isUserLoggedIn = catchAsyncError(async (req, res, next) => {
             (rt) => rt.token === hashedToken,
           );
 
-          if (!user || userRefreshToken.length !== 1) {
-            return next(new AppError("There is no user", 401));
-            // return res.redirect("/login");
+          if (userRefreshToken.length !== 1) {
+            console.log(hashedToken);
+            // return next(new AppError("There is no user with this tken", 401));
+            return res.redirect("/login");
           }
           user.refreshTokens = user.refreshTokens.filter(
             (rt) => rt.token !== hashedToken,
@@ -447,3 +479,30 @@ exports.protectAgentResource = catchAsyncError(async (req, res, next) => {
 
   next();
 });
+
+exports.verifyEmail = async (req, res, next) => {
+  const hashedToken = crypto
+    .createHash("sha256")
+    .update(req.params.token)
+    .digest("hex");
+
+  const user = await UserModel.findOne({
+    emailVerificationToken: hashedToken,
+    emailVerificationTokenExpiresIn: { $gt: Date.now() },
+  });
+
+  if (!user) return next(new AppError("Invalid or expired token", 400));
+
+  user.emailVerified = true;
+  user.emailVerificationToken = undefined;
+  user.emailVerificationTokenExpiresIn = undefined;
+  await user.save({ validateBeforeSave: false });
+
+  const url = `${req.protocol}://${req.get("host")}/account/dashboard`;
+
+  await new Email(user, url).sendWelcome();
+
+  await sendProtectToken(res, user);
+
+  return res.redirect(302, "/account/dashboard");
+};

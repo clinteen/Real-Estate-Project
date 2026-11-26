@@ -31,16 +31,17 @@ exports.sendProtectToken = async (res, user) => {
   res.cookie("accessToken", accessToken, {
     httpOnly: true,
     maxAge: 60 * 60 * 1000, // 15 minutes,
-    // expires: new Date(Date.now() + 15 * 60 * 1000), // 15 minutes
-    secure: process.env.NODE_ENV === "production" ? true : false,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
   });
 
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production" ? true : false,
+    secure: process.env.NODE_ENV === "production",
     // path: "/api/v1/users/update-refreshToken",
     path: "/",
     maxAge: 30 * 24 * 60 * 60 * 1000,
+    sameSite: "strict",
   });
 };
 

@@ -25,13 +25,13 @@ block nav_content
             -const active = agent.properties.filter(el => el.status !== 'Rented');
 
             -const total = '<svg xmlns="http://www.w3.org/2000/svg" height="3rem" viewBox="0 -960 960 960" width="3rem" fill="#686363"><path d="M160-120v-375l-72 55-48-64 120-92v-124h80v63l240-183 440 336-48 63-72-54v375H160Zm80-80h200v-160h80v160h200v-356L480-739 240-556v356Zm-80-560q0-50 35-85t85-35q17 0 28.5-11.5T320-920h80q0 50-35 85t-85 35q-17 0-28.5 11.5T240-760h-80Zm80 560h480-480Z"/></svg>'
-            -const aListing = '<svg xmlns="http://www.w3.org/2000/svg" height="3rem" viewBox="0 -960 960 960" width="3rem" fill="#16d116"><path d="M320-414v-306h120v306l-60-56-60 56Zm200 60v-526h120v406L520-354ZM120-216v-344h120v224L120-216Zm0 98 258-258 142 122 224-224h-64v-80h200v200h-80v-64L524-146 382-268 232-118H120Z"/></svg>'
-            -const soldProp = ''
+            -const soldProp = '<svg xmlns="http://www.w3.org/2000/svg" height="3rem" viewBox="0 -960 960 960" width="3rem" fill="#16d116"><path d="M320-414v-306h120v306l-60-56-60 56Zm200 60v-526h120v406L520-354ZM120-216v-344h120v224L120-216Zm0 98 258-258 142 122 224-224h-64v-80h200v200h-80v-64L524-146 382-268 232-118H120Z"/></svg>'
+            -const aListing = ''
             -const newMessage = '<svg xmlns="http://www.w3.org/2000/svg" height="3rem" viewBox="0 -960 960 960" width="3rem" fill="#7e7ef5"><path d="M0-240v-63q0-43 44-70t116-27q13 0 25 .5t23 2.5q-14 21-21 44t-7 48v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-26-6.5-49T754-397q11-2 22.5-2.5t23.5-.5q72 0 116 26.5t44 70.5v63H780Zm-455-80h311q-10-20-55.5-35T480-370q-55 0-100.5 15T325-320ZM160-440q-33 0-56.5-23.5T80-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T160-440Zm640 0q-33 0-56.5-23.5T720-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T800-440Zm-320-40q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm0-80q17 0 28.5-11.5T520-600q0-17-11.5-28.5T480-640q-17 0-28.5 11.5T440-600q0 17 11.5 28.5T480-560Zm1 240Zm-1-280Z"/></svg>'
 
             +cardStats(total, 'Total Properties', agent.properties.length, '+2 this month')
             +cardStats(aListing, 'Active Listings', active.length, '2 pending sale')
-            +cardStats('#', 'Sold', sold.length, `+${sold.length} this month`)
+            +cardStats(soldProp, 'Sold', sold.length, `+${sold.length} this month`)
             +cardStats(newMessage, 'New Inquiries', inquiries.length, `${unread.length} pending inquiries`)
 
         section(class='space-y-3') 
@@ -44,7 +44,7 @@ block nav_content
                     for item in agent.properties.slice(-3) 
                         a(href=`/properties/${item.slug}` class='flex gap-2 items-center border border-gray-400 rounded-lg p-1')
                             div(class='bg-blue-500 rounded-sm w-20 h-15 gap-1') 
-                                img(src="", alt="")
+                                img(src=item.imageCover, class='w-full h-full rounded-sm')
                             div(class='flex w-full gap-5 max-[500px]:flex-col max-[500px]:gap-2')     
                                 h1(class='font-medium flex-1 text-[1.1rem] max-[500px]:line-clamp-1')= item.title 
                                 div(class='flex-1 grid grid-cols-4 items-center')
@@ -88,7 +88,7 @@ block nav_content
                                     div(class='min-h-10 min-w-10 bg-blue-600 rounded-[50%] self-center')
                                         img(src="", alt="")
                                     div(class='flex flex-col w-26.25')
-                                        h1(class='font-medium text-[0.9rem] max-[769px]:max-w-full max-[769px]:line-clamp-1')= item.user.name 
+                                        h1(class='font-medium line-clamp-1 text-[0.9rem] max-[769px]:max-w-full max-[769px]:line-clamp-1')= item.user.name 
                                         span(class='text-[0.7rem] max-[769px]:max-w-full max-[769px]:line-clamp-1')= item.user.email
 
                                 p(class='self-center min-[500px]:line-clamp-1 text-[0.9rem] min-[500px]:max-w-40')= item.message 

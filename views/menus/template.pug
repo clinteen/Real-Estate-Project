@@ -1,19 +1,22 @@
 extends base 
 
-mixin sideNav(text, link, icon)
+mixin sideNav_1(text, link, icon)
     a(href=`${link}` class='flex gap-3 py-2 rounded-sm items-center') 
         span(class='text-black')!= icon
-        p(class=' font-medium text-[0.9rem]')= text
+        p(class=' font-medium text-[0.9rem]')=text 
+        
 
 block content
 
-    header(class='px-17 py-3 w-screen fixed bg-white z-102 shadow-lg max-[1100px]:px-[4%]') 
+    header(class='px-17 py-1 w-screen fixed bg-white z-102 shadow-lg max-[1100px]:px-[4%]') 
         nav(class='flex justify-between')
 
-            a(href='/')
-                p(class='font-bold text-2xl') Home
+            a(href='/' class='flex items-center')
+                div(class='w-11 h-11') 
+                    img(src="/img/web_imgs/img_icon.png", class='w-full h-full')
+                p(class='font-bold text-2xl') Houses.com
 
-            ul(class='flex gap-10 max-[1024px]:hidden')
+            ul(class='flex gap-10 items-center max-[1024px]:hidden')
                 a(href="/services") 
                     li(class='font-medium') Services 
                 a(href="/about")
@@ -27,7 +30,7 @@ block content
                 if user 
                         a(href='/account/dashboard' class='flex gap-1 items-center')
                             div 
-                                img(src=`/img/users/${user.photo}`, alt="" class='w-8 h-8 rounded-[50%]')
+                                img(src=user.photo, alt="" class='w-8 h-8 rounded-[50%]')
                             p(class='text-[0.8rem] hover:cursor-pointer')= user.name.split(' ')[0]
                         //- a(href="/logout")
                         //-     button(class='hover:cursor-pointer') Log Out
@@ -69,17 +72,17 @@ block content
                         -const agentInquire = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000"><path d="M0-240v-63q0-43 44-70t116-27q13 0 25 .5t23 2.5q-14 21-21 44t-7 48v65H0Zm240 0v-65q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v65H240Zm540 0v-65q0-26-6.5-49T754-397q11-2 22.5-2.5t23.5-.5q72 0 116 26.5t44 70.5v63H780Zm-455-80h311q-10-20-55.5-35T480-370q-55 0-100.5 15T325-320ZM160-440q-33 0-56.5-23.5T80-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T160-440Zm640 0q-33 0-56.5-23.5T720-520q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T800-440Zm-320-40q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm0-80q17 0 28.5-11.5T520-600q0-17-11.5-28.5T480-640q-17 0-28.5 11.5T440-600q0 17 11.5 28.5T480-560Zm1 240Zm-1-280Z"/></svg>'
 
 
-                        +sideNav('Dashboard', '/account/dashboard', overview)
-                        +sideNav('Saved properties', '/account/favourites', fave)
-                        +sideNav('Recommended For You', '/account/recommended-for-you', rec)
-                        +sideNav('View Scheduled Tours', '/account/inquiries', inquire)
-                        +sideNav('Account Settings', '/account/account-settings', settings)
+                        +sideNav_1('Dashboard', '/account/dashboard', overview)
+                        +sideNav_1('Saved properties', '/account/favourites', fave)
+                        +sideNav_1('Recommended For You', '/account/recommended-for-you', rec)
+                        +sideNav_1('View Scheduled Tours', '/account/inquiries', inquire)
+                        +sideNav_1('Account Settings', '/account/account-settings', settings)
 
                         if agent 
 
-                            +sideNav('Agent Dashboard', '/account/agents/agent-dashboard', agentDash)
-                            +sideNav('My Listings', '/account/agents/view-all-listings', listings)
-                            +sideNav('Scheduled Tours', '/account/agents/agent-inquiries', agentInquire)
+                            +sideNav_1('Agent Dashboard', '/account/agents/agent-dashboard', agentDash)
+                            +sideNav_1('My Listings', '/account/agents/view-all-listings', listings)
+                            +sideNav_1('Scheduled Tours', '/account/agents/agent-inquiries', agentInquire)
 
                     a(href='/logout' class='block py-2 text-[1rem] font-medium text-red-600') Sign Out
     
@@ -89,15 +92,23 @@ block content
     footer(class='bg-[#040125] text-white px-[5%] py-5 max-[1024px]:px-[3%]')
         div(class='grid grid-cols-3 gap-10 py-10 border-b border-gray-700 max-[1024px]:grid-cols-1 max-[1024px]:pb-5 max-[1024px]:pt-0')
             section(class='space-y-3') 
-                div(class='flex gap-2') 
-                    img(src="", alt="")
+                div(class='flex items-center')
+                    div(class='w-15 h-15') 
+                        img(src="/img/web_imgs/img_icon.png", class='w-full h-full')
                     h1(class='text-3xl font-bold') Houses.com
 
                 p Your trusted partner in finding luxury homes that match your lifestyle. Discover verified properties and connect with professional agents today.
                 div(class='flex gap-5') 
-                    each icon in ['f', 'tw', 'ig', 'in']
-                        a(class='w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 text-white')
-                            span(class='text-sm font-bold')=icon
+                    
+                    -const ig = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="M12 0C8.74 0 8.333.015 7.053.072C5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053C.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913a5.885 5.885 0 0 0 1.384 2.126A5.868 5.868 0 0 0 4.14 23.37c.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558a5.898 5.898 0 0 0 2.126-1.384a5.86 5.86 0 0 0 1.384-2.126c.296-.765.499-1.636.558-2.913c.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913a5.89 5.89 0 0 0-1.384-2.126A5.847 5.847 0 0 0 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071c1.17.055 1.805.249 2.227.415c.562.217.96.477 1.382.896c.419.42.679.819.896 1.381c.164.422.36 1.057.413 2.227c.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.81 3.81 0 0 1-.899 1.382a3.744 3.744 0 0 1-1.38.896c-.42.164-1.065.36-2.235.413c-1.274.057-1.649.07-4.859.07c-3.211 0-3.586-.015-4.859-.074c-1.171-.061-1.816-.256-2.236-.421a3.716 3.716 0 0 1-1.379-.899a3.644 3.644 0 0 1-.9-1.38c-.165-.42-.359-1.065-.42-2.235c-.045-1.26-.061-1.649-.061-4.844c0-3.196.016-3.586.061-4.861c.061-1.17.255-1.814.42-2.234c.21-.57.479-.96.9-1.381c.419-.419.81-.689 1.379-.898c.42-.166 1.051-.361 2.221-.421c1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 1 0 0 12.324a6.162 6.162 0 1 0 0-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4s4 1.79 4 4s-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 0 1-2.88 0a1.44 1.44 0 0 1 2.88 0z"/></svg>'
+                    -const linkedin = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="#fff" d="M17.04 17.043h-2.962v-4.64c0-1.107-.023-2.531-1.544-2.531c-1.544 0-1.78 1.204-1.78 2.449v4.722H7.793V7.5h2.844v1.3h.039c.397-.75 1.364-1.54 2.808-1.54c3.001 0 3.556 1.974 3.556 4.545v5.238ZM4.447 6.194c-.954 0-1.72-.771-1.72-1.72s.767-1.72 1.72-1.72a1.72 1.72 0 0 1 0 3.44Zm1.484 10.85h-2.97V7.5h2.97v9.543ZM18.521 0H1.476C.66 0 0 .645 0 1.44v17.12C0 19.355.66 20 1.476 20h17.042c.815 0 1.482-.644 1.482-1.44V1.44C20 .646 19.333 0 18.518 0h.003Z"/></svg>'
+                    -const x = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584l-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>'
+                    -const f = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 224 432"><path fill="#fff" d="M145 429H66V235H0v-76h66v-56q0-48 27-74t72-26q36 0 59 3v67l-41 1q-22 0-30 9t-8 27v49h76l-10 76h-66v194z"/></svg>'
+
+
+                    each icon in [ig, linkedin, x, f]
+                        a(href='/' class='w-10 h-10 border border-gray-700 rounded-full transition-colors duration-300 hover:bg-blue-600 text-white')
+                            span(class='text-white w-full h-full flex items-center justify-center hover:cursor-pointer')!=icon
             
             section(class='flex justify-between max-[1024px]:flex-col max-[1024px]:gap-5')
                 div(class='flex flex-col gap-2')
@@ -127,7 +138,9 @@ block content
                     button(class='p-2 font-medium text-[0.9rem] rounded-sm bg-blue-600 hover:cursor-pointer') Subscribe
 
         div(class='flex justify-between pt-5 max-[1024px]:flex-col-reverse max-[1024px]:gap-2') 
-            p(class='text-gray-300 max-[1024px]:text-sm max-[1024px]:text-center') 2026 Houses.com. All rights reserved. Fyne Clinton
+            div(class='flex flex-col')       
+                p(class='text-gray-300 max-[1024px]:text-sm max-[1024px]:text-center') 2026 Houses.com. All rights reserved. 
+                span(class='text-gray-300 self-center') Fyne Clinton
             
             div(class='flex gap-15 max-[1024px]:gap-5 max-[1024px]:justify-center')
                 a(href="") Privacy Policy 

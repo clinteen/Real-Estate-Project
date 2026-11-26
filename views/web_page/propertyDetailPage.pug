@@ -6,14 +6,14 @@ block append head
 block webpage
 
     main(class='bg-blue-50 p-10 space-y-5 pt-18 max-[1024px]:px-[2.5%]')
-        section(class='bg-white rounded-sm shadow-lg grid grid-cols-5 gap-2 max-[500px]:gap-0.5') 
-            for photo, i in property.images
-                div(class='relative first-of-type:col-span-3 first-of-type:row-span-3 nth-[2]:col-span-2 nth-[n+7]:hidden') 
-                    img(id=`img-${i}` class='property_imgs rounded-sm hover:cursor-pointer h-full' src=`/img/properties/${photo}`, alt=`Property-${i+1}`)
+        section(class='bg-white rounded-sm shadow-lg grid grid-cols-5 gap-2 auto-rows-50 max-[500px]:gap-0.5 max-[500px]:grid-cols-4') 
+            for photo, i in propertyImgs
+                div(class='w-full h-full relative first-of-type:col-span-3 first-of-type:row-span-3 nth-[2]:col-span-2 nth-[n+7]:hidden max-[500px]:first-of-type:col-span-full max-[500px]:nth-[n+3]:col-span-2 max-[500px]:nth-[2]:col-span-full') 
+                    img(id=`img-${i}` class='w-full object-cover property_imgs rounded-sm hover:cursor-pointer h-full' src=photo, alt=`Property-${i+1}`)
 
-                    if i === 5 && property.images.length > 6 
+                    if i === 5 && propertyImgs.length > 6 
                         div(class='absolute inset-0 bg-[#0000009d] flex justify-center items-center pointer-events-none')
-                            span(class='text-2xl font-medium text-white') +#{property.images.length - 6}
+                            span(class='text-2xl font-medium text-white') +#{propertyImgs.length - 6}
 
         aside(class='grid grid-cols-[65%_33.5%] gap-5 relative min-h-max max-[1024px]:grid-cols-1')
 
@@ -24,7 +24,7 @@ block webpage
                     p= property.address
                     div(class='flex gap-1 items-end')
                         h2(class='font-medium text-2xl') Price: #{formatPrice(property.price)}
-                        h2 / #{property.paymentDuration}
+                        h2(class='font-medium') / #{property.paymentDuration}
                     span= property.ListingType
                 
                 section(class='col-start-1 space-y-1 bg-white rounded-lg shadow-lg p-4') 
@@ -34,25 +34,47 @@ block webpage
                 section(class='col-start-1 space-y-3 bg-white rounded-lg shadow-lg p-4')
                     h2(class='font-medium text-2xl') Property Features & Amenities
                     div(class='flex flex-col gap-2')
-                        for feature in property.amenities 
-                            span= feature
+                        
+                        for feature in property.amenities
+                            div(class='flex gap-2')
+                                div
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#0aca0a")
+                                        path(d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z") 
+                                span= feature
 
                 section(class='col-start-1 space-y-3 bg-white rounded-lg shadow-lg p-4') 
                     h2(class='font-medium text-2xl') Property Details 
                     div(class='flex gap-3 flex-wrap') 
                     
-                        div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center') 
+                        div(class='flex-1 bg-blue-50 flex flex-col items-center px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center') 
+                            div 
+                                svg(xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#000")
+                                    path(d="M80-200v-240q0-27 11-49t29-39v-112q0-50 35-85t85-35h160q23 0 43 8.5t37 23.5q17-15 37-23.5t43-8.5h160q50 0 85 35t35 85v112q18 17 29 39t11 49v240h-80v-80H160v80H80Zm440-360h240v-80q0-17-11.5-28.5T720-680H560q-17 0-28.5 11.5T520-640v80Zm-320 0h240v-80q0-17-11.5-28.5T400-680H240q-17 0-28.5 11.5T200-640v80Zm-40 200h640v-80q0-17-11.5-28.5T760-480H200q-17 0-28.5 11.5T160-440v80Zm640 0H160h640Z")
                             span(class='font-medium') #{property.bedrooms} Bedrooms
-                            span(class='text-[0.8rem]') Bedrooms 
-                        div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center')  
+        
+                        div(class='flex-1 bg-blue-50 flex items-center flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center')  
+                            div
+                                svg(xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bath preview-icon")
+                                    path(d="M10 4 8 6")
+                                    path(d="M17 19v2")
+                                    path(d="M2 12h20")
+                                    path(d="M7 19v2")
+                                    path(d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5")
                             span(class='font-medium') #{property.bathrooms} Bathrooms
-                            span(class='text-[0.8rem]') Bathrooms 
-                        div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center')  
-                            span(class='font-medium') #{property.yearBuilt} 
+                            
+                        div(class='flex-1 bg-blue-50 items-center flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center')  
+                            div 
+                                svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                    path(d="M160-120v-375l-72 55-48-64 120-92v-124h80v63l240-183 440 336-48 63-72-54v375H160Zm80-80h200v-160h80v160h200v-356L480-739 240-556v356Zm-80-560q0-50 35-85t85-35q17 0 28.5-11.5T320-920h80q0 50-35 85t-85 35q-17 0-28.5 11.5T240-760h-80Zm80 560h480-480Z")
+
                             span(class='text-[0.8rem]') Year Built 
-                        div(class='bg-blue-50 flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center')  
+                            span(class='font-medium') #{property.yearBuilt} 
+                        div(class='flex-1 bg-blue-50 items-center flex flex-col px-10 py-2 rounded-sm shadow-sm  max-[500px]:px-5 max-[500px]:min-w-[48%] max-[500px]:items-center')  
+                            svg(xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#000")
+                                path(d="M120-120v-240h80v104l124-124 56 56-124 124h104v80H120Zm480 0v-80h104L580-324l56-56 124 124v-104h80v240H600ZM324-580 200-704v104h-80v-240h240v80H256l124 124-56 56Zm312 0-56-56 124-124H600v-80h240v240h-80v-104L636-580Z")
+
                             span(class='font-medium') #{property.squareFoot} sq ft
-                            span(class='text-[0.8rem]') Square Foot
+                            
 
                 section(class='col-start-1 space-y-2 bg-white rounded-lg shadow-lg p-4') 
                     h2(class='font-medium text-2xl') Maps and Location 
@@ -64,7 +86,7 @@ block webpage
             section(class='max-h-fit bg-white p-4 shadow-lg space-y-2 rounded-lg sticky top-[10%] row-start-1 col-start-2 max-[1024px]:row-start-2 max-[1024px]:col-start-1 max-[1024px]:relative max-[1024px]:top-0') 
                 div(class='flex gap-3') 
                     div(class='bg-blue-50 w-17 h-17 rounded-[50%]') 
-                        img(src="", alt="")
+                        img(src=property.agent.user.photo, alt="")
 
                     div(class='flex flex-col') 
                         h1(class='font-medium text-[1.2rem]') #{property.agent.user.name}
@@ -86,8 +108,26 @@ block webpage
                         button(id='submit_inquiry_btn' data-property-id=`${property._id}` data-agent-id=`${property.agent._id}`  class='h-12 rounded-sm bg-blue-600 text-[1.1rem] text-white flex justify-center items-center font-medium py-2 hover:cursor-pointer') Schedule Tour
 
                     div(class='bg-gray-100 p-2 flex flex-col gap-2 rounded-lg') 
-                        span #{property.agent.phoneNo} Available Mon-Sat, 9am-6pm
-                        span #{property.agent.user.email}
+                        div(class='flex justify-between')
+                            div(class='flex gap-1')
+                                div 
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                        path(d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z")
+
+                                span #{property.agent.phoneNo} 
+                                
+                            div(class='flex gap-1') 
+                                div 
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="23px" viewBox="0 -960 960 960" width="23px" fill="#000")
+                                        path(d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z")
+
+                                span Available Mon-Sat, 9am-6pm
+                        div(class='flex gap-1')
+                            div 
+                                svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                    path(d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z")
+
+                            span #{property.agent.user.email}
 
                     div 
                         span(class='text-[0.8rem]') By Contacting, You agree to our 
@@ -98,22 +138,63 @@ block webpage
             h2(class='font-medium text-2xl') Related Properties
 
             aside(class='grid grid-cols-3 gap-4 max-[769px]:grid-cols-2 max-[500px]:grid-cols-1') 
-                for item in relatedProperties
-                    div(class='flex flex-col gap-2 p-3.5 rounded-lg shadow-lg bg-white') 
-                        div(class='h-50 rounded-sm bg-gray-300') 
-                            img(src="", alt="")
-
-                        div(class='flex flex-col gap-1')
-                            h1(class='text-2xl font-bold')= item.title
-                            p(class='font-medium text-[1.3rem]')= formatPrice(item.price)
+                each property in relatedProperties 
+                    div(class='rounded-xl shadow-[0_0_10px_1px_rgba(0,0,0,0.25)] max-[1024px]:min-w-83.75 max-[1024px]:max-w-full max-[1024px]:shadow-xl')
+                        div(class='relative mx-2 mt-2 h-60 px-2 pt-2.5 bg-gray-400 rounded-lg')
+                            div(class='flex w-full absolute top-2 left-0 px-[2.5%] justify-between')
+                                span(class='px-2 py-1 rounded-2xl bg-white font-medium text-[0.8rem]')= property.ListingType
+                                span( class='hover:cursor-pointer')
+                                    svg(class='like_btns' data-property-id=property._id xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#fff")
+                                        if user
+                                            path(class=`liked ${favourites.includes(property._id) ? "" : "hidden"}` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
+                                        else
+                                            path(class=`liked hidden` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
+                                        path(d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z")
+                            img(src=property.imageCover)
                         
-                        div(class='flex justify-between')
-                            span bed: #{item.bedrooms}
-                            span bath: #{item.bathrooms}
-                            span address: #{item.address}
+                        div(class='mt-2.5 ml-4 flex flex-col')
+                            div(class='flex gap-2 items-end')
+                                h1(class='text-[1.6rem] font-medium')= formatPrice(property.price)
+                                span(class='font-medium') / 
+                                span(class='font-medium text-[0.9rem]')= property.paymentDuration    
+                            p(class='text-[1.2rem] line-clamp-1 font-bold')= property.title 
+                            div(class='flex items-center justify-start')
+                                div(class='translate-x-[-15%]') 
+                                    svg(xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin preview-icon")
+                                        path(d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0")
+                                        circle(cx="12" cy="10" r="3")
+                
+                                span(class=' text-[0.8rem] font-medium') #{property.address}, #{property.city}, #{property.state}
 
-                        a(href=`/properties/${item.slug}` class='w-fit self-end')
-                            button(class='px-3 py-1 rounded-sm text-white bg-blue-600 hover:cursor-pointer') View Details 
+                        div(class='flex gap-5 items-end px-4 text-[0.9rem] mt-3')
+                            div(class='flex gap-1 items-end') 
+                                div 
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                        path(d="M120-120v-560h160v-160h400v320h160v400H520v-160h-80v160H120Zm80-80h80v-80h-80v80Zm0-160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm160 160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm160 320h80v-80h-80v80Zm0-160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm160 480h80v-80h-80v80Zm0-160h80v-80h-80v80Z")
+
+                                span(class='text-[0.8rem] font-medium')= property.propertyType
+
+                            div(class='flex gap-1 items-end')
+                                div
+                                    svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bath preview-icon")
+                                        path(d="M10 4 8 6")
+                                        path(d="M17 19v2")
+                                        path(d="M2 12h20")
+                                        path(d="M7 19v2")
+                                        path(d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5")
+
+                                span(class='font-medium ') #{property.bathrooms}
+                            div(class='flex gap-1 items-end')
+                                div 
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                        path(d="M80-200v-240q0-27 11-49t29-39v-112q0-50 35-85t85-35h160q23 0 43 8.5t37 23.5q17-15 37-23.5t43-8.5h160q50 0 85 35t35 85v112q18 17 29 39t11 49v240h-80v-80H160v80H80Zm440-360h240v-80q0-17-11.5-28.5T720-680H560q-17 0-28.5 11.5T520-640v80Zm-320 0h240v-80q0-17-11.5-28.5T400-680H240q-17 0-28.5 11.5T200-640v80Zm-40 200h640v-80q0-17-11.5-28.5T760-480H200q-17 0-28.5 11.5T160-440v80Zm640 0H160h640Z")
+                                span(class='font-medium') #{property.bedrooms} 
+
+                        div(class='flex justify-between mx-4 my-3 items-end') 
+                            span(class='font-medium text-[0.8rem] text-gray-400')= property.agent.agencyName
+
+                            a(href=`/properties/${property.slug}` class='block w-fit')
+                                button(class='px-2 py-1 text-[0.9rem] text-white bg-blue-600 rounded-sm hover:cursor-pointer') View Details
  
             
             a(href="" class='block ml-auto w-fit') 

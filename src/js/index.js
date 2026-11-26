@@ -1,5 +1,5 @@
 import api from "./utils/api";
-import { login } from "./modules/signup";
+import { login, signUp } from "./modules/signup";
 import { createListing } from "./modules/listings";
 import { showDropdown, removeDropdown, addValue } from "./modules/showDropdown";
 import { searchProperty } from "./modules/searchProperty";
@@ -13,10 +13,12 @@ const publicPages = ["/login", "/sign-up"];
 
 const body = document.querySelector("body");
 const loginForm = document.getElementById("loginForm");
+const signUpForm = document.querySelector("#signUpForm");
 const accountBtn = document.querySelector(".account_btn");
 const create_listing_form = document.querySelector("#create_listing_form");
 const propertyType_btn = document.querySelector("#propertyType_btn");
 const listingType_btn = document.querySelector("#listingType_btn");
+const location_btn = document.querySelector("#location_btn");
 const bedrooms_btn = document.querySelector("#bedrooms_btn");
 const bathrooms_btn = document.querySelector("#bathrooms_btn");
 const min_price_btn = document.querySelector("#min_price_btn");
@@ -47,6 +49,7 @@ const menu_content = document.querySelector("#menu_content");
 const close_menu_content = document.querySelector("#close_menu_content");
 const hamburger_menu = document.querySelector("#hamburger_menu");
 const inquiries = document.querySelectorAll(".inquiries");
+const clear_btn = document.querySelector("#clear_btn");
 
 const prop_value = document.querySelector("#prop_value");
 const list_value = document.querySelector("#list_value");
@@ -68,6 +71,7 @@ const close_btn = document.querySelector("#close_btn");
 const prev_btn = document.querySelector("#prev_btn");
 const next_btn = document.querySelector("#next_btn");
 const img_bg = document.querySelector("#img_bg");
+const accountNavLinks = document.querySelectorAll(".accountNavLinks");
 
 const submit_inquiry_btn = document.querySelector("#submit_inquiry_btn");
 
@@ -93,9 +97,47 @@ if (loginForm) {
 
     const res = await login(email, password);
 
-    if (res === "Failed") {
+    if (res === "Failed" || res === "success") {
       login_btn.textContent = "Log In";
       login_btn.classList.remove(
+        "pointer-events-none",
+        "opacity-50",
+        "cursor-not-allowed",
+      );
+    }
+  });
+}
+
+if (signUpForm) {
+  signUpForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const signUpBtn = signUpForm.querySelector("button");
+
+    signUpBtn.textContent = "Signing In...";
+    signUpBtn.classList.add(
+      "pointer-events-none",
+      "opacity-50",
+      "cursor-not-allowed",
+    );
+
+    const name = document.querySelector("#name").value;
+    const email = document.querySelector("#email").value;
+    const password = document.querySelector("#password").value;
+    const confirmPassword = document.querySelector("#confirmPassword").value;
+
+    const data = { name, email, password, confirmPassword };
+
+    const res = await signUp(data);
+
+    if (
+      res === "Failed" ||
+      res === "success" ||
+      res === "error" ||
+      res === "Error"
+    ) {
+      signUpBtn.textContent = "Sign Up!";
+      signUpBtn.classList.remove(
         "pointer-events-none",
         "opacity-50",
         "cursor-not-allowed",
@@ -199,26 +241,54 @@ if (create_listing_form) {
 if (propertyType_btn) {
   propertyType_btn.addEventListener("click", () => {
     showDropdown(pType_dropdown);
+
+    const svg = propertyType_btn.querySelector(".svgs");
+
+    svg.classList.toggle("rotate-180");
   });
 
   listingType_btn.addEventListener("click", () => {
     showDropdown(lType_dropdown);
+
+    const svg = listingType_btn.querySelector(".svgs");
+
+    svg.classList.toggle("rotate-180");
+  });
+
+  location_btn.addEventListener("click", () => {
+    removeDropdown();
   });
 
   bedrooms_btn.addEventListener("click", () => {
     showDropdown(beds_dropdown);
+
+    const svg = bedrooms_btn.querySelector(".svgs");
+
+    svg.classList.toggle("rotate-180");
   });
 
   bathrooms_btn.addEventListener("click", () => {
     showDropdown(baths_dropdown);
+
+    const svg = bathrooms_btn.querySelector(".svgs");
+
+    svg.classList.toggle("rotate-180");
   });
 
   min_price_btn.addEventListener("click", () => {
     showDropdown(min_dropdown);
+
+    const svg = min_price_btn.querySelector(".svgs");
+
+    svg.classList.toggle("rotate-180");
   });
 
   max_price_btn.addEventListener("click", () => {
     showDropdown(max_dropdown);
+
+    const svg = max_price_btn.querySelector(".svgs");
+
+    svg.classList.toggle("rotate-180");
   });
 
   prop_items.forEach((el) => {
@@ -246,13 +316,17 @@ if (propertyType_btn) {
   });
 
   min_price_items.forEach((el) => {
-    el.addEventListener("click", () => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+
       addValue(el, min_price_value, min_dropdown);
     });
   });
 
   max_price_items.forEach((el) => {
-    el.addEventListener("click", () => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+
       addValue(el, max_price_value, max_dropdown);
     });
   });
@@ -333,6 +407,13 @@ if (property_imgs.length > 0) {
 
   prev_btn.addEventListener("click", () => {
     img_count = galleryOptions("prev", img_count, gallery_img);
+  });
+
+  gallery_container.addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) {
+      gallery_container.classList.remove("flex");
+      gallery_container.classList.add("hidden");
+    }
   });
 }
 
@@ -496,8 +577,10 @@ if (filter_btn) {
 }
 
 if (hamburger_menu) {
+  console.log("hamburger menu");
   hamburger_menu.addEventListener("click", () => {
     menu_content.classList.remove("translate-x-full");
+    console.log("menu content clicked");
   });
 
   close_menu_content.addEventListener("click", () => {
@@ -505,7 +588,7 @@ if (hamburger_menu) {
   });
 }
 
-if (inquiries.length > 1) {
+if (inquiries.length > 0) {
   inquiries.forEach((el) => {
     el.addEventListener("click", () => {
       const text_name = el.querySelector(".text_name");
@@ -520,5 +603,28 @@ if (inquiries.length > 1) {
       text_email.classList.toggle("line-clamp-1");
       text_message.classList.toggle("justify-self-center");
     });
+  });
+}
+
+if (accountNavLinks.length > 0) {
+  accountNavLinks.forEach((el) => {
+    el.addEventListener("click", () => {
+      for (let i = 0; i < accountNavLinks.length; i++) {
+        accountNavLinks[i].classList.remove("bg-indigo-400");
+      }
+
+      el.classList.add("bg-indigo-400");
+    });
+  });
+}
+
+if (clear_btn) {
+  clear_btn.addEventListener("click", () => {
+    prop_value.innerHTML = "Any";
+    list_value.innerHTML = "Any";
+    bed_value.innerHTML = "Any";
+    bath_value.innerHTML = "Any";
+    min_price_value.innerHTML = "Min Price";
+    max_price_value.innerHTML = "Max Price";
   });
 }

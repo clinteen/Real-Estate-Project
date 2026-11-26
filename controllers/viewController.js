@@ -1,3 +1,5 @@
+const cloudinary = require("cloudinary").v2;
+
 const PropertyModel = require("../models/propertyModel");
 const AgentModel = require("../models/agentModel");
 const UserModel = require("../models/userModel");
@@ -13,7 +15,7 @@ exports.homePage = async (req, res, next) => {
     PropertyModel.find({ featured: true }),
   ).paginate(9);
 
-  const properties = await features.Model;
+  const properties = await features.Model.populate("agent");
   const favourites = req.user?.favourites;
 
   res.status(200).render("web_page/homePage", {
@@ -27,6 +29,13 @@ exports.propertyDetailPage = async (req, res, next) => {
   const property = await PropertyModel.findOne({
     slug: req.params.propertySlug,
   });
+
+  const propertiesPath = await cloudinary.search
+    .expression(`folder:interior`)
+    .max_results(100)
+    .execute();
+
+  const propertyImgs = propertiesPath.resources.map((res) => res.secure_url);
 
   if (!property)
     return next(
@@ -52,13 +61,16 @@ exports.propertyDetailPage = async (req, res, next) => {
   //   ],
   // });
 
-  const properties = await features.Model;
+  const properties = await features.Model.populate("agent");
   // console.log(property);
+  const favourites = req.user?.favourites;
 
   res.status(200).render("web_page/propertyDetailPage", {
     title: `${property.title}`,
     property,
     relatedProperties: properties,
+    favourites,
+    propertyImgs,
   });
 };
 
@@ -86,10 +98,12 @@ exports.recommendedForUsers = async (req, res) => {
     .skip(skip);
 
   const totalDocuments = await PropertyModel.find({ featured: true });
+  const favourites = req.user?.favourites;
 
   res.status(200).render("users/recommendedPage", {
     title: "Recommended For You",
     properties,
+    favourites,
     currentPage: page,
     totalPages: Math.ceil(totalDocuments.length / limit),
   });
@@ -150,23 +164,28 @@ exports.loginPage = (req, res) => {
 };
 
 exports.savedPropertiesPage = async (req, res) => {
-  const user = await UserModel.findById(req.user._id).populate("favourites");
+  const user = await UserModel.findById(req.user._id).populate({
+    path: "favourites",
+    populate: "agent",
+  });
+
+  const favourites = req.user?.favourites;
 
   res.status(200).render("users/myProperties", {
     title: "My Favourites",
     savedProperties: user.favourites,
+    favourites,
   });
 };
 
 exports.allListings = async (req, res) => {
-  const agent = await AgentModel.findOne({ user: req.user._id }).populate(
-    "properties",
-  );
+  const agent = await AgentModel.findOne({ user: req.user._id });
 
   if (!agent)
     return next(new AppError("Unauthorized! You are not an agent", 403));
 
   const properties = agent.properties;
+  console.log(properties);
 
   res.status(200).render("agents/viewListings", {
     title: "My Listings",
@@ -300,5 +319,12 @@ exports.aboutPage = (req, res) => {
 exports.servicesPage = (req, res) => {
   res.status(200).render("web_page/servicesPage", {
     title: "Our Services",
+  });
+};
+
+exports.verifyEmail = (req, res) => {
+  res.status(200).render("auth/verify-email", {
+    title: "Verify Email",
+    email: req.params.email,
   });
 };

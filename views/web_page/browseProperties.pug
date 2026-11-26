@@ -1,5 +1,10 @@
 extends ../menus/template
 
+mixin icon 
+    span(class='svgs transition-all duration-200 hover:cursor-pointer')
+        svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+            path(d="M480-360 280-560h400L480-360Z")
+
 block webpage 
 
     section(class='px-10 py-20 bg-blue-50 space-y-3 min-h-screen grid grid-cols-[73%_26%] gap-7 max-[1045px]:grid-cols-1 max-[1045px]:px-[3%] max-[1045px]:min-w-full max-[1045px]:pt-35')
@@ -7,31 +12,61 @@ block webpage
         if properties.length > 0
             div(class='flex flex-col gap-5') 
                 for item in properties 
-                    a(href=`/properties/${item.slug}` class='grid grid-cols-[30%_70%] rounded-lg shadow-lg bg-white max-[769px]:w-full max-[769px]:grid-cols-1 max-[769px]:grid-rows-[minmax(274px,274px)_1fr]')
-                        div(class='bg-gray-500 rounded-l-lg max-[769px]:rounded-lg') 
-                            div(class='flex justify-between pt-2 px-2')
-                                span(class='px-3 flex items-center bg-white rounded-2xl text-[0.8rem]')= item.ListingType
+                    a(href=`/properties/${item.slug}` class='grid grid-cols-[30%_70%] min-[800px]:max-h-69.5 rounded-lg shadow-lg bg-white max-[769px]:w-full max-[769px]:grid-cols-1 max-[769px]:grid-rows-[minmax(274px,274px)_1fr]')
+                        div(class='relative bg-gray-500 max-h-67 w-full rounded-l-lg max-[769px]:rounded-lg') 
+                            div(class='absolute w-full flex justify-between pt-2 px-2')
+                                span(class='px-2 py-0.5 h-fit flex items-center bg-white rounded-2xl text-[0.7rem] font-medium')= item.ListingType
                                 svg(class='like_btns' data-property-id=item._id xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#fff")
                                     if user
                                         path(class=`liked ${favourites.includes(item._id) ? "" : "hidden"}` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
                                     else
                                         path(class=`liked hidden` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
                                     path(d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z")
-                            img(src="", alt="")
+                            img(src=item.imageCover, class='w-full h-full rounded-l-lg object-cover ')
                         
-                        div(class='my-6 mx-8 space-y-1.5 max-[769px]:m-[5%]')
+                        div(class='flex flex-col gap-2 p-5 pb-1')
                             div(class='flex gap-1 items-end') 
                                 h1(class='font-medium text-3xl')= formatPrice(item.price) 
                                 p(class='font-medium') / #{item.paymentDuration}
                             h1(class='font-medium text-2xl')= item.title 
-                            p(class='text-[0.9rem] max-[769px]:line-clamp-3')= item.description 
-                            span(class='text-[0.9rem]')= item.address 
-                            
-                            div(class='flex gap-10') 
-                                p(class='text-[0.8rem]') #{item.bedrooms} beds 
-                                p(class='text-[0.8rem]') #{item.bathrooms} bath 
+                            p(class='text-[0.9rem] line-clamp-2 min-[800px]:min-h-[43.22px] max-[769px]:line-clamp-3')= item.description 
+                            div(class='flex gap-1')
+                                div 
+                                    svg(xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin preview-icon")
+                                        path(d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0")
+                                        circle(cx="12" cy="10" r="3")
 
-                            span(class='text-gray-500 font-medium mt-10 block')= item.agent.agencyName
+                                span(class='text-[0.8rem] font-medium') #{item.address}, #{item.city}, #{item.state} 
+                            
+                            div(class='flex gap-7 mt-2') 
+
+                                div(class='flex gap-1 items-end') 
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                        path(d="M120-120v-560h160v-160h400v320h160v400H520v-160h-80v160H120Zm80-80h80v-80h-80v80Zm0-160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm160 160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm160 320h80v-80h-80v80Zm0-160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm160 480h80v-80h-80v80Zm0-160h80v-80h-80v80Z")
+
+                                    span(class='text-[0.8rem] font-medium')= item.propertyType
+
+                                if item.bedrooms > 1
+                                    div(class='flex gap-1 items-end')
+                                        div 
+                                            svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                                path(d="M80-200v-240q0-27 11-49t29-39v-112q0-50 35-85t85-35h160q23 0 43 8.5t37 23.5q17-15 37-23.5t43-8.5h160q50 0 85 35t35 85v112q18 17 29 39t11 49v240h-80v-80H160v80H80Zm440-360h240v-80q0-17-11.5-28.5T720-680H560q-17 0-28.5 11.5T520-640v80Zm-320 0h240v-80q0-17-11.5-28.5T400-680H240q-17 0-28.5 11.5T200-640v80Zm-40 200h640v-80q0-17-11.5-28.5T760-480H200q-17 0-28.5 11.5T160-440v80Zm640 0H160h640Z")
+
+                                        p(class='text-[0.8rem] font-medium') #{item.bedrooms} 
+                                
+                                if item.bathrooms > 1
+                                    div(class='flex gap-1 items-end')
+                                        div
+                                            svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bath preview-icon")
+                                                path(d="M10 4 8 6")
+                                                path(d="M17 19v2")
+                                                path(d="M2 12h20")
+                                                path(d="M7 19v2")
+                                                path(d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5")
+
+                                        p(class='text-[0.8rem] font-medium') #{item.bathrooms} 
+
+                            span(class='text-gray-400 text-[0.8rem] font-medium block mt-4')= item.agent.agencyName
 
                 div(class='mt-10 flex items-center gap-3 self-end') 
 
@@ -53,34 +88,34 @@ block webpage
                 a(href="/properties" class='w-fit block mx-auto')
                     button(class='px-2 py-1 rounded-lg text-white bg-blue-600 hover:cursor-pointer') Browse all properties 
 
-        aside(id='filters' class='bg-white px-4 py-3 rounded-sm shadow-sm  w-full sticky top-20 max-h-fit transition-all duration-400 max-[1045px]:w-[94%] max-[1045px]:fixed max-[1045px]:translate-y-[-150%]') 
+        aside(id='filters' class='z-2 bg-white px-4 py-3 rounded-sm shadow-sm  w-full sticky top-20 max-h-fit transition-all duration-400 max-[1045px]:w-[94%] max-[1045px]:fixed max-[1045px]:translate-y-[-150%]') 
         
             div(class='flex justify-between mb-6') 
                 h1(class='text-[1.2rem] font-medium') Advanced Filters 
-                span(class='text-[0.9rem] text-gray-600 hover:cursor-pointer') Clear all
-
+                span(id='clear_btn' class='text-[0.9rem] text-gray-600 hover:cursor-pointer') Clear all
+ 
             section 
                 div(class='flex justify-between border-b border-gray-300 pb-4 pt-2') 
                     label(class='font-medium text-[0.9rem]') Location 
-                    input(type='text' placeholder='state, city')
+                    input(id='location_btn' type='text' placeholder='state, city')
                 
-                div(class='flex justify-between border-b border-gray-300 py-2') 
+                div(class='relative flex justify-between border-b border-gray-300 py-2') 
 
                     p(class='font-medium text-[0.9rem]') Property Type
-                    div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
+                    div(id='propertyType_btn' class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
                         span(id='prop_value' class='text-[0.9rem]')=`${queries.propertyType || "Any"}`
-                        span(id='propertyType_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
-                    div(id='pType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 py-1 w-40 z-1 absolute top-18 right-0 bg-white opacity-0 transition-opacity')
+                        +icon
+                    div(id='pType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 py-1 w-40 z-3 absolute top-12 right-0 bg-white opacity-0 transition-opacity')
                         for item in ["Duplex", "Bungalow", "Flat", "Land", "Office", "Shop"]
                             span(class='prop_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
 
-                div(class='flex justify-between border-b border-gray-300 py-2') 
+                div(class='relative flex justify-between border-b border-gray-300 py-2') 
 
                     p(class='font-medium text-[0.9rem]') Listing Type
-                    div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
+                    div(id='listingType_btn' class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
                         span(id='list_value' class='text-[0.9rem]')=`${queries.ListingType || "Any"}`
-                        span(id='listingType_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
-                    div(id='lType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-1 absolute top-18 right-0 bg-white') 
+                        +icon
+                    div(id='lType_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-3 absolute top-12 right-0 bg-white') 
                         for item in ["For Sale", "Rent", "Shortlet"]
                             span(class='list_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item 
                 
@@ -90,49 +125,49 @@ block webpage
                     -const prices = ['800,000', '900,000', '1,000,000', '5,000,000', '10,000,000', '20,000,000', '30,000,000', '40,000,000', '50,000,000', '60,000,000', '70,000,000', '80,000,000', '90,000,000', '100,000,000', '200,000,000', '300,000,000', '400,000,000', '500,000,000', '600,000,000', '700,000,000', '800,000,000', '900,000,000', '1,000,000,000'];
 
                     div(class='flex gap-2 w-fit')
-                        div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300 relative')
+                        div(id='min_price_btn' class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300 relative')
                             if queries.price 
                                 span(id='min_price_value' class='text-[0.8rem]')=queries.price.gte
                             else
                                 span(id='min_price_value' class='text-[0.8rem]') Min Price
-                            span(id='min_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                            +icon
 
-                            div(id='min_dropdown' class='dropdowns border border-black hidden flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -left-1 top-10 bg-white') 
+                            div(id='min_dropdown' class='dropdowns border border-black hidden flex-col rounded-lg shadow-xl p-1 w-30 z-3 absolute -left-1 top-12 bg-white') 
                                 for item in prices 
                                     span(class='min_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
 
-                        div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300 relative')
+                        div(id='max_price_btn' class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300 relative')
                             if queries.price
                                 span(id='max_price_value' class='text-[0.8rem]')=queries.price.lte
                             else
                                 span(id='max_price_value' class='text-[0.8rem]') Max Price
-                            span(id='max_price_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
+                            +icon
 
-                            div(id='max_dropdown' class='dropdowns hidden border border-black  flex-col rounded-lg shadow-xl p-1 w-30 z-1 absolute -right-1 top-10 bg-white')  
+                            div(id='max_dropdown' class='dropdowns hidden border border-black  flex-col rounded-lg shadow-xl p-1 w-30 z-3 absolute -right-1 top-12 bg-white')  
                                 for item in prices
                                     span(class='max_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
                 
-                div(class='flex justify-between border-b border-gray-300 py-4')  
+                div(class='relative flex justify-between border-b border-gray-300 py-4')  
                     p(class='font-medium text-[0.8rem] text-2xl') Bedrooms
-                    div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
+                    div(id='bedrooms_btn' class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
                         if queries.bedrooms 
                             span(id='bed_value')=queries.bedrooms.gte
                         else
                             span(id='bed_value') Any
-                        span(id='bedrooms_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
-                    div(id='beds_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-1 absolute top-18 right-0 bg-white') 
+                        +icon
+                    div(id='beds_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-30 z-3 absolute top-15 right-0 bg-white') 
                         for item in ['1', '2', '3', '4', '5', '6']
                             span(class='bed_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
                 
-                div(class='flex justify-between border-b border-gray-300 py-4')  
+                div(class='relative flex justify-between border-b border-gray-300 py-4')  
                     p(class='font-medium text-[0.8rem] text-2xl') Bathrooms
-                    div(class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
+                    div(id='bathrooms_btn' class='max-w-fit flex gap-2 p-1.5 rounded-lg border-2 border-gray-300')
                         if queries.bathrooms 
                             span(id='bath_value')=queries.bathrooms.gte
                         else
                             span(id='bath_value') Any
-                        span(id='bathrooms_btn' class='rotate-z-90 font-medium hover:cursor-pointer text-[0.8rem]') >
-                    div(id='baths_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-20 z-1 absolute top-18 right-0 bg-white') 
+                        +icon
+                    div(id='baths_dropdown' class='dropdowns hidden flex-col rounded-lg shadow-xl px-1 w-20 z-3 absolute top-15 right-0 bg-white') 
                         for item in ['1', '2', '3', '4', '5', '6']
                             span(class='bath_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
                 

@@ -1,3 +1,5 @@
+const mongoose = require("mongoose");
+
 const propertyQuery = (q) => {
   let filter = {};
   let text = q;
@@ -45,9 +47,8 @@ const ApiFeatures = class {
   constructor(query, Model) {
     this.Model = Model;
     this.query = query;
-    this.geo_search_query = { ...this.query };
     this.filterQuery = { ...this.query };
-    this.queryString = undefined;
+    this.queryString = this.Model.find();
   }
 
   filter() {
@@ -57,18 +58,38 @@ const ApiFeatures = class {
 
       const excludedFields = ["page", "sort", "limit", "fields", "q", "geo"];
       const excludedFields_geo_search = ["q", "geo"];
+
+      // const allowed_fields = ['propertyType', 'ListingType', 'bedrooms', 'bathrooms', 'price', ]
+      const allowed_ops = ["gte", "gt", "lte", "lt"];
+      const filter = {};
+
       excludedFields.forEach((el) => delete this.filterQuery[el]);
       excludedFields_geo_search.forEach((el) => {
-        if (!el === "geo" || !el === "q") delete this.goe_search_query[el];
+        if (!el === "geo" || !el === "q") delete this.geo_search_query[el];
       });
 
-      this.filterQuery = JSON.stringify(this.filterQuery);
+      for (const [key, value] of Object.entries(this.filterQuery)) {
+        if (typeof value === "object") {
+          const ops = {};
+          for (const [op, v] of Object.entries(value)) {
+            if (allowed_ops.includes(op)) {
+              ops[`$${op}`] = Number(v);
+            }
+          }
+          this.filterQuery[key] = mongoose.trusted(ops);
+        } else {
+          this.filterQuery[key] = String(value);
+        }
+      }
+      console.log("first:", this.filterQuery);
 
-      this.filterQuery = this.filterQuery.replace(
-        /\b(gt|gte|lt|lte)\b/g,
-        (match) => `$${match}`,
-      );
-      this.filterQuery = JSON.parse(this.filterQuery);
+      // this.filterQuery = JSON.stringify(this.filterQuery);
+
+      // this.filterQuery = this.filterQuery.replace(
+      //   /\b(gt|gte|lt|lte)\b/g,
+      //   (match) => `$${match}`,
+      // );
+      // this.filterQuery = JSON.parse(this.filterQuery);
       this.queryString = this.Model.find(this.filterQuery);
     }
 
@@ -77,13 +98,18 @@ const ApiFeatures = class {
 
   textSearch() {
     if (this.query.q) {
-      this.geo_search_query.q = propertyQuery(this.geo_search_query.q);
-      if (this.geo_search_query.q.$text) {
-        this.query = PropertyModel.find(this.geo_search_query)
+      const q = propertyQuery(String(this.query.q));
+
+      if (q.$text && this.query.geo) delete q.$text;
+      if (q.$text) q.$text = mongoose.trusted(q.$text);
+
+      this.queryString = this.queryString.find(q);
+
+      // only ask for the score if $text is really in the query
+      if (this.queryString.getFilter().$text) {
+        this.queryString = this.queryString
           .select({ score: { $meta: "textScore" } })
           .sort({ score: { $meta: "textScore" } });
-      } else {
-        this.queryString = this.Model.find(this.geo_search_query.q);
       }
     }
     return this;
@@ -91,11 +117,11 @@ const ApiFeatures = class {
 
   geoSearch() {
     if (this.query.geo) {
-      const [lat, lng] = this.geo_search_query.geo.split(",");
+      const [lat, lng] = this.query.geo.split(",");
       console.log(lng, lat);
 
-      this.geo_search_query.geo = {
-        location: {
+      this.queryString = this.queryString.find({
+        location: mongoose.trusted({
           $near: {
             $geometry: {
               type: "Point",
@@ -103,18 +129,13 @@ const ApiFeatures = class {
             },
             $maxDistance: 200000,
           },
-        },
-      };
-
-      console.log({
-        ...this.geo_search_query.q,
-        ...this.geo_search_query.geo,
+        }),
       });
 
-      this.queryString = this.Model.find({
-        ...this.geo_search_query.q,
-        ...this.geo_search_query.geo,
-      });
+      // console.log({
+      //   ...this.geo_search_query.q,
+      //   ...this.geo_search_query.geo,
+      // });
     }
     return this;
   }
@@ -122,8 +143,10 @@ const ApiFeatures = class {
   sort() {
     // console.log(this.query);
     if (this.query.sort) {
-      this.queryString = this.queryString.sort(this.query.sort);
-    } else {
+      this.queryString = this.queryString.sort(
+        String(this.query.sort).split(",").join(" "),
+      );
+    } else if (!this.query.geo) {
       this.queryString = this.queryString.sort("-_id");
     }
 

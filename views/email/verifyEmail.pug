@@ -1,0 +1,13 @@
+extends baseEmail 
+
+block emailTemplate 
+
+    p Hi #{firstName},
+    p Thanks for signing up! Please confirm your email address to activate your account.
+
+    p 
+        a(href=url) Verify my email 
+    
+    p This link is valid for 24 hours. If you didn't create an account, You can ignore this email.
+    p If this button doesn't work. Paste this into your browser: 
+    p #{url}

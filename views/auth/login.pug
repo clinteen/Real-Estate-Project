@@ -2,19 +2,20 @@ extends ../menus/base
 
 block content 
 
-    section(class='bg-blue-50 min-h-[calc(100vh-56px)] py-20')
+    section(class='bg-blue-50 min-h-[calc(100vh-56px)] py-20 flex items-center')
 
-        form(id= 'loginForm', class='mx-auto w-max bg-white p-4 rounded-lg shadow-lg') 
-            h1(class='font-bold text-2xl') Log In
+        form(id= 'loginForm', class='mx-auto w-max bg-white p-8 rounded-xl shadow-lg max-[800px]:w-[90%] max-[800px]: h-[80%]') 
+            h1(class='font-bold text-2xl text-center') Log in to your account!
             
-            div(class='flex flex-col gap-1') 
-                label(for='email') Email 
-                input#email(type="email" class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
-            div(class='flex flex-col gap-1') 
-                label(for='password') Password 
-                input#password(type='password' class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
+            div(class='mt-10 flex flex-col gap-5')
+                div(class='flex flex-col gap-1') 
+                    label(for='email' class='text-[0.8rem] font-medium') Email 
+                    input#email(type="email" required class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
+                div(class='flex flex-col gap-1') 
+                    label(for='password' class='text-[0.8rem] font-medium') Password 
+                    input#password(type='password' required class='border-2 border-gray-400 rounded-sm px-2 py-1 focus-visible:border-gray-400')
             
-            button(class='mt-5 w-full py-1.5 rounded-sm bg-blue-700 font-medium text-white hover:cursor-pointer') Log In 
+            button(class='mt-10 mb-3 w-full py-1.5 rounded-sm bg-blue-700 font-medium text-white hover:cursor-pointer') Log In 
             span(class='text-[0.7rem]') Don't Have an account 
             span(class='text-[0.7rem] text-blue-700') 
                 a(href='/sign-up') Sign Up.

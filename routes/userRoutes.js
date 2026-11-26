@@ -3,6 +3,12 @@ const express = require("express");
 const userController = require("../controllers/userController");
 const authController = require("../controllers/authController");
 const uploadUserPhoto = require("../middleware/updateUserPhoto");
+const cloudinary = require("../middleware/cloudinary");
+const validate = require("../middleware/validate");
+const {
+  createPropertySchema,
+  updatePropertySchema,
+} = require("../validators/propertiesValidators");
 
 const router = express.Router();
 
@@ -16,7 +22,8 @@ router.patch(
   "/updateMe",
   authController.protectResources,
   uploadUserPhoto.uploadUserImage,
-  uploadUserPhoto.resizeUserImage,
+  // uploadUserPhoto.resizeUserImage,
+  cloudinary.cloudinaryProcessUserImgs,
   userController.updateMe,
 );
 
@@ -42,6 +49,11 @@ router.patch(
   "/unlikeProperty",
   authController.protectResources,
   userController.unlikeProperty,
+);
+
+router.use(
+  authController.protectResources,
+  authController.restrictTo("admin", "agent"),
 );
 
 router

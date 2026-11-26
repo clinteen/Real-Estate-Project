@@ -77,3 +77,22 @@ exports.updateProperty = factoryController.updateResource(
 );
 
 exports.deleteProperty = factoryController.deleteResource(PropertyModel);
+
+exports.requireOwner = async (req, res, next) => {
+  const property = await PropertyModel.findById(req.params.id);
+
+  if (!property)
+    return next(new AppError("There is no property with this id", 404));
+
+  if (
+    property.agent._id.toString() !== req.agent.id.toString() &&
+    req.user.role !== "admin"
+  )
+    return next(
+      new AppError("You do not have permission to perform this action", 403),
+    );
+
+  req.property = property;
+
+  next();
+};

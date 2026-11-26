@@ -68,6 +68,8 @@ router.get("/login", viewController.loginPage);
 
 router.get("/logout", authController.logout);
 
+router.get("/verify-email/:email", viewController.verifyEmail);
+
 // Protected Pages
 // router.use(authController.protectResources);
 // router.use(authController.isAgent);

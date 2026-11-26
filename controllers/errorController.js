@@ -3,12 +3,17 @@ const AppError = require("../utils/AppError");
 const IdCastError = (err) => {
   const message = `Invalid ${err.path}: ${err.value}`;
 
-  return new AppError(message, 400);
+  // return new AppError(message, 400);
+  return err;
 };
 
 const MongoDuplicateFieldsError = (err) => {
-  const value = err.errmsg.match(/(["'])(\\?.)*?\1/)[0];
-  const message = `Duplicate field value: ${value}; Please use another value!`;
+  const message = Object.entries(err.keyValue)
+    .map(
+      ([key, value]) =>
+        `The ${key}: "${value}" already exits. Please use another ${key}`,
+    )
+    .join("\n");
 
   return new AppError(message, 400);
 };

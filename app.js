@@ -2,6 +2,9 @@ const path = require("path");
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const morgan = require("morgan");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
+const mongoose = require("mongoose");
 
 const propertyRouter = require("./routes/propertiesRoute");
 const userRouter = require("./routes/userRoutes");
@@ -23,11 +26,63 @@ app.locals.formatPrice = (price) =>
     currency: "NGN",
     maximumFractionDigits: 0,
   }).format(price);
+
+mongoose.set("sanitizeFilter", true);
+
+app.set("trust proxy", 1);
+
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "https://unpkg.com"],
+        styleSrc: ["'self'", "https://unpkg.com"],
+        imgSrc: [
+          "'self'",
+          "data:",
+          "https://unpkg.com",
+          "https://res.cloudinary.com",
+          "https://tile.openstreetmap.org",
+          "https://*.tile.openstreetmap.org",
+        ],
+        connectSrc: ["'self'", "https://unpkg.com"],
+
+        frameAncestors: ["'none'"],
+      },
+    },
+  }),
+);
+
+app.use(
+  "/api",
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 100,
+    message: {
+      status: "Failed",
+      message: "Too many requests, Please try again later",
+    },
+  }),
+);
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  message: {
+    status: "Failed",
+    message: "Too many attempts, Please try again in 15 minutes",
+  },
+});
+
+app.use("/api/v1/auth/login", authLimiter);
+app.use("/api/v1/auth/sign-up", authLimiter);
+
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.static(path.join(__dirname, "dist")));
 
 app.set("query parser", "extended");
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());
 
 app.use(morgan("dev"));

@@ -8,56 +8,64 @@ block nav_content
             h1(class='text-2xl font-bold') Saved Properties
 
             section(class='grid grid-cols-3 gap-2.5 max-[769px]:grid-cols-2 max-[500px]:grid-cols-1') 
-                for item in savedProperties 
-                    div(class='grid grid-rows-2 border border-gray-400 rounded-xl relative')
-                        div(class='bg-gray-500 min-w-full min-h-40 rounded-t-lg') 
-                            span(class='text-[0.8rem] px-2 py-0.5 bg-white rounded-2xl absolute top-[2%] left-[2%]')= item.propertyType 
+                each property in savedProperties 
+                    div(class='rounded-lg shadow-2xl max-[1024px]:min-w-83.75 max-[1024px]:max-w-full max-[1024px]:shadow-xl')
+                        div(class='relative h-50 bg-gray-400 rounded-lg')
+                            div(class='absolute top-[3%] px-2 w-full flex justify-between')
+                                span(class='px-2 py-1 rounded-2xl bg-white font-medium text-[0.8rem]')= property.ListingType
+                                span( class='hover:cursor-pointer')
+                                    svg(class='like_btns' data-property-id=property._id xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#fff")
+                                    
+                                        path(class=`liked` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
+                                        path(d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z")
+                            img(src=property.imageCover, class='w-full h-full rounded-lg') 
+                        
+                        div(class='mt-2.5 ml-4 flex flex-col')
+                            div(class='flex gap-2 items-end')
+                                h1(class='text-[1.6rem] font-medium')= formatPrice(property.price)
+                                span(class='font-medium') / 
+                                span(class='font-medium text-[0.9rem]')= property.paymentDuration    
+                            p(class='text-[1.2rem] line-clamp-1 font-bold')= property.title 
+                            div(class='flex items-center justify-start')
+                                div(class='translate-x-[-15%]') 
+                                    svg(xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin preview-icon")
+                                        path(d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0")
+                                        circle(cx="12" cy="10" r="3")
+                
+                                span(class=' text-[0.8rem] font-medium') #{property.address}, #{property.city}, #{property.state}
 
-                            span(class='hover:cursor-pointer absolute top-[2%] right-[2%]')
-                                svg(class='like_btns' data-property-id=item._id xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#fff")
-                                    path(class=`liked` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
-                                    path(d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z")
+                        div(class='flex gap-5 items-end px-4 text-[0.9rem] mt-3')
+                            div(class='flex gap-1 items-end') 
+                                div 
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                        path(d="M120-120v-560h160v-160h400v320h160v400H520v-160h-80v160H120Zm80-80h80v-80h-80v80Zm0-160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm160 160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm160 320h80v-80h-80v80Zm0-160h80v-80h-80v80Zm0-160h80v-80h-80v80Zm160 480h80v-80h-80v80Zm0-160h80v-80h-80v80Z")
 
-                            img(src="", alt="")
+                                span(class='text-[0.8rem] font-medium')= property.propertyType
 
-                        div(class='p-2 flex-col flex gap-1') 
-                            h1(class='font-bold text-2xl')= item.title
-                            div 
-                                span(class='font-semibold text-[1.2rem]') #{formatPrice(item.price)} 
-                                span / 
-                                span(class='text-[0.8rem]') #{item.paymentDuration} 
-                            div(class='flex flex-wrap justify-between')
-                                div(class='flex gap-1') 
-                                    div 
-                                        svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
-                                            path(d="M80-200v-240q0-27 11-49t29-39v-112q0-50 35-85t85-35h160q23 0 43 8.5t37 23.5q17-15 37-23.5t43-8.5h160q50 0 85 35t35 85v112q18 17 29 39t11 49v240h-80v-80H160v80H80Zm440-360h240v-80q0-17-11.5-28.5T720-680H560q-17 0-28.5 11.5T520-640v80Zm-320 0h240v-80q0-17-11.5-28.5T400-680H240q-17 0-28.5 11.5T200-640v80Zm-40 200h640v-80q0-17-11.5-28.5T760-480H200q-17 0-28.5 11.5T160-440v80Zm640 0H160h640Z")
-                                    span(class='text-[0.8rem]')=item.bedrooms 
-                                div(class='flex gap-1')
-                                    div 
-                                        svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bath preview-icon")
-                                            path(d="M10 4 8 6")
-                                            path(d="M17 19v2")
-                                            path(d="M2 12h20")
-                                            path(d="M7 19v2")
-                                            path(d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5")
-                                    span(class='text-[0.8rem]')=item.bathrooms 
-                                div(class='flex gap-1')
-                                    div 
-                                        svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin preview-icon")
-                                            path(d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0")
-                                            circle( cx="12" cy="10" r="3")
+                            div(class='flex gap-1 items-end')
+                                div
+                                    svg(xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bath preview-icon")
+                                        path(d="M10 4 8 6")
+                                        path(d="M17 19v2")
+                                        path(d="M2 12h20")
+                                        path(d="M7 19v2")
+                                        path(d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5")
 
-                                    span(class='text-[0.8rem]')=item.address
-                                div(class='flex gap-1')
-                                    div 
-                                        svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
-                                            path(d="M160-120v-375l-72 55-48-64 120-92v-124h80v63l240-183 440 336-48 63-72-54v375H160Zm80-80h200v-160h80v160h200v-356L480-739 240-556v356Zm-80-560q0-50 35-85t85-35q17 0 28.5-11.5T320-920h80q0 50-35 85t-85 35q-17 0-28.5 11.5T240-760h-80Zm80 560h480-480Z")
-                                    span(class='text-[0.8rem]')=item.ListingType
-                                 
-                            a(href=`/properties/${item.slug}` class='block w-fit ml-auto mt-2')
-                                button(class='px-2 py-1 bg-blue-600 rounded-lg text-[1rem] text-white hover:cursor-pointer') Details 
-        else
+                                span(class='font-medium ') #{property.bathrooms}
+                            div(class='flex gap-1 items-end')
+                                div 
+                                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                                        path(d="M80-200v-240q0-27 11-49t29-39v-112q0-50 35-85t85-35h160q23 0 43 8.5t37 23.5q17-15 37-23.5t43-8.5h160q50 0 85 35t35 85v112q18 17 29 39t11 49v240h-80v-80H160v80H80Zm440-360h240v-80q0-17-11.5-28.5T720-680H560q-17 0-28.5 11.5T520-640v80Zm-320 0h240v-80q0-17-11.5-28.5T400-680H240q-17 0-28.5 11.5T200-640v80Zm-40 200h640v-80q0-17-11.5-28.5T760-480H200q-17 0-28.5 11.5T160-440v80Zm640 0H160h640Z")
+                                span(class='font-medium') #{property.bedrooms} 
+
+                        div(class='flex justify-between mx-4 my-3 items-end') 
+                            span(class='font-medium text-[0.8rem] text-gray-400')= property.agent.agencyName
+
+                            a(href=`/properties/${property.slug}` class='block w-fit')
+                                button(class='px-2 py-1 text-[0.9rem] text-white bg-blue-600 rounded-sm hover:cursor-pointer') View Details 
+            
+        else    
             div(class='space-y-5 mx-auto my-auto') 
                 h1(class='font-bold text-4xl') You haven't saved any properties 
-                a(href="/properties" class='flex justify-center')
+                a(href="/properties" class='flex justify-center w-fit')
                     button(class='p-2 rounded-sm bg-blue-600 text-white font-medium hover:cursor-pointer') Explore Properties 
