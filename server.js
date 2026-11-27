@@ -6,7 +6,7 @@ console.log(process.env.NODE_ENV);
 
 const app = require("./app");
 
-mongoose.connect(process.env.DATABASE).then((con) => {
+mongoose.connect(process.env.CLOUD_DATABASE).then((con) => {
   // console.log(con);
   console.log("DataBase Connected Successfully!!!");
 });

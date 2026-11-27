@@ -4,6 +4,8 @@ const mongoose = require("mongoose");
 const cloudinary = require("cloudinary").v2;
 
 const PropertyModel = require("../../models/propertyModel");
+const UserModel = require("../../models/userModel");
+const { updateOne } = require("../../models/agentModel");
 
 dotenv.config({ path: `${__dirname}/../../config.env` });
 
@@ -17,44 +19,52 @@ const addImageCovers = async () => {
   try {
     await mongoose.connect(process.env.DATABASE);
 
-    // const covers = [];
+    // const result = await cloudinary.search
+    //   .expression("folder:real-estate/properties/images")
+    //   .max_results(100)
+    //   .execute();
 
-    // for (let i = 0; i < 53; i++) {
-    //   const imgs = path.join(__dirname, `images/${i + 1}.jpg`);
-
-    //   console.log(imgs);
-    //   const result = await cloudinary.uploader.upload(imgs, {
-    //     folder: "real-estate/properties/images",
-    //   });
-
-    //   covers.push(result.secure_url);
-    // }
-
-    const result = await cloudinary.search
-      .expression("folder:real-estate/properties/images")
+    const userImgs = await cloudinary.search
+      .expression("folder:real-estate/users/images")
       .max_results(100)
       .execute();
 
-    const userImgs = await cloudinary.search.expression("folder:real-estate/users/images");
+    // const covers = result.resources.map((resource) => resource.secure_url);
 
-    
+    const userImg_photo = userImgs.resources.map(
+      (resource) => resource.secure_url,
+    );
 
-    const covers = result.resources.map((resource) => resource.secure_url);
+    // if (!covers.length) throw new Error("No images were found");
 
-    if (!covers.length) throw new Error("No images were found");
+    if (!userImg_photo.length) throw new Error("No Images were found");
 
-    const properties = await PropertyModel.find();
+    // const properties = await PropertyModel.find();
 
-    await PropertyModel.bulkWrite(
-      properties.map((item, index) => ({
+    const users = await UserModel.find();
+
+    await UserModel.bulkWrite(
+      users.map((item, index) => ({
         updateOne: {
-          filter: { _id: item._id },
-          update: { $set: { imageCover: covers[index % covers.length] } },
+          filter: { _id: item.id },
+          update: {
+            $set: { photo: userImg_photo[index % userImg_photo.length] },
+          },
         },
       })),
     );
 
-    console.log(`Updated ${properties.length} properties!`);
+    // await PropertyModel.bulkWrite(
+    //   properties.map((item, index) => ({
+    //     updateOne: {
+    //       filter: { _id: item._id },
+    //       update: { $set: { imageCover: covers[index % covers.length] } },
+    //     },
+    //   })),
+    // );
+
+    // console.log(`Updated ${properties.length} properties!`);
+    console.log(`Updated ${users.length} properties!`);
 
     process.exit();
   } catch (err) {
