@@ -37,7 +37,12 @@ app.use(
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'", "https://unpkg.com"],
-        styleSrc: ["'self'", "https://unpkg.com"],
+        styleSrc: [
+          "'self'",
+          "https://unpkg.com",
+          "https://fonts.googleapis.com",
+        ],
+        fontSrc: ["'self'", "https://fonts.gstatic.com"],
         imgSrc: [
           "'self'",
           "data:",
@@ -51,6 +56,7 @@ app.use(
         frameAncestors: ["'none'"],
       },
     },
+    referrerPolicy: { policy: "strict-origin-when-cross-origin" },
   }),
 );
 

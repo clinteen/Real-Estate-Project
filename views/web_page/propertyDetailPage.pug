@@ -19,14 +19,26 @@ block webpage
 
             div(class='space-y-2.5')
 
-                section(class='bg-white rounded-lg shadow-lg p-4 h-max') 
+                section(class='bg-white rounded-lg shadow-lg p-4 h-max space-y-1') 
                     h1(class='text-3xl font-medium')= property.title
-                    p= property.address
-                    div(class='flex gap-1 items-end')
-                        h2(class='font-medium text-2xl') Price: #{formatPrice(property.price)}
-                        h2(class='font-medium') / #{property.paymentDuration}
-                    span= property.ListingType
-                
+                    div(class='flex gap-2 items-center')
+                        span(class='font-medium text-[1.3rem]') Address:
+                        p #{property.address},
+                        p #{property.city},
+                        p #{property.state}
+                    div(class='flex gap-2 ')
+                        span(class='text-[1.3rem] font-medium') Price:
+                        div(class='flex gap-1 items-end')
+                            h2(class='font-medium text-[1.2rem]') #{formatPrice(property.price)}
+                            h2(class='font-medium text-[0.8rem]') / #{property.paymentDuration}
+                    div(class='flex flex-col gap-1')
+                        div(class='flex gap-2 items-center')
+                            span(class='text-[1.3rem] font-medium') Listing Type: 
+                            span(class='font-medium text-[1rem]') #{property.ListingType}
+                        div(class='flex gap-2 items-center')
+                            span(class='text-[1.3rem] font-medium') Property Type:
+                            span(class='font-medium text-[1rem]') #{property.propertyType}
+
                 section(class='col-start-1 space-y-1 bg-white rounded-lg shadow-lg p-4') 
                     h2(class='font-medium text-2xl') About This Property
                     p= property.description 
@@ -108,7 +120,7 @@ block webpage
                         button(id='submit_inquiry_btn' data-property-id=`${property._id}` data-agent-id=`${property.agent._id}`  class='h-12 rounded-sm bg-blue-600 text-[1.1rem] text-white flex justify-center items-center font-medium py-2 hover:cursor-pointer') Schedule Tour
 
                     div(class='bg-gray-100 p-2 flex flex-col gap-2 rounded-lg') 
-                        div(class='flex justify-between')
+                        div(class='flex flex-col gap-2')
                             div(class='flex gap-1')
                                 div 
                                     svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
