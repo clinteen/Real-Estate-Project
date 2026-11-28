@@ -11,7 +11,6 @@ module.exports = class Email {
     this.firstName = user.name.split(" ")[0];
   }
 
-  // Development only: emails go to your Mailtrap inbox, never to real people
   devTransporter() {
     return nodemailer.createTransport({
       host: process.env.MAILTRAP_HOST,
@@ -23,7 +22,6 @@ module.exports = class Email {
     });
   }
 
-  // Production: send through Brevo's HTTP API (works on Render's free tier)
   async sendWithBrevo(subject, html, text) {
     try {
       await axios.post(
@@ -37,14 +35,13 @@ module.exports = class Email {
         },
         {
           headers: {
-            "api-key": process.env.BREVO_API_KEY,
+            "api-key": process.env.BREEVO_API_KEY,
             "content-type": "application/json",
           },
         },
       );
     } catch (err) {
-      // Brevo explains what went wrong in err.response.data
-      console.error("Brevo error:", err.response?.data || err.message);
+      console.error("Breevo error:", err.response?.data || err.message);
       throw err;
     }
   }
