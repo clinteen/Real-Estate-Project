@@ -8,15 +8,15 @@ mixin sideNav_1(text, link, icon)
 
 block content
 
-    header(class='font-system px-17 py-1 w-screen fixed bg-white z-102 shadow-lg max-[1100px]:px-[4%]') 
+    header(class='font-system px-17 py-1 w-screen fixed bg-white z-102 shadow-lg max-[1100px]:px-[4%] max-[600px]:px-[2%]') 
         nav(class='flex justify-between')
 
             a(href='/' class='flex items-center')
-                div(class='w-11 h-11') 
+                div(class='w-11 h-11 max-[600px]:w-10 max-[600px]:h-10') 
                     img(src="/img/web_imgs/img_icon.png", class='w-full h-full')
-                p(class='font-bold text-2xl') Houses.com
+                p(class='font-bold text-2xl max-[600px]:text-xl') Houses.com
 
-            ul(class='flex gap-10 items-center max-[1024px]:hidden')
+            ul(class='flex gap-10 items-center max-lg:hidden')
                 a(href="/services") 
                     li(class='font-medium') Services 
                 a(href="/about")
@@ -45,9 +45,9 @@ block content
                 
             div(id='menu_content' class='flex flex-col gap-2 min-[1100px]:hidden w-[70%] h-screen absolute z-103 right-0 transition-transform duration-300 ease-in-out translate-x-full bg-white text-3xl px-6 py-4') 
 
-                div(id='close_menu_content' class='w-6 flex-col flex absolute top-0 right-[2%] bg-white') 
-                    span(class='w-full h-1.5 block translate-y-1.5 rounded-2xl  rotate-45 bg-black') 
-                    span(class='w-full h-1.5 block -rotate-45 rounded-2xl bg-black')
+                div(id='close_menu_content' class='mt-[8%] w-9 flex-col flex absolute top-0 right-[2%] bg-white') 
+                    span(class='w-full h-1.5 block translate-y-1.5 rounded-2xl  rotate-48 bg-red-400') 
+                    span(class='w-full h-1.5 block -rotate-48 rounded-2xl bg-red-400')
 
                 ul(class='flex flex-col gap-2') 
                     a(href="/services" class='block py-2') 
@@ -89,13 +89,13 @@ block content
     block webpage 
 
     
-    footer(class='bg-[#040125] text-white px-[5%] py-5 max-[1024px]:px-[3%]')
-        div(class='grid grid-cols-3 gap-10 py-10 border-b border-gray-700 max-[1024px]:grid-cols-1 max-[1024px]:pb-5 max-[1024px]:pt-0')
+    footer(class='bg-[#040125] text-white px-[5%] py-5 max-lg:px-[3%]')
+        div(class='grid grid-cols-3 gap-10 py-10 border-b border-gray-700 max-lg:grid-cols-1 max-lg:pb-5 max-lg:pt-0')
             section(class='space-y-3') 
                 div(class='flex items-center')
-                    div(class='w-15 h-15') 
+                    div(class='w-15 h-15 max-[600px]:w-13 max-[600px]:h-13') 
                         img(src="/img/web_imgs/img_icon.png", class='w-full h-full')
-                    h1(class='text-3xl font-bold') Houses.com
+                    h1(class='text-3xl font-bold max-[600px]:text-2xl') Houses.com
 
                 p Your trusted partner in finding luxury homes that match your lifestyle. Discover verified properties and connect with professional agents today.
                 div(class='flex gap-5') 
@@ -110,7 +110,7 @@ block content
                         a(href='/' class='w-10 h-10 border border-gray-700 rounded-full transition-colors duration-300 hover:bg-blue-600 text-white')
                             span(class='text-white w-full h-full flex items-center justify-center hover:cursor-pointer')!=icon
             
-            section(class='flex justify-between max-[1024px]:flex-col max-[1024px]:gap-5')
+            section(class='flex justify-between max-lg:flex-col max-lg:gap-5')
                 div(class='flex flex-col gap-2')
                     h1(class='text-2xl font-bold') Quick Links 
 
@@ -137,11 +137,11 @@ block content
                     input(type="email" placeholder='Enter your email' class='p-2 rounded-sm text-black bg-white placeholder:text-black')
                     button(class='p-2 font-medium text-[0.9rem] rounded-sm bg-blue-600 hover:cursor-pointer') Subscribe
 
-        div(class='flex justify-between pt-5 max-[1024px]:flex-col-reverse max-[1024px]:gap-2') 
+        div(class='flex justify-between pt-5 max-lg:flex-col-reverse max-lg:gap-2') 
             div(class='flex flex-col')       
-                p(class='text-gray-300 max-[1024px]:text-sm max-[1024px]:text-center') 2026 Houses.com. All rights reserved. 
-                span(class='text-gray-300 self-center') Fyne Clinton
+                p(class='text-gray-300 max-lg:text-sm max-lg:text-center') 2026 Houses.com. All rights reserved. 
+                span(class='text-gray-300 self-center text-[0.8rem]') Fyne Clinton
             
-            div(class='flex gap-15 max-[1024px]:gap-5 max-[1024px]:justify-center')
+            div(class='flex gap-15 max-lg:gap-5 max-lg:justify-center')
                 a(href="") Privacy Policy 
                 a(href="") Terms of Service 

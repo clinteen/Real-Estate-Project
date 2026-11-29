@@ -335,6 +335,10 @@ if (propertyType_btn) {
 if (backdrop) {
   backdrop.addEventListener("click", () => {
     removeDropdown();
+
+    if (!menu_content.classList.contains("translate-x-full")) {
+      menu_content.classList.add("translate-x-full");
+    }
   });
 }
 
@@ -356,7 +360,8 @@ if (property_imgs.length > 0) {
   property_imgs.forEach((item, i) => {
     const img = document.createElement("img");
     img.src = item.src;
-    img.className = "w-30 h-20 rounded-lg img_lists hover:cursor-pointer";
+    img.className =
+      "min-w-30 h-20 object-cover rounded-lg img_lists hover:cursor-pointer";
 
     img_bg.appendChild(img);
   });
@@ -556,11 +561,23 @@ if (like_btns.length > 0) {
 
 if (expand_overflow) {
   expand_overflow.addEventListener("click", () => {
-    expand_overflow.classList.toggle("rotate-180");
+    const bathroomsDiv = document.querySelector("#bathroomsDiv");
+    const locationDIv = document.querySelector("#locationDiv");
+    const priceRangeDiv = document.querySelector("#priceRangeDiv");
 
-    overflow_property.classList.toggle("overflow-hidden");
-    overflow_property.classList.toggle("max-h-58");
-    overflow_property.classList.toggle("max-h-[466.281px]");
+    if (expand_overflow.innerHTML === "Hide Filters") {
+      expand_overflow.innerHTML = "More Filters";
+    } else {
+      expand_overflow.innerHTML = "Hide Filters";
+    }
+
+    // overflow_property.classList.toggle("overflow-hidden");
+    overflow_property.classList.toggle("h-58");
+    overflow_property.classList.toggle("h-[466.281px]");
+
+    bathroomsDiv.classList.toggle("max-[800px]:hidden");
+    locationDIv.classList.toggle("max-[800px]:hidden");
+    priceRangeDiv.classList.toggle("max-[800px]:hidden");
   });
 }
 
@@ -580,11 +597,18 @@ if (hamburger_menu) {
   console.log("hamburger menu");
   hamburger_menu.addEventListener("click", () => {
     menu_content.classList.remove("translate-x-full");
-    console.log("menu content clicked");
+
+    backdrop.classList.remove("hidden");
+    backdrop.classList.replace("z-2", "z-102");
+    backdrop.classList.add("block", "bg-[#000000c0]");
   });
 
   close_menu_content.addEventListener("click", () => {
     menu_content.classList.add("translate-x-full");
+
+    backdrop.classList.add("hidden");
+    backdrop.classList.replace("z-102", "z-2");
+    backdrop.classList.remove("block", "bg-[#000000c0]");
   });
 }
 

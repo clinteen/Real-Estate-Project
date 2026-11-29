@@ -1,13 +1,13 @@
 extends ../menus/template
 
 mixin realEstateSteps(icon, title, text)
-    div(class='flex-1 py-3 px-5 flex flex-col gap-1 nth-[n+2]:border-l max-[1024px]:nth-[n+2]:border-0 max-[1024px]:px-0') 
+    div(class='flex-1 py-3 px-5 flex flex-col gap-1 nth-[n+2]:border-l max-lg:nth-[n+2]:border-0 max-lg:px-0') 
         span!= icon 
         h1(class='font-medium text-[1.5rem]')= title 
         p= text 
 
 mixin realEstateSteps_2(icon, title, text)
-    div(class='flex-1 py-3 flex flex-col gap-1 max-[1024px]:nth-[n+2]:border-0 max-[1024px]:px-0') 
+    div(class='flex-1 py-3 flex flex-col gap-1 max-lg:nth-[n+2]:border-0 max-lg:px-0') 
         span!= icon 
         h1(class='font-medium text-[1.5rem]')= title 
         p= text 
@@ -24,18 +24,18 @@ block webpage
     main
         article(class="bg-[url('/src/app_utils/img/img_1.jpg')] bg-cover bg-center bg-no-repeat min-h-max pt-20 pb-10 flex flex-col items-center relative ") 
             div(class='absolute top-0 w-full h-full backdrop-blur-[3px]')
-            span(class='relative text-[#0f9992] px-2 py-1.2 border border-[#0f9992] bg-white font-bold inline-block rounded-lg') Find Your Perfect Home
-            h1(class='relative text-white font-bold font-serif text-4xl mt-3 text-center max-[1024px]:px-4 max-[1024px]:text-3xl') Discover Luxury Homes That Fit Your Lifestyle
-            p(class='relative  text-white font-medium mt-1 text-center max-[1024px]:px-4') Search from thousands of verified properties across the city and find your dream home today
+            span(class='relative text-[#043b8d] px-2 py-1.2 border border-[#0f9992] bg-white font-bold inline-block rounded-lg') Find Your Perfect Home
+            h1(class='relative text-white font-bold font-serif text-4xl mt-3 text-center max-lg:px-4 max-lg:text-3xl') Discover Luxury Homes That Fit Your Lifestyle
+            p(class='relative  text-white font-medium mt-1 text-center max-lg:px-4') Search from thousands of verified properties across the city and find your dream home today
 
 
-            div(class='relative z-2 flex flex-wrap gap-3 w-[60%] bg-white p-3 rounded-lg mt-8 max-[1024px]:w-[70%] max-[1024px]:gap-0')     
+            div(class='relative z-2 flex flex-wrap gap-3 w-[60%] bg-white p-3 rounded-lg mt-8 max-lg:w-[70%] max-lg:gap-0')     
                 
-                div(id='overflow_property' class='relative flex flex-wrap mx-auto w-full gap-3 transition-[max-height] duration-300 max-h-58 max-[800px]:overflow-hidden')
+                div(id='overflow_property' class='relative flex flex-wrap mx-auto w-full gap-3 transition-discrete duration-300 h-58')
 
                     div(class='flex flex-col gap-2 relative max-[1024]:w-full')
                         p(class='font-medium text-[0.9rem] text-2xl') Property Type
-                        div(id='propertyType_btn' class='min-w-60 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 max-[1024px]:min-w-full')
+                        div(id='propertyType_btn' class='min-w-60 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 max-lg:min-w-full')
                             span(id='prop_value' class='text-[0.8rem]') Any
                             span( class='svgs transition-all duration-200 font-medium hover:cursor-pointer')
                                 svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
@@ -48,7 +48,7 @@ block webpage
                     
                     div(class='flex flex-col gap-2 relative max-[1024]:w-full')
                        p(class='font-medium text-[0.9rem] text-2xl') Listing Type
-                        div(id='listingType_btn' class='min-w-60 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 max-[1024px]:min-w-full')
+                        div(id='listingType_btn' class='min-w-60 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 max-lg:min-w-full')
                             span(id='list_value' class='text-[0.8rem]') Any
                             span(class='svgs transition-all duration-200 hover:cursor-pointer')
                                 svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
@@ -61,7 +61,7 @@ block webpage
                     
                     div(class='flex flex-col gap-2 relative max-[1024]:w-full')
                         p(class='font-medium text-[0.9rem] text-2xl') Bedrooms
-                        div(id='bedrooms_btn' class='min-w-60 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 max-[1024px]:min-w-full')
+                        div(id='bedrooms_btn' class='min-w-60 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 max-lg:min-w-full')
                             span(id='bed_value' class='text-[0.8rem]') Any
                             span(class='svgs transition-all duration-200 hover:cursor-pointer')
                                 svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
@@ -70,9 +70,9 @@ block webpage
                             for item in ['1', '2', '3', '4', '5', '6']
                                 span(class='bed_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
                     
-                    div(class='flex flex-col gap-2 relative max-[1024]:w-full')
+                    div(id='bathroomsDiv' class='flex flex-col gap-2 relative max-[1024]:w-full max-[800px]:hidden')
                         p(class='font-medium text-[0.9rem] text-2xl') Bathrooms
-                        div(id='bathrooms_btn' class='min-w-60 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 max-[1024px]:min-w-full')
+                        div(id='bathrooms_btn' class='min-w-60 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 max-lg:min-w-full')
                             span(id='bath_value' class='text-[0.8rem] align-middle') Any
                             span(class='svgs transition-all duration-200 hover:cursor-pointer')
                                 svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
@@ -81,20 +81,20 @@ block webpage
                             for item in ['1', '2', '3', '4', '5', '6']
                                 span(class='bath_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
                     
-                    div(class='flex flex-col gap-2 max-[1024]:w-full')
+                    div(id='locationDiv' class='flex flex-col gap-2 max-[1024]:w-full max-[800px]:hidden')
                        p(class='font-medium text-[0.9rem] text-2xl') Location
-                        div(id='location_btn' class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300 max-[1024px]:min-w-full')
+                        div(id='location_btn' class='min-w-60 flex justify-between p-1.5 rounded-lg border-2 border-gray-300 max-lg:min-w-full')
                             input(type='text' class='w-full border-0 text-[0.8rem]')
                 
                     
-                    div(class='flex flex-col gap-2 relative max-[1024]:w-full')
+                    div(id='priceRangeDiv' class='flex flex-col gap-2 relative max-[1024]:w-full max-[800px]:hidden')
                         p(class='font-medium text-[0.9rem] text-2xl') Price Range
 
                         -const prices = ['800,000', '900,000', '1,000,000', '5,000,000', '10,000,000', '20,000,000', '30,000,000', '40,000,000', '50,000,000', '60,000,000', '70,000,000', '80,000,000', '90,000,000', '100,000,000', '200,000,000', '300,000,000', '400,000,000', '500,000,000', '600,000,000', '700,000,000', '800,000,000', '900,000,000', '1,000,000,000'];
 
                         div(class='flex justify-between w-60 max-[1024]:w-full')
-                            div(id='min_price_btn' class='min-w-28 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 relative max-[1024px]:min-w-[47%]')
-                                span(id='min_price_value' class='text-[0.8rem] max-[1024px]:text-[0.8rem]') Min Price
+                            div(id='min_price_btn' class='min-w-28 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 relative max-lg:min-w-[47%]')
+                                span(id='min_price_value' class='text-[0.8rem] max-lg:text-[0.8rem]') Min Price
                                 span(class='svgs transition-all duration-200 hover:cursor-pointer')
                                     svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
                                         path(d="M480-360 280-560h400L480-360Z")
@@ -103,8 +103,8 @@ block webpage
                                     for item in prices 
                                         span(class='min_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
 
-                            div(id='max_price_btn' class='min-w-28 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 relative max-[1024px]:min-w-[47%]')
-                                span(id='max_price_value' class='text-[0.8rem] max-[1024px]:text-[0.8rem]') Max Price
+                            div(id='max_price_btn' class='min-w-28 flex justify-between items-center p-1.5 rounded-lg border-2 border-gray-300 relative max-lg:min-w-[47%]')
+                                span(id='max_price_value' class='text-[0.8rem] max-lg:text-[0.8rem]') Max Price
                                 span(class='svgs transition-all duration-200 hover:cursor-pointer')
                                     svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
                                         path(d="M480-360 280-560h400L480-360Z")
@@ -114,21 +114,22 @@ block webpage
                                         span(class='max_price_items p-1 hover:cursor-pointer rounded-sm hover:bg-blue-100')= item
 
 
-                div(id='expand_overflow' class='w-full flex justify-center transition-all duration-300 min-[1024px]:hidden') 
-                    svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
-                        path(d="M480-360 280-560h400L480-360Z")       
-                        
+                div(id='expand_overflow' class='text-blue-700 py-3 w-full flex justify-center transition-all duration-300 min-lg:hidden') 
+                    //- svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000")
+                    //-     path(d="M480-360 280-560h400L480-360Z")       
+                    span More Filters
+
                 div(id='search_btn' class='flex justify-center items-center gap-1 w-full px-3 py-2 rounded-lg bg-blue-600 hover:cursor-pointer text-white')
                     svg(xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#fff")
                         path( d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z")
                     p Search
 
         
-        article(class='px-20 pt-5 max-[1024px]:px-5') 
+        article(class='px-20 pt-5 max-lg:px-5') 
             h1(class='font-bold text-2xl pb-4') Featured Properties
-            section(class='grid grid-cols-3 gap-4 max-[1024px]:flex max-[1024px]:w-full max-[1024px]:overflow-x-scroll max-[1024px]:pb-9')
+            section(class='grid grid-cols-3 gap-4 max-lg:flex max-lg:w-full max-lg:overflow-x-scroll max-lg:pb-9')
                 each property in properties 
-                    div(class='rounded-lg shadow-2xl max-[1024px]:min-w-83.75 max-[1024px]:max-w-full max-[1024px]:shadow-xl')
+                    div(class='rounded-lg shadow-2xl max-lg:min-w-83.75 max-lg:max-w-full max-lg:shadow-xl')
                         div(class='relative h-50 bg-gray-400 rounded-lg')
                             div(class='absolute top-[5%] px-2 w-full flex justify-between')
                                 span(class='px-2.5 py-0.75 h-fit rounded-2xl bg-white font-medium text-[0.8rem]')= property.ListingType
@@ -185,11 +186,11 @@ block webpage
                             a(href=`/properties/${property.slug}` class='block w-fit')
                                 button(class='px-2 py-1 text-[0.9rem] text-white bg-blue-600 rounded-sm hover:cursor-pointer') View Details 
 
-            a(href="/properties" class='block mx-auto w-fit my-16 max-[1024px]:my-8')
+            a(href="/properties" class='block mx-auto w-fit my-16 max-lg:my-8')
                 button(class='p-2 font-bold text-blue-600 border-2 border-blue-600 rounded-sm hover:cursor-pointer hover:bg-blue-600 hover:text-white transition-colors duration-200') Explore More Properties 
 
-        article(class='grid grid-cols-2 px-23 py-10 gap-10 my-25 bg-blue-100 max-[1024px]:my-8 max-[1024px]:px-[5%] max-[1024px]:grid-cols-1 max-[1024px]:py-5') 
-            div(class='h-85 max-[1024px]:min-h-60 max-[1024px]:max-h-90')
+        article(class='grid grid-cols-2 px-23 py-10 gap-10 my-25 bg-blue-100 max-lg:my-8 max-lg:px-[5%] max-lg:grid-cols-1 max-lg:py-5') 
+            div(class='h-85 max-lg:min-h-60 max-lg:max-h-90')
                 img(src="/img/web_imgs/img_4.jpg", alt="" class='w-full h-full rounded-sm object-cover')
             div(class='space-y-3 self-center') 
                 h1(class='font-bold text-3xl font-serif') Modern Space and Premium Design 
@@ -197,12 +198,12 @@ block webpage
                 a(href="/properties")
                     button(class='text-white px-2.5 py-1.5 font-medium rounded-sm bg-blue-600 hover:cursor-pointer') Search Property 
 
-        section(class='p-20 max-[1024px]:px-5')
+        section(class='p-20 max-lg:px-5')
             div(class='mb-3') 
                 h1(class='text-3xl font-bold font-serif') How it works? 
                 h2(class='text-3xl font-bold font-serif') Find a perfect Home 
 
-            article(class='flex gap-3 max-[1024px]:flex-col') 
+            article(class='flex gap-3 max-lg:flex-col') 
             
                 -const num_1 = '<svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" height="4rem" viewBox="0 -960 960 960" width="4rem" fill="#000"><path d="M680-600h80v-80h-80v80Zm0 160h80v-80h-80v80Zm0 160h80v-80h-80v80Zm0 160v-80h160v-560H480v56l-80-58v-78h520v720H680Zm-640 0v-400l280-200 280 200v400H360v-200h-80v200H40Zm80-80h80v-200h240v200h80v-280L320-622 120-480v280Zm560-360ZM440-200v-200H200v200-200h240v200Z"/></svg>'
                 -const num_2 = '<svg xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" height="4rem" viewBox="0 -960 960 960" width="4rem" fill="#000"><path d="M760-400v-260L560-800 360-660v60h-80v-100l280-200 280 200v300h-80ZM560-800Zm20 160h40v-40h-40v40Zm-80 0h40v-40h-40v40Zm80 80h40v-40h-40v40Zm-80 0h40v-40h-40v40ZM280-220l278 76 238-74q-5-9-14.5-15.5T760-240H558q-27 0-43-2t-33-8l-93-31 22-78 81 27q17 5 40 8t68 4q0-11-6.5-21T578-354l-234-86h-64v220ZM40-80v-440h304q7 0 14 1.5t13 3.5l235 87q33 12 53.5 42t20.5 66h80q50 0 85 33t35 87v40L560-60l-280-78v58H40Zm80-80h80v-280h-80v280Z"/></svg>'
@@ -219,7 +220,7 @@ block webpage
                 +realEstateSteps(num_3, 'Get the Documents', text_3)
                 +realEstateSteps(num_4, 'Take the keys', text_4)
 
-        section(class="px-30 py-10 bg-[url('/src/app_utils/img/img_3.jpg')] bg-cover bg-center bg-no-repeat grid-cols-2 grid max-[1024px]:px-5 max-[1024px]:grid-cols-1 max-[1024px]:py-5 max-[1024px]:gap-6") 
+        section(class="px-30 py-10 bg-[url('/src/app_utils/img/img_3.jpg')] bg-cover bg-center bg-no-repeat grid-cols-2 grid max-lg:px-5 max-lg:grid-cols-1 max-lg:py-5 max-lg:gap-6") 
             div(class='space-y-2 my-auto text-white') 
                 h1(class='text-3xl font-bold font-serif') Discover a new way of living 
                 p Explore comfortable homes in great neighborhoods, designed around the way you want to live.
@@ -235,7 +236,7 @@ block webpage
 
                 button(class='bg-blue-600 p-2.5 font-medium text-white rounded-sm hover:cursor-pointer') Make an Inquiry
                 
-        section(class='grid-cols-2 grid px-30 my-30 py-10 max-[1024px]:px-[5%] max-[1024px]:grid-cols-1 max-[1024px]:my-5')
+        section(class='grid-cols-2 grid px-30 my-30 py-10 max-lg:px-[5%] max-lg:grid-cols-1 max-lg:my-5')
             div 
                 h1(class='font-bold text-3xl font-serif') Our Experts can help you make the renovation
 
@@ -252,8 +253,8 @@ block webpage
                     +realEstateSteps_2(icon_2, 'Find architect or Designer', second_text)
                     +realEstateSteps_2(icon_3, 'Begin Renovation', third_text)
 
-            div(class='grid grid-cols-2 grid-rows-2 gap-2 max-[1024px]:grid-cols-1') 
-                div(class='row-span-full py-3 max-[1024px]:row-span-1 max-[1024px]:py-0')
+            div(class='grid grid-cols-2 grid-rows-2 gap-2 max-lg:grid-cols-1') 
+                div(class='row-span-full py-3 max-lg:row-span-1 max-lg:py-0')
                     img(src="/img/web_imgs/img_7.jpg", alt="" class='h-full rounded-sm object-cover')
 
                 div(class='')
@@ -263,16 +264,16 @@ block webpage
                     img(src="/img/web_imgs/img_6.jpeg", alt="" class='h-full w-full rounded-sm object-cover')
 
                                   
-        section(class='relative grid grid-cols-2 px-30 py-20 gap-10 bg-[url("/img/web_imgs/img_8.jpg")] bg-cover bg-no-repeat bg-center bg-blue-300 max-[1024px]:px-[5%] min-[768px]:px-[25%] min-[1032px]:px-30 max-[1024px]:py-5 max-[1024px]:grid-cols-1') 
+        section(class='relative grid grid-cols-2 px-30 py-20 gap-10 bg-[url("/img/web_imgs/img_8.jpg")] bg-cover bg-no-repeat bg-center bg-blue-300 max-lg:px-[5%] min-lg:px-[25%] min-[1032px]:px-30 max-lg:py-5 max-lg:grid-cols-1') 
             div(class='absolute top-0 w-full h-full backdrop-blur-xs') 
             div(class='relative z-2 text-white')
                 h1(class='text-3xl font-bold font-serif') Find a Home that truly suits you 
                 p Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, blanditiis.
 
-            form(action="" class='relative z-2 space-y-6 p-12 bg-[#ffffffe1] rounded-sm max-[1024px]:py-5 max-[1033px]:px-3')
+            form(action="" class='relative z-2 space-y-6 p-12 bg-[#ffffffe1] rounded-sm max-lg:py-5 max-[1033px]:px-3')
                 h1(class='text-2xl font-medium font-serif') Sign Up to Our Newsletter
                 p Get new listings, market tips, and home ideas delivered straight to your inbox.
 
                 div(class='flex')
                     input(placeholder='Your email*' class='p-4 rounded-l-sm bg-white max-[1281px]:w-[70%]')
-                    button(class='bg-blue-600 p-4 text-white rounded-r-sm hover:cursor-pointer max-[1024px]:flex-1 max-[1281px]:w-[30%]') Sign up            
+                    button(class='bg-blue-600 p-4 text-white rounded-r-sm hover:cursor-pointer max-lg:flex-1 max-[1281px]:w-[30%]') Sign up            

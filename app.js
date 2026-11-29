@@ -5,6 +5,7 @@ const morgan = require("morgan");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const mongoose = require("mongoose");
+const compression = require("compression");
 
 const propertyRouter = require("./routes/propertiesRoute");
 const userRouter = require("./routes/userRoutes");
@@ -80,6 +81,8 @@ const authLimiter = rateLimit({
     message: "Too many attempts, Please try again in 15 minutes",
   },
 });
+
+app.use(compression());
 
 app.use("/api/v1/auth/login", authLimiter);
 app.use("/api/v1/auth/sign-up", authLimiter);
