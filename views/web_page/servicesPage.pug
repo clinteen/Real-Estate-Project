@@ -2,7 +2,7 @@ extends ../menus/template
 
 mixin services(img, h1, p, link, btn_text)
     div(class='p-9 rounded-lg shadow-[0_7px_18px_0_rgba(0,0,0,0.25)] flex flex-col gap-4 items-center') 
-        img(src=`${img}`, alt="" class='h-50')
+        img(src=`${img}`, loading='lazy' alt="" class='h-50')
         h1(class='text-2xl font-medium')=h1 
         p(class='text-[1.2rem] text-center')=p
         a(href=`link` class='text-blue-600 text-[1.3rem]')=btn_text 

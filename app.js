@@ -28,6 +28,8 @@ app.locals.formatPrice = (price) =>
     maximumFractionDigits: 0,
   }).format(price);
 
+app.locals.optimizeImage = require("./utils/optimizeImage");
+
 mongoose.set("sanitizeFilter", true);
 
 app.set("trust proxy", 1);

@@ -14,7 +14,7 @@ block nav_content
                                 span(class='text-[0.8rem] bg-white py-1 px-2 rounded-2xl border font-medium border-black inline-block')= formatPrice(item.price)
                                 a(href=`/account/agents/edit-listings/${item._id}`) 
                                     span(class='text-[0.8rem] font-medium px-2 py-0.5 rounded-2xl border border-black bg-white hover:cursor-pointer') Edit
-                            img(src=item.imageCover class='w-full h-full rounded-sm')
+                            img(src=optimizeImage(item.imageCover, 500), loading='lazy' class='w-full h-full rounded-sm')
 
                         div 
                             h1(class='font-bold text-[1.4rem] line-clamp-1')= item.title 

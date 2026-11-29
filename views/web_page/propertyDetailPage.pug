@@ -9,7 +9,7 @@ block webpage
         section(class='bg-white rounded-sm shadow-lg grid grid-cols-5 gap-2 auto-rows-50 max-[500px]:gap-0.5 max-[500px]:grid-cols-4') 
             for photo, i in propertyImgs
                 div(class='w-full h-full relative first-of-type:col-span-3 first-of-type:row-span-3 nth-[2]:col-span-2 nth-[n+7]:hidden max-[600px]:first-of-type:col-span-full max-[600px]:first-of-type:row-span-1 max-[600px]:nth-[n+3]:col-span-2 max-[600px]:nth-[2]:col-span-full') 
-                    img(id=`img-${i}` class='w-full object-cover property_imgs rounded-sm hover:cursor-pointer h-full' src=photo, alt=`Property-${i+1}`)
+                    img(id=`img-${i}` loading='lazy' class='w-full object-cover property_imgs rounded-sm hover:cursor-pointer h-full' src=photo, alt=`Property-${i+1}`)
 
                     if i === 5 && propertyImgs.length > 6 
                         div(class='absolute inset-0 bg-[#0000009d] flex justify-center items-center pointer-events-none')
@@ -162,7 +162,7 @@ block webpage
                                         else
                                             path(class=`liked hidden` d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z" fill='#fff')
                                         path(d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z")
-                            img(src=property.imageCover class='w-full h-full object-cover rounded-lg')
+                            img(src=property.imageCover, loading='lazy' class='w-full h-full object-cover rounded-lg')
                         
                         div(class='mt-2.5 ml-4 flex flex-col')
                             div(class='flex gap-2 items-end')
