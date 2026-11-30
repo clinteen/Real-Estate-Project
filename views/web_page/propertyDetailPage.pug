@@ -9,7 +9,7 @@ block webpage
         section(class='bg-white rounded-sm shadow-lg grid grid-cols-5 gap-2 auto-rows-50 max-[500px]:gap-0.5 max-[500px]:grid-cols-4') 
             for photo, i in propertyImgs
                 div(class='w-full h-full relative first-of-type:col-span-3 first-of-type:row-span-3 nth-[2]:col-span-2 nth-[n+7]:hidden max-[600px]:first-of-type:col-span-full max-[600px]:first-of-type:row-span-1 max-[600px]:nth-[n+3]:col-span-2 max-[600px]:nth-[2]:col-span-full') 
-                    img(id=`img-${i}` loading='lazy' class='w-full object-cover property_imgs rounded-sm hover:cursor-pointer h-full' src=photo, alt=`Property-${i+1}`)
+                    img(id=`img-${i}` loading='lazy' class='w-full object-cover property_imgs rounded-sm hover:cursor-pointer h-full' src=optimizeImage(photo, 900), alt=`Property-${i+1}`)
 
                     if i === 5 && propertyImgs.length > 6 
                         div(class='absolute inset-0 bg-[#0000009d] flex justify-center items-center pointer-events-none')
@@ -23,9 +23,9 @@ block webpage
                     h1(class='text-3xl font-medium max-[600px]:text-2xl')= property.title
                     div(class='flex gap-2 items-center max-[600px]:gap-0')
                         span(class='font-medium text-[1.3rem] max-[600px]:text-[1.2rem] max-[600px]:mr-2') Address:
-                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium') #{property.address},
-                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium') #{property.city},
-                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium') #{property.state}
+                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium max-[600px]:flex-1') #{property.address},
+                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium max-[600px]:flex-1') #{property.city},
+                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium max-[600px]:flex-1') #{property.state}
                     div(class='flex gap-2 ')
                         span(class='text-[1.3rem] font-medium') Price:
                         div(class='flex gap-1 items-end')
