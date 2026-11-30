@@ -21,11 +21,11 @@ block webpage
 
                 section(class='bg-white rounded-lg shadow-lg p-4 h-max space-y-1.5') 
                     h1(class='text-3xl font-medium max-[600px]:text-2xl')= property.title
-                    div(class='flex gap-2 items-center max-[600px]:gap-0')
+                    div(class='flex gap-2 items-center max-[600px]:gap-0 max-[600px]:flex-wrap')
                         span(class='font-medium text-[1.3rem] max-[600px]:text-[1.2rem] max-[600px]:mr-2') Address:
-                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium max-[600px]:flex-1') #{property.address},
-                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium max-[600px]:flex-1') #{property.city},
-                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium max-[600px]:flex-1') #{property.state}
+                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium') #{property.address},
+                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium ') #{property.city},
+                        p(class='max-[600px]:text-[0.8rem] max-[600px]:font-medium ') #{property.state}
                     div(class='flex gap-2 ')
                         span(class='text-[1.3rem] font-medium') Price:
                         div(class='flex gap-1 items-end')
