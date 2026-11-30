@@ -52,7 +52,7 @@ const devError = (err, req, res, next) => {
 };
 
 const prodError = (err, req, res, next) => {
-  console.error("ERROR", err);
+  console.error("ERROR", err.message);
 
   if (req.originalUrl.startsWith("/api")) {
     if (err.isOperational === true) {
