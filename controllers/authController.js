@@ -488,10 +488,10 @@ exports.verifyEmail = async (req, res, next) => {
 
   const user = await UserModel.findOne({
     emailVerificationToken: hashedToken,
-    emailVerificationTokenExpiresIn: { $gt: Date.now() },
   });
 
-  if (!user) return next(new AppError("Invalid or expired token", 400));
+  if (!user || user.emailVerificationTokenExpiresIn < Date.now())
+    return next(new AppError("Invalid or expired token", 400));
 
   user.emailVerified = true;
   user.emailVerificationToken = undefined;
