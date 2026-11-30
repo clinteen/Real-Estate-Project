@@ -181,7 +181,7 @@ block webpage
                                 span(class='font-medium') #{property.bedrooms} 
 
                         div(class='flex justify-between mx-4 my-3 items-end') 
-                            span(class='font-medium text-[0.8rem] text-gray-400')= property.agent.agencyName
+                            span(class='font-medium text-[0.8rem] text-gray-400 max-[600px]:max-w-32.5 max-[600px]:line-clamp-1')= property.agent.agencyName
 
                             a(href=`/properties/${property.slug}` class='block w-fit')
                                 button(class='px-2 py-1 text-[0.9rem] text-white bg-blue-600 rounded-sm hover:cursor-pointer') View Details 
